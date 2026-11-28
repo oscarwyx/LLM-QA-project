@@ -1,63 +1,30 @@
-"""只读取指定运行的真实预测/日志，生成比较表与图；从不装载预存参考成绩。"""
+"""读取指定联合搜索运行的结果；不加载模型，不使用发布包中的旧成绩。"""
 from pathlib import Path
 from .engine import load_json
 
 
 def make_report(run_dir):
     import pandas as pd
-    import matplotlib
-    matplotlib.use('Agg')
     import matplotlib.pyplot as plt
+    from .training_report import plot_method_comparison, plot_search_curves
     directory = Path(run_dir).expanduser().resolve()
-    manifest = load_json(directory/'run_manifest.json')
-    training = load_json(directory/'lora_training/training_summary.json')
-    if not training.get('complete') or not training.get('budget_satisfied'):
-        raise ValueError('训练未完成或预算未满足，不能生成正式完成报告')
-    epochs = manifest['config']['training']['epochs']
-    rows, predictions = [], {}
-    for method, folder in [('Baseline','baseline'),('Prompting','prompting'),('LoRA',f'lora_epoch_{epochs}')]:
-        for phase in ('train','validation','test'):
-            stage = directory/folder/phase
-            row = load_json(stage/'table_row.json')
-            if row['n'] != manifest['active_counts'][phase]:
-                raise ValueError('指标样本数与本次运行清单不一致')
-            rows.append(row)
-            if phase == 'test':
-                predictions[method] = pd.read_json(stage/'predictions.jsonl',lines=True,dtype={'id':str})
-    metrics = pd.DataFrame(rows)
-    metrics.to_csv(directory/'metrics.csv',index=False)
-    epoch_train = pd.DataFrame(training['epochs'])
-    epoch_train.to_csv(directory/'training_epochs.csv',index=False)
-    validation = pd.DataFrame([{'epoch':epoch,**load_json(directory/f'lora_epoch_{epoch}/validation/table_row.json')}
-                               for epoch in range(1,epochs+1)])
-    validation.to_csv(directory/'epoch_validation.csv',index=False)
-    steps = pd.read_json(directory/'lora_training/train_log.jsonl',lines=True)
-    steps.to_csv(directory/'training_steps.csv',index=False)
-    scores = metrics[metrics.phase=='test'].set_index('method')[['EM (%)','F1 (%)']]
-    scores.subtract(scores.loc['Baseline']).rename(columns={'EM (%)':'EM gain (pp)','F1 (%)':'F1 gain (pp)'}).to_csv(directory/'test_gains.csv')
-    comparison = predictions['Baseline'][['id','question','answers']].copy()
-    comparison['answers'] = comparison['answers'].map(lambda x:' | '.join(x))
-    for method, values in predictions.items():
-        comparison = comparison.merge(values[['id','prediction']].rename(columns={'prediction':method}),on='id',validate='one_to_one')
-    if len(comparison) != manifest['active_counts']['test']:
-        raise ValueError('三种方法的预测ID未完全对齐')
-    comparison.to_csv(directory/'test_answers.csv',index=False,encoding='utf-8-sig')
-    fig, axes = plt.subplots(1,3,figsize=(15,4))
-    axes[0].plot(steps.global_step,steps.train_nll,alpha=.35,label='step')
-    axes[0].plot(steps.global_step,steps.train_nll.rolling(8,min_periods=1).mean(),label='8-step mean')
-    axes[0].set(xlabel='Optimizer step',ylabel='Answer NLL',title='LoRA training')
-    axes[0].legend()
-    for key in ('EM (%)','F1 (%)'):
-        axes[1].plot(validation.epoch,validation[key],marker='o',label=key)
-    axes[1].set(xlabel='Epoch',ylabel='Score (%)',title='Validation',xticks=validation.epoch)
-    axes[1].legend()
-    scores.plot.bar(ax=axes[2],rot=0)
-    axes[2].set(title='Test comparison',ylabel='Score (%)',xlabel='',ylim=(0,100))
-    if manifest['smoke']:
-        fig.suptitle('SMOKE TEST ONLY: not formal experiment scores')
-    fig.tight_layout()
-    fig.savefig(directory/'results.png',dpi=160)
-    plt.close(fig)
-    print(metrics.round(3).to_string(index=False),flush=True)
-    print('结果图表与逐题答案：',directory,flush=True)
+    manifest = load_json(directory / "run_manifest.json")
+    selection = load_json(directory / "search/selection_frozen_before_test.json")
+    records = load_json(directory / "search/search_records.json")
+    metrics = pd.read_csv(directory / "metrics.csv")
+    expected = {(method, phase) for method in ("Baseline", "Prompting", "LoRA")
+                for phase in ("train", "validation", "test")}
+    if len(metrics) != 9 or set(zip(metrics.method, metrics.phase)) != expected:
+        raise ValueError("需要本次三种方法在三个集合上的完整指标")
+    for row in metrics.to_dict("records"):
+        if row["n"] != manifest["active_counts"][row["phase"]]:
+            raise ValueError("指标样本数与本次清单不一致")
+    from .hpo import select_best
+    if selection != select_best(records, expected_seeds=tuple(selection["winner"]["seeds"])):
+        raise ValueError("搜索记录与冻结的选择不一致")
+    for fig in (plot_method_comparison(metrics, directory / "figures/method_comparison.png"),
+                plot_search_curves(records, directory / "figures/search_curves.png")):
+        plt.close(fig)
+    print(metrics[["method", "phase", "n", "EM (%)", "F1 (%)"]].round(3).to_string(index=False), flush=True)
+    print("结果目录：", directory, flush=True)
     return metrics

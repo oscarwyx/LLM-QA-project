@@ -5,13 +5,13 @@ import os
 
 
 def main():
-    parser = argparse.ArgumentParser(description='SQuAD 1.1: baseline / prompting / LoRA')
+    parser = argparse.ArgumentParser(description='SQuAD 1.1: baseline / prompting / LoRA joint search')
     parser.add_argument('command', choices=['prepare','run','report','pretrained'])
     parser.add_argument('--config',default='configs/experiment.json')
     parser.add_argument('--raw-dir',help='可选：已有四份原料的缓存目录')
     parser.add_argument('--model-dir',help='可选：已有固定revision的模型目录')
     parser.add_argument('--run-dir',help='report需要：本次运行目录')
-    parser.add_argument('--smoke',action='store_true',help='run只使用16/8/8题检查流程，不产出正式成绩')
+    parser.add_argument('--smoke',action='store_true',help='run用64/8/8题和一条搜索轨迹检查流程，不产出正式成绩')
     parser.add_argument('--published-dir',default='published/search_winner',help='pretrained：已训练权重和固定评测数据目录')
     parser.add_argument('--split',choices=['train','validation','test'],default='test',help='pretrained：重新推理的集合')
     parser.add_argument('--verify-only',action='store_true',help='pretrained：仅校验发布文件，不调用GPU、不下载')
