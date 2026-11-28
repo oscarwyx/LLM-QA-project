@@ -1,0 +1,1674 @@
+{
+  "metrics": {
+    "em": 48.4375,
+    "f1": 63.087908091304826,
+    "n": 128,
+    "eos_count": 128
+  },
+  "predictions": [
+    {
+      "qid": "56f8e1499e9bad19000a0674",
+      "title": "Gene",
+      "prediction": " common model",
+      "answers": [
+        "common model"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "57296618af94a219006aa385",
+      "title": "Renewable_energy_commercialization",
+      "prediction": " to create a more responsive market",
+      "answers": [
+        "to create a more responsive market"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56df526396943c1400a5d3b1",
+      "title": "Russian_Soviet_Federative_Socialist_Republic",
+      "prediction": " Great Northern War",
+      "answers": [
+        "the Great Northern War"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56de2b36cffd8e1900b4b606",
+      "title": "Canadian_Armed_Forces",
+      "prediction": " peacekeeping operations",
+      "answers": [
+        "peacekeeping"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 66.66666666666666,
+      "precision": 50.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "57260cd689a1e219009ac198",
+      "title": "Clothing",
+      "prediction": " protection",
+      "answers": [
+        "protection"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "573423e9d058e614000b69db",
+      "title": "Tucson,_Arizona",
+      "prediction": " 3.5 miles (5.6 km)",
+      "answers": [
+        "half of the 3.5 miles (5.6 km) to the Rillito River Park"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 57.14285714285714,
+      "precision": 100.0,
+      "recall": 40.0
+    },
+    {
+      "qid": "56dc78b114d3a41400c268bd",
+      "title": "Comprehensive_school",
+      "prediction": " Helmut Fend",
+      "answers": [
+        "Helmut Fend"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "572bf16ef182dd1900d7c799",
+      "title": "Tennessee",
+      "prediction": " 113 °F (45 °C)",
+      "answers": [
+        "113 °F (45 °C)"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "5726d0f1dd62a815002e9124",
+      "title": "Queen_(band)",
+      "prediction": " Taylor",
+      "answers": [
+        "Lambert"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f96f4f9b226e1400dd1443",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " Commissioner's Plan of 1811",
+      "answers": [
+        "Commissioner's Plan of 1811"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56f8ad589e9bad19000a02d4",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " Avenue D",
+      "answers": [
+        "Avenue D"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "572658de708984140094c342",
+      "title": "Napoleon",
+      "prediction": " Thermidorian Reaction",
+      "answers": [
+        "the Thermidorian Reaction"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "570e8afb0dc6ce19002050e7",
+      "title": "Melbourne",
+      "prediction": " outside the city",
+      "answers": [
+        "metropolitan area (particularly in areas of urban sprawl)"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5730376e04bcaa1900d77397",
+      "title": "British_Isles",
+      "prediction": " the European Union",
+      "answers": [
+        "European Union (EU)"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 80.0,
+      "precision": 100.0,
+      "recall": 66.66666666666666
+    },
+    {
+      "qid": "56e035be7aa994140058e386",
+      "title": "Comics",
+      "prediction": " manga",
+      "answers": [
+        "manga"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56e0a6c4231d4119001ac336",
+      "title": "Russian_Soviet_Federative_Socialist_Republic",
+      "prediction": " Yeltsin",
+      "answers": [
+        "Yeltsin"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56dde22166d3e219004dad92",
+      "title": "Canadian_Armed_Forces",
+      "prediction": " contributing to the security of Europe in the face of the Soviet military threat",
+      "answers": [
+        "the security of Europe"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 42.857142857142854,
+      "precision": 27.27272727272727,
+      "recall": 100.0
+    },
+    {
+      "qid": "56f9551e9e9bad19000a0831",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " three noncontiguous segments",
+      "answers": [
+        "three"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 50.0,
+      "precision": 33.33333333333333,
+      "recall": 100.0
+    },
+    {
+      "qid": "57262af9ec44d21400f3db85",
+      "title": "Korean_War",
+      "prediction": " North Korea",
+      "answers": [
+        "North Korea"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56deea68c65bf219000b3e25",
+      "title": "Canadian_Armed_Forces",
+      "prediction": " NATO exercises",
+      "answers": [
+        "NATO exercises"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "572c84d4dfb02c14005c6b91",
+      "title": "Tennessee",
+      "prediction": " The Church of God in Christ",
+      "answers": [
+        "National Baptist Convention"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726801fdd62a815002e875c",
+      "title": "Queen_(band)",
+      "prediction": " Swan Song Records",
+      "answers": [
+        "Trident Studios"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57303660947a6a140053d2ab",
+      "title": "Iran",
+      "prediction": " 19th century",
+      "answers": [
+        "since the 19th century"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 80.0,
+      "precision": 100.0,
+      "recall": 66.66666666666666
+    },
+    {
+      "qid": "56e0a1517aa994140058e66b",
+      "title": "Russian_Soviet_Federative_Socialist_Republic",
+      "prediction": " Second Congress of Soviets of the USSR",
+      "answers": [
+        "the Second Congress of Soviets of the USSR"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "570b4b85ec8fbc190045b96a",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " 100 hours",
+      "answers": [
+        "100 hours"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56f85140a6d7ea1400e17556",
+      "title": "Szlachta",
+      "prediction": " honorary",
+      "answers": [
+        "not hereditary"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f73b54aef2371900625a26",
+      "title": "Slavs",
+      "prediction": " 1939–1945",
+      "answers": [
+        "2003–2006"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57320e760fdd8d15006c6723",
+      "title": "Bird",
+      "prediction": " camouflaged",
+      "answers": [
+        "camouflaged eggs"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 66.66666666666666,
+      "precision": 100.0,
+      "recall": 50.0
+    },
+    {
+      "qid": "56f7488caef2371900625ab1",
+      "title": "Slavs",
+      "prediction": " in Romania",
+      "answers": [
+        "Romania"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 66.66666666666666,
+      "precision": 50.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "572803c04b864d190016422e",
+      "title": "Royal_assent",
+      "prediction": " in person at a ceremony held in the Senate",
+      "answers": [
+        "House of Lords"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726eeeddd62a815002e9594",
+      "title": "Napoleon",
+      "prediction": " Napoleon",
+      "answers": [
+        "Napoleon"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "5726b67f708984140094cea4",
+      "title": "Raleigh,_North_Carolina",
+      "prediction": " individuals living alone",
+      "answers": [
+        "married couples living together"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 28.57142857142857,
+      "precision": 33.33333333333333,
+      "recall": 25.0
+    },
+    {
+      "qid": "56dde8e466d3e219004dade1",
+      "title": "Canadian_Armed_Forces",
+      "prediction": " Battle of Vimy Ridge",
+      "answers": [
+        "the strategic bombing of German cities"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 22.22222222222222,
+      "precision": 25.0,
+      "recall": 20.0
+    },
+    {
+      "qid": "5730396404bcaa1900d773bd",
+      "title": "Tucson,_Arizona",
+      "prediction": " Alice Springs",
+      "answers": [
+        "Alice Springs"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "5726c9c0f1498d1400e8eb38",
+      "title": "Botany",
+      "prediction": " soil",
+      "answers": [
+        "edaphic (soil) and climatic factors"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 33.33333333333333,
+      "precision": 100.0,
+      "recall": 20.0
+    },
+    {
+      "qid": "56f9429c9b226e1400dd12dc",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " 35th Street",
+      "answers": [
+        "35th Street"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56f7e518aef2371900625c4f",
+      "title": "Szlachta",
+      "prediction": " grόd",
+      "answers": [
+        "grόd"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "570b5c156b8089140040f8c2",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " \"doughboys\"",
+      "answers": [
+        "doughboys"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "572ee375dfa6aa1500f8d499",
+      "title": "Modern_history",
+      "prediction": " Chinese dynasties",
+      "answers": [
+        "Chinese dynasties and Japanese shogunates"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 57.14285714285714,
+      "precision": 100.0,
+      "recall": 40.0
+    },
+    {
+      "qid": "570d3a4ab3d812140066d588",
+      "title": "General_Electric",
+      "prediction": " Lexington Avenue",
+      "answers": [
+        "Lexington Avenue"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "572f8493a23a5019007fc6c9",
+      "title": "Modern_history",
+      "prediction": " international trade",
+      "answers": [
+        "virtually every country"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570d2a80b3d812140066d4d3",
+      "title": "General_Electric",
+      "prediction": " Schenectady",
+      "answers": [
+        "Schenectady"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "572f21aea23a5019007fc4ac",
+      "title": "Modern_history",
+      "prediction": " the Year of Revolution",
+      "answers": [
+        "Spring of Nations or the Year of Revolution"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 60.0,
+      "precision": 100.0,
+      "recall": 42.857142857142854
+    },
+    {
+      "qid": "570fd09a80d9841400ab36a7",
+      "title": "Dell",
+      "prediction": " 2003",
+      "answers": [
+        "2003"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56f977969e9bad19000a0976",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " Hudson Heights",
+      "answers": [
+        "Hudson Heights"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "572786705951b619008f8c5a",
+      "title": "Alsace",
+      "prediction": " Martin Bucer",
+      "answers": [
+        "Martin Bucer"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "572ff0a2947a6a140053ce37",
+      "title": "Iran",
+      "prediction": " fossil fuels",
+      "answers": [
+        "natural gas"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5731e92f0fdd8d15006c6641",
+      "title": "Economy_of_Greece",
+      "prediction": " OECD",
+      "answers": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57264781f1498d1400e8daf9",
+      "title": "Poultry",
+      "prediction": " no",
+      "answers": [
+        "Despite their early domestication, geese have never gained the commercial importance of chickens and ducks."
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572bd14c34ae481900deaf17",
+      "title": "Tennessee",
+      "prediction": " June 1, 1796",
+      "answers": [
+        "June 1, 1796"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56f73b54aef2371900625a23",
+      "title": "Slavs",
+      "prediction": " 1939–1945",
+      "answers": [
+        "1939–1945"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56e7960900c9c71400d7730f",
+      "title": "University_of_Kansas",
+      "prediction": " Fall Semester 1965",
+      "answers": [
+        "1965"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 50.0,
+      "precision": 33.33333333333333,
+      "recall": 100.0
+    },
+    {
+      "qid": "56f8ba5a9b226e1400dd0ebb",
+      "title": "Gene",
+      "prediction": " two",
+      "answers": [
+        "two steps are required"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 40.0,
+      "precision": 100.0,
+      "recall": 25.0
+    },
+    {
+      "qid": "56f7f437aef2371900625cd0",
+      "title": "Szlachta",
+      "prediction": " the nobles",
+      "answers": [
+        "możni"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726ac12708984140094cd77",
+      "title": "Somerset",
+      "prediction": " two",
+      "answers": [
+        "The ceremonial county of Somerset consists of a two-tier non-metropolitan county"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "573416fcd058e614000b691a",
+      "title": "Richmond,_Virginia",
+      "prediction": " to the southwest",
+      "answers": [
+        "west"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57345714acc1501500babe18",
+      "title": "Richmond,_Virginia",
+      "prediction": " 120,000",
+      "answers": [
+        "120,000"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "57343917d058e614000b6b4c",
+      "title": "Tucson,_Arizona",
+      "prediction": " Edward Abbey, Erskine Caldwell, Barbara Kingsolver and David Foster Wallace",
+      "answers": [
+        "Edward Abbey, Erskine Caldwell, Barbara Kingsolver and David Foster Wallace"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "570c329dec8fbc190045bd82",
+      "title": "Federal_Bureau_of_Investigation",
+      "prediction": " Pedro Albizu Campos",
+      "answers": [
+        "Pedro Albizu Campos"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "572f3211b2c2fd1400567f6e",
+      "title": "Modern_history",
+      "prediction": " the ousting of Napoleon I of France in 1814",
+      "answers": [
+        "Allies restored the Bourbon Dynasty to the French throne."
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "573243d40fdd8d15006c68a7",
+      "title": "Armenians",
+      "prediction": " Seljuk",
+      "answers": [
+        "Seljuk"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56de8542cffd8e1900b4b9da",
+      "title": "Warsaw_Pact",
+      "prediction": " Western European powers",
+      "answers": [
+        "Western Europe"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 40.0,
+      "precision": 33.33333333333333,
+      "recall": 50.0
+    },
+    {
+      "qid": "5728230b4b864d1900164542",
+      "title": "John_von_Neumann",
+      "prediction": " Hilbert's fifth problem",
+      "answers": [
+        "Hilbert's fifth problem in the case of compact groups"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 54.54545454545454,
+      "precision": 100.0,
+      "recall": 37.5
+    },
+    {
+      "qid": "56e02a437aa994140058e2dd",
+      "title": "Comics",
+      "prediction": " the number of comics began to be published directly as albums",
+      "answers": [
+        "1980s"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726f6845951b619008f837f",
+      "title": "Napoleon",
+      "prediction": " the Bourbon regime",
+      "answers": [
+        "the Bourbon regime"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56ddf73e4396321400ee2523",
+      "title": "Institute_of_technology",
+      "prediction": " Saxony",
+      "answers": [
+        "Saxony"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56ddfe9d4396321400ee2539",
+      "title": "Institute_of_technology",
+      "prediction": " three-year Diploma",
+      "answers": [
+        "three"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f8b9549e9bad19000a03b7",
+      "title": "Gene",
+      "prediction": " their functional products",
+      "answers": [
+        "their specific DNA loci"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 28.57142857142857,
+      "precision": 33.33333333333333,
+      "recall": 25.0
+    },
+    {
+      "qid": "5734596aacc1501500babe2d",
+      "title": "Richmond,_Virginia",
+      "prediction": " The Maggie L. Walker Governor's School for Government and International Studies",
+      "answers": [
+        "Maggie L. Walker"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 46.15384615384615,
+      "precision": 30.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "57278e565951b619008f8d76",
+      "title": "Botany",
+      "prediction": " high-specialised pad-like structures",
+      "answers": [
+        "pad-like structures"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 80.0,
+      "precision": 66.66666666666666,
+      "recall": 100.0
+    },
+    {
+      "qid": "56f8d9269e9bad19000a05f4",
+      "title": "Gene",
+      "prediction": " paralogs",
+      "answers": [
+        "paralogs"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "57269a18dd62a815002e8aca",
+      "title": "Napoleon",
+      "prediction": " Queen Louise",
+      "answers": [
+        "Queen Louise"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "57269fa7708984140094cc09",
+      "title": "Napoleon",
+      "prediction": " Tilsit",
+      "answers": [
+        "Tilsit"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "572f87ec947a6a140053ca2d",
+      "title": "Modern_history",
+      "prediction": " Nazi Germany, Imperial Japan, the Soviet Union, and Mussolini's Italy",
+      "answers": [
+        "bellicosity of Nazi Germany, Imperial Japan, the Soviet Union, and Mussolini's Italy, and by the non-participation of the United States"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 69.23076923076923,
+      "precision": 100.0,
+      "recall": 52.94117647058824
+    },
+    {
+      "qid": "57345a6cacc1501500babe41",
+      "title": "Richmond,_Virginia",
+      "prediction": " nine",
+      "answers": [
+        "nine"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "57320cb40fdd8d15006c671b",
+      "title": "Bird",
+      "prediction": " plainer males",
+      "answers": [
+        "Females"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57262d6838643c19005ad2a7",
+      "title": "Korean_War",
+      "prediction": " the North Korean government",
+      "answers": [
+        "North Korean government"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "57281be43acd2414000df4b7",
+      "title": "St._John%27s,_Newfoundland_and_Labrador",
+      "prediction": " heritage regulations",
+      "answers": [
+        "heritage regulations"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "570b53996b8089140040f882",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " to demonstrate the Navy's capability to extend to the global theater",
+      "answers": [
+        "to demonstrate the Navy's capability to extend to the global theater"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56df5ac48bc80c19004e4b0b",
+      "title": "Russian_Soviet_Federative_Socialist_Republic",
+      "prediction": " Joseph Stalin",
+      "answers": [
+        "Joseph Stalin"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "570c30996b8089140040fbf0",
+      "title": "Federal_Bureau_of_Investigation",
+      "prediction": " Racketeer Influenced and Corrupt Organizations (RICO) Act",
+      "answers": [
+        "RICO"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 25.0,
+      "precision": 14.285714285714285,
+      "recall": 100.0
+    },
+    {
+      "qid": "5728253a2ca10214002d9ef5",
+      "title": "Brigham_Young_University",
+      "prediction": " 11",
+      "answers": [
+        "11"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56f8dbb99e9bad19000a0607",
+      "title": "Gene",
+      "prediction": " prokaryotes",
+      "answers": [
+        "prokaryotes"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "572f6ea004bcaa1900d7694b",
+      "title": "Modern_history",
+      "prediction": " the red faction revolution",
+      "answers": [
+        "a red faction revolution"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "572812962ca10214002d9d42",
+      "title": "St._John%27s,_Newfoundland_and_Labrador",
+      "prediction": " Vickers Vimy aircraft",
+      "answers": [
+        "replica Vickers Vimy"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 66.66666666666666,
+      "precision": 66.66666666666666,
+      "recall": 66.66666666666666
+    },
+    {
+      "qid": "56e79cf000c9c71400d773b6",
+      "title": "University_of_Kansas",
+      "prediction": " 5 times",
+      "answers": [
+        "5"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 66.66666666666666,
+      "precision": 50.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56e0a5b6231d4119001ac323",
+      "title": "Russian_Soviet_Federative_Socialist_Republic",
+      "prediction": " June 12, 1990",
+      "answers": [
+        "June 12, 1990"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "57281c093acd2414000df4bd",
+      "title": "John_von_Neumann",
+      "prediction": " Kurt Gödel",
+      "answers": [
+        "Kurt Gödel"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56f93cda9e9bad19000a0817",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " Eleventh Avenue",
+      "answers": [
+        "Madison Square Park"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570c26b0ec8fbc190045bca9",
+      "title": "Federal_Bureau_of_Investigation",
+      "prediction": " domestic",
+      "answers": [
+        "FBI is primarily a domestic agency"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 33.33333333333333,
+      "precision": 100.0,
+      "recall": 20.0
+    },
+    {
+      "qid": "573445d3879d6814001ca45b",
+      "title": "Richmond,_Virginia",
+      "prediction": " neoclassical",
+      "answers": [
+        "neoclassical"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56f8aaba9b226e1400dd0dae",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " East Houston Street",
+      "answers": [
+        "East Houston Street"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "5728ab684b864d1900164bf3",
+      "title": "Brigham_Young_University",
+      "prediction": " KBYU-TV",
+      "answers": [
+        "BYU Television International"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f7fd1faef2371900625d3a",
+      "title": "Szlachta",
+      "prediction": " szlachta",
+      "answers": [
+        "szlachta clan"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 66.66666666666666,
+      "precision": 100.0,
+      "recall": 50.0
+    },
+    {
+      "qid": "56de15cd4396321400ee25bf",
+      "title": "Institute_of_technology",
+      "prediction": " three years",
+      "answers": [
+        "three"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 66.66666666666666,
+      "precision": 50.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56de05334396321400ee2552",
+      "title": "Iranian_languages",
+      "prediction": " areal entity whose languages retained some similarity to Avestan",
+      "answers": [
+        "Eastern"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f96f4f9b226e1400dd1444",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " Washington Heights",
+      "answers": [
+        "Washington Heights"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "5727a7132ca10214002d92f0",
+      "title": "Alsace",
+      "prediction": " 1946",
+      "answers": [
+        "1927"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "573438bbd058e614000b6b44",
+      "title": "Tucson,_Arizona",
+      "prediction": " non-profit arts organization Many Mouths One Stomach",
+      "answers": [
+        "Many Mouths One Stomach"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 72.72727272727273,
+      "precision": 57.14285714285714,
+      "recall": 100.0
+    },
+    {
+      "qid": "56f7302e711bf01900a44a49",
+      "title": "Slavs",
+      "prediction": " Hitler's Generalplan Ost",
+      "answers": [
+        "The Nazi Hunger Plan and Generalplan Ost"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 44.44444444444444,
+      "precision": 66.66666666666666,
+      "recall": 33.33333333333333
+    },
+    {
+      "qid": "56f7626aaef2371900625b85",
+      "title": "Slavs",
+      "prediction": " southern Poland and northern Slovakia",
+      "answers": [
+        "southern Poland and northern Slovakia"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "572f96ce947a6a140053ca92",
+      "title": "Modern_history",
+      "prediction": " People's Republic of China",
+      "answers": [
+        "the People's Republic of China."
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56df13b6c65bf219000b3f3c",
+      "title": "Warsaw_Pact",
+      "prediction": " Europe",
+      "answers": [
+        "Europe"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "570b421bec8fbc190045b928",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " April 12, 1861",
+      "answers": [
+        "April 12, 1861"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "5726715df1498d1400e8dfd2",
+      "title": "Napoleon",
+      "prediction": " 1,500",
+      "answers": [
+        "1,500"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "5726ec2bdd62a815002e955a",
+      "title": "Korean_War",
+      "prediction": " Chinese",
+      "answers": [
+        "Chinese troops"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 66.66666666666666,
+      "precision": 100.0,
+      "recall": 50.0
+    },
+    {
+      "qid": "573423e9d058e614000b69de",
+      "title": "Tucson,_Arizona",
+      "prediction": " Third Street",
+      "answers": [
+        "Fourth Avenue Shopping District"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572f78e104bcaa1900d769c9",
+      "title": "Modern_history",
+      "prediction": " aid from the Western democracies",
+      "answers": [
+        "aid"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 40.0,
+      "precision": 25.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "570b38466b8089140040f812",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " Acadia",
+      "answers": [
+        "Acadia"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "5726b0ca708984140094cdf4",
+      "title": "Napoleon",
+      "prediction": " January 1810",
+      "answers": [
+        "January 1810"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56de4d9ecffd8e1900b4b7e2",
+      "title": "Institute_of_technology",
+      "prediction": " 1735",
+      "answers": [
+        "1735"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "5726884cf1498d1400e8e2f6",
+      "title": "Korean_War",
+      "prediction": " Syngman Rhee",
+      "answers": [
+        "Syngman Rhee"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "570d35c7b3d812140066d55b",
+      "title": "General_Electric",
+      "prediction": " biogas engine",
+      "answers": [
+        "biogas"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 66.66666666666666,
+      "precision": 50.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "573420364776f419006618df",
+      "title": "Tucson,_Arizona",
+      "prediction": " 52nd largest metropolitan area in the United States",
+      "answers": [
+        "32nd largest"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 22.22222222222222,
+      "precision": 14.285714285714285,
+      "recall": 50.0
+    },
+    {
+      "qid": "56f6e8fb3d8e2e1400e372b5",
+      "title": "Slavs",
+      "prediction": " Central Europe, Eastern Europe, Southeast Europe, North Asia and Central Asia",
+      "answers": [
+        "They inhabit Central Europe, Eastern Europe, Southeast Europe, North Asia and Central Asia."
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 91.66666666666666,
+      "precision": 100.0,
+      "recall": 84.61538461538461
+    },
+    {
+      "qid": "56f8b1989b226e1400dd0e28",
+      "title": "Gene",
+      "prediction": " it causes the DNA to loop so that the regulatory sequence (and bound transcription factor) become close to the RNA polymerase binding site",
+      "answers": [
+        "the DNA to loop"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 26.08695652173913,
+      "precision": 15.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "572ca85f750c471900ed4cbe",
+      "title": "Tennessee",
+      "prediction": " the Highway Patrol",
+      "answers": [
+        "Highway Patrol"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "570b47b6ec8fbc190045b959",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " William Westmoreland",
+      "answers": [
+        "the White House"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572678ca5951b619008f73ad",
+      "title": "Brigham_Young_University",
+      "prediction": " 99",
+      "answers": [
+        "29,672"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572971b83f37b319004783d9",
+      "title": "Renewable_energy_commercialization",
+      "prediction": " economic growth need not be incompatible with cutting energy consumption",
+      "answers": [
+        "Stern Review"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570e7c160b85d914000d7f41",
+      "title": "Melbourne",
+      "prediction": " Melbourne",
+      "answers": [
+        "Melbourne"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "572823673acd2414000df575",
+      "title": "Brigham_Young_University",
+      "prediction": " 29,672",
+      "answers": [
+        "the third largest"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "573115ade6313a140071cc12",
+      "title": "Bird",
+      "prediction": " enantiornithes",
+      "answers": [
+        "enantiornithes"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56f83269aef2371900625ef0",
+      "title": "Szlachta",
+      "prediction": " they preserved this",
+      "answers": [
+        "often rivalled"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5728241e3acd2414000df58a",
+      "title": "John_von_Neumann",
+      "prediction": " the analytic definition",
+      "answers": [
+        "study of rings of operators"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570b53996b8089140040f880",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " Navy",
+      "answers": [
+        "the Great White Fleet"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56de11834396321400ee25ae",
+      "title": "Institute_of_technology",
+      "prediction": " 1990s",
+      "answers": [
+        "1990s"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "5730103fa23a5019007fcce3",
+      "title": "Tucson,_Arizona",
+      "prediction": " Third Street",
+      "answers": [
+        "Fourth Avenue Shopping District"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  ]
+}

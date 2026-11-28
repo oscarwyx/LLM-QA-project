@@ -40,13 +40,25 @@ story = next(r for r in generations if r['step'] == last_step
 story = {k: v for k, v in story.items() if k != 'output_ids'}
 
 lora = []
+lora_before = []
 for model, folder in [
     ('Self', EX / 'smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696'),
     ('Official', EX / 'smol135_nersc_20261126/qa/official_cuda'),
 ]:
+    base = read(folder / 'base_metrics.json')
+    before = read(folder / 'before_lora_dev.json')
+    assert base['qa'] == before['metrics'] and base['qa']['n'] == 128
+    before_qids = [r['qid'] for r in before['predictions']]
+    assert abs(sum(r['f1'] for r in before['predictions']) / 128 - base['qa']['f1']) < 1e-10
+    lora_before.append(dict(model=model, validation_f1=base['qa']['f1'],
+                            validation_em=base['qa']['em'], n=128,
+                            evaluation='One greedy evaluation of the unchanged pretrained base'))
     for seed in [17, 123, 2026]:
         result = read(folder / f'seed{seed}/result.json')
         protocol = read(folder / f'seed{seed}/protocol.json')
+        after = read(folder / f'seed{seed}/dev.json')
+        assert [r['qid'] for r in after['predictions']] == before_qids
+        assert after['metrics'] == result['dev']
         assert result['frozen_base_unchanged'] and result['merge_max_abs'] < .002
         lora.append(dict(model=model, seed=seed, validation_f1=result['dev']['f1'],
                          train128_f1=result['train128']['f1'], steps=result['steps'],
@@ -145,7 +157,7 @@ data = dict(
     story=story, story_model=story_manifest['model'],
     story_parameters=story_manifest['config']['parameters'],
     story_unique_tokens=story_manifest['unique_training_target_tokens'],
-    lora=lora, lora_config=lora_config, budget=budget, branches=branches, full=full,
+    lora=lora, lora_before=lora_before, lora_config=lora_config, budget=budget, branches=branches, full=full,
     factor_screens=factor_screens,
     self_pretraining_tokens=2617245696,
     budget_corpus_tokens=budget_plan['pretraining']['unique_corpus_tokens'],
@@ -203,7 +215,7 @@ text('**Experiment.** Next-token pretraining on TinyStories: **13.68M parameters
 story=DATA['story']
 text('**Prompt**\n\n'+story['prompt'])
 text('**Recorded greedy continuation**\n\n'+story['output'].strip())
-answer('The model produces a readable short continuation. <b>Does that make it ready to learn QA?</b>')
+answer('The model produces a readable short continuation, showing basic language-generation ability in this example.')
 text('*This is a recorded illustrative example, not live generation. The continuation stops at its length cap.*')
 code_details('Method & code: next-token training', """# Core objective used by the story model
 x = tokens[:, :-1]
@@ -213,7 +225,6 @@ optimizer.zero_grad(set_to_none=True)
 loss.backward()
 torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
 optimizer.step()""", 'Training-loop schematic; the original architecture and AMP training scripts are included in source_snapshot. The displayed output is unchanged from the recorded checkpoint.')
-text('**Next:** use a separate **135M model matched to SmolLM2 in architecture and tokenizer** for the controlled QA experiments.')
 '''.replace('DATA_PLACEHOLDER', repr(json.dumps(data, ensure_ascii=False))), 'Language learning')
 
 
@@ -223,20 +234,35 @@ heading(2, 'How well do different pretrained models adapt to the same post-train
 text('**Experiment.** Our pretrained 135M base versus **SmolLM2-135M Base**; '
      'same architecture/tokenizer, **2,048 SQuAD 1.1 training questions**, **128 validation questions**, '
      '**rank-8 LoRA**, **2 epochs**, and **3 paired LoRA seeds**.')
-fig,ax=plt.subplots(figsize=(9,3.8),layout='constrained')
+fig,ax=plt.subplots(figsize=(9,4.2),layout='constrained')
 means={}
 for i,model in enumerate(['Self','Official']):
     scores=np.array([r['validation_f1'] for r in DATA['lora'] if r['model']==model])
+    before=next(r['validation_f1'] for r in DATA['lora_before'] if r['model']==model)
     means[model]=scores.mean()
-    ax.bar(i,scores.mean(),width=.5,color=COLORS[model.lower()],alpha=.85)
-    ax.errorbar(i,scores.mean(),yerr=scores.std(ddof=1),fmt='none',color='#233746',capsize=5)
-    ax.scatter(i+np.array([-.06,0,.06]),scores,color='#233746',s=22,zorder=3)
-    ax.text(i,scores.mean()+4.5,f'{scores.mean():.2f}',ha='center',fontsize=15,weight='bold')
-ax.set(xticks=[0,1],xticklabels=['Our pretrained 135M','SmolLM2-135M Base'],
-       ylabel='Post-LoRA validation F1',ylim=(0,80),title='Same downstream recipe; different starting models')
+    label='Our pretrained 135M' if model=='Self' else 'Official SmolLM2-135M'
+    color=COLORS[model.lower()]
+    ax.plot([0,1],[before,scores.mean()],'o-',linewidth=2.2,markersize=7,color=color,label=label)
+    ax.errorbar(1,scores.mean(),yerr=scores.std(ddof=1),fmt='none',color=color,capsize=5)
+    ax.scatter(1+np.array([-.025,0,.025]),scores,color=color,s=20,zorder=3,alpha=.65)
+    ax.annotate(f'{before:.2f}',(0,before),xytext=(-10,-2 if model=='Self' else 10),
+                textcoords='offset points',ha='right',color=color)
+    ax.annotate(f'{scores.mean():.2f}',(1,scores.mean()),xytext=(12,0),
+                textcoords='offset points',va='center',color=color,weight='bold')
+ax.set(xticks=[0,1],xticklabels=['Before LoRA','After the same LoRA training'],xlim=(-.13,1.18),
+       ylabel='QA validation F1',ylim=(0,80),title='QA performance before and after identical LoRA training')
+ax.legend(loc='upper left',fontsize=10)
 ax.grid(axis='y',alpha=.18);ax.set_axisbelow(True);plt.show()
-answer(f'Validation F1 is <b>{means["Self"]:.2f} vs {means["Official"]:.2f}</b> '
-       f'— a <b>{means["Official"]-means["Self"]:.2f}-point gap</b>. Matching size and LoRA settings is not enough.')
+text('*Before: one greedy evaluation per pretrained base. After: mean of three paired LoRA seeds; '
+     'error bars show sample SD. Both stages use exactly the same 128 validation questions and generation settings.*')
+comparison=[]
+for model in ['Self','Official']:
+    before=next(r['validation_f1'] for r in DATA['lora_before'] if r['model']==model)
+    comparison.append(['Our pretrained 135M' if model=='Self' else 'Official SmolLM2-135M',
+                       f'{before:.2f}',f'{means[model]:.2f}',f'+{means[model]-before:.2f}'])
+display(HTML(table(['Pretrained model','Before LoRA F1','After LoRA F1','Gain (F1 points)'],comparison)))
+answer('Our model improves from <b>4.45 to 30.25 F1</b>; official SmolLM2 improves from '
+       '<b>7.32 to 64.49 F1</b>. The same LoRA training produces different gains from different pretrained starting points.')
 text('**Next question:** which aspect of pretraining produces a clear downstream trend?')
 code_details('Method & code: fixed LoRA configuration', """LoraConfig(
     r=8, lora_alpha=16, lora_dropout=0.05,
@@ -279,30 +305,32 @@ text('**Course connection:** more pretraining can provide a better starting poin
 text('**Other completed QA comparisons.** Each panel is a separate controlled comparison; '
      'compare settings within a panel, not absolute scores across different models and protocols.')
 fig,axes=plt.subplots(2,2,figsize=(11.5,8),layout='constrained')
-def score_bars(ax, labels, groups, title, ylim):
+def score_line(ax, labels, groups, title, ylim):
+    means=np.array([np.mean(v) for v in groups])
+    ax.plot(range(len(groups)),means,'o-',color=COLORS['self'],linewidth=2,markersize=6)
     for i, values in enumerate(groups):
         values=np.array(values,dtype=float)
-        ax.bar(i,values.mean(),color=[COLORS['self'],COLORS['official'],'#b9c9ce'][i],width=.55)
         if len(values)>1:
-            ax.errorbar(i,values.mean(),yerr=values.std(ddof=1),fmt='none',color='#222',capsize=4)
-            ax.scatter(i+np.linspace(-.07,.07,len(values)),values,color='#222',s=18,zorder=3)
+            ax.errorbar(i,values.mean(),yerr=values.std(ddof=1),fmt='none',color=COLORS['self'],capsize=4)
+            ax.scatter(i+np.linspace(-.03,.03,len(values)),values,color=COLORS['self'],s=16,alpha=.5,zorder=3)
         top=max(values.max(),values.mean()+(values.std(ddof=1) if len(values)>1 else 0))
         ax.text(i,top+ylim*.035,f'{values.mean():.2f}',ha='center',fontsize=11)
     ax.set(xticks=range(len(labels)),xticklabels=labels,title=title,
-           ylabel='Post-LoRA validation F1',ylim=(0,ylim))
+           ylabel='Post-LoRA validation F1',ylim=(0,ylim),xlabel='Pretraining setting',
+           xlim=(-.2,len(labels)-.8))
     ax.tick_params(axis='x',labelsize=10)
-    ax.grid(axis='y',alpha=.18);ax.set_axisbelow(True)
+    ax.grid(alpha=.18);ax.set_axisbelow(True)
 br=DATA['branches']; fs=DATA['factor_screens']
-score_bars(axes[0,0],['Reuse existing\ncorpus','Use fresh\ncorpus'],
+score_line(axes[0,0],['Reuse existing\ncorpus','Use fresh\ncorpus'],
            [br[0]['validation_f1'],br[1]['validation_f1']],
            'Corpus reuse: 135M, +268M tokens',27)
-score_bars(axes[0,1],['Learning rate\n0.0006','Learning rate\n0.003'],
+score_line(axes[0,1],['Learning rate\n0.0006','Learning rate\n0.003'],
            [br[1]['validation_f1'],br[2]['validation_f1']],
            'Learning rate: same fresh corpus',27)
-score_bars(axes[1,0],['Original\nTransformer','Rotary positions\n(RoPE)','Gated MLP\n(SwiGLU)'],
+score_line(axes[1,0],['Original\nTransformer','Rotary positions\n(RoPE)','Gated MLP\n(SwiGLU)'],
            [[r['after_lora_dev_f1']] for r in fs['architecture']],
            'Architecture: ~68M, 2M tokens',1.3)
-score_bars(axes[1,1],['Story\ncontinuation','Wikipedia\ncontinuation'],
+score_line(axes[1,1],['Story\ncontinuation','Wikipedia\ncontinuation'],
            [[r['stories']['f1'] for r in fs['corpus']],[r['wiki']['f1'] for r in fs['corpus']]],
            'Corpus domain: 68M, +2M tokens',9)
 plt.show()
@@ -315,27 +343,30 @@ text('**Readout.** For 135M, fresh versus reused text gives **15.11 vs 17.32 F1*
 text('*Upper panels: same 135M parent and 2,048-question, two-epoch LoRA. '
      'Architecture: randomly initialized ~68M models, same 2,048-question LoRA; '
      'SwiGLU also changes the number of adapter parameters. Domain: the same early 68M parent, '
-     '320-question, 500-step LoRA. Dots are completed repeats; error bars are sample SD.*')
+     '320-question, 500-step LoRA. Connected circles are means, faint dots are repeats, '
+     'and error bars are sample SD. On categorical axes, lines only link the measured alternatives.*')
 
 text('**Earlier capacity and data-processing screens.** These complete the factor overview; '
      'the capacity panel measures language loss only, while the other panels measure QA transfer.')
 fig,axes=plt.subplots(2,2,figsize=(11.5,8),layout='constrained')
-cap=fs['capacity']; xx=np.arange(2)
+cap=fs['capacity']; xx=np.array([13.680896,68.261376])
 for j,(unique,label,color) in enumerate([(874050,'0.87M unique tokens',COLORS['self']),
                                        (4372116,'4.37M unique tokens',COLORS['official'])]):
     rs=sorted([r for r in cap if r['unique_target_tokens']==unique],key=lambda r:r['parameters'])
     vals=[r['same_source_dev_nll'] for r in rs]
-    axes[0,0].bar(xx+(j-.5)*.34,vals,.34,label=label,color=color)
-    for x,v in zip(xx+(j-.5)*.34,vals): axes[0,0].text(x,v+.04,f'{v:.2f}',ha='center',fontsize=10)
-axes[0,0].set(xticks=xx,xticklabels=['13.7M parameters','68.3M parameters'],ylim=(0,3.1),
-              title='Capacity × unique data: 4.37M processed tokens',ylabel='Language cross-entropy (lower is better)')
-axes[0,0].legend(fontsize=9)
+    axes[0,0].plot(xx,vals,'o-',linewidth=2,label=label,color=color)
+    for x,v in zip(xx,vals): axes[0,0].annotate(f'{v:.2f}',(x,v),xytext=(0,10 if j==0 else -17),
+                                              textcoords='offset points',ha='center',fontsize=10,color=color)
+axes[0,0].set(xticks=xx,xticklabels=['13.7','68.3'],ylim=(1.8,2.9),xlim=(5,77),
+              title='Capacity × unique data: 4.37M processed tokens',ylabel='Language cross-entropy (lower is better)',
+              xlabel='Model parameters (millions)')
+axes[0,0].legend(fontsize=9,loc='upper right')
 duration=fs['duration']
-score_bars(axes[0,1],['Smaller corpus\n7,875 windows','Broader corpus\n125,453 windows'],
+score_line(axes[0,1],['Smaller corpus\n7,875 windows','Broader corpus\n125,453 windows'],
            [[r['validation_f1']] for label in ['new_small','new_large']
             for r in duration if r['label']==label and r['tokens']==20000000],
            'Corpus coverage: 68M, +20M tokens',6)
-score_bars(axes[1,0],['Packed text\nwindows','Preserved document\nboundaries'],
+score_line(axes[1,0],['Packed text\nwindows','Preserved document\nboundaries'],
            [[r['validation_f1']] for r in fs['formatting']],
            'Formatting: 68M, +2M Wikipedia tokens',7)
 for name,label,color in [('lr_high','Learning rate 0.0001',COLORS['self']),
@@ -445,6 +476,8 @@ optimizer.step()
     'Training-loop schematic. The exact batch weighting, warmup, gradient accumulation and fixed snapshots are implemented in qa_smol135_fullsft_diagnostic.py and qa_smol135_control.py.')
 text('*Presentation notebook: four executable result-analysis cells; all figures use recorded runs. '
      'Run All redraws the results without training, downloading models, or accessing an unseen test set.*')
+text('**My hypothesis:** insufficient pretraining data may bias subsequent post-training toward '
+     'parameter solutions with poorer generalization.')
 ''', 'Training fit and generalization')
 
 assert len(cells) == 4

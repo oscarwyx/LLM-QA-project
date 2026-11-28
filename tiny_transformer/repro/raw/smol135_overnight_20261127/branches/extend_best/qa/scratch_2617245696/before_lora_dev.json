@@ -1,0 +1,1674 @@
+{
+  "metrics": {
+    "em": 0.0,
+    "f1": 4.449889188698039,
+    "n": 128,
+    "eos_count": 0
+  },
+  "predictions": [
+    {
+      "qid": "56f8e1499e9bad19000a0674",
+      "title": "Gene",
+      "prediction": " The mouse is a model organism, and the mouse is a model organism. The mouse is a model organism, and the mouse is a model organism.\nQuestion: What is the role of the mouse in the mouse?\nAnswer: The mouse is a model organism, and the mouse is a model organism.\nQuestion",
+      "answers": [
+        "common model"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 5.128205128205128,
+      "precision": 2.7027027027027026,
+      "recall": 50.0
+    },
+    {
+      "qid": "57296618af94a219006aa385",
+      "title": "Renewable_energy_commercialization",
+      "prediction": " Tax shifting is a process of increasing the tax base on a particular product or service. It involves raising taxes on a specific product or service, and then raising levies on the products or services.\nThe purpose of tax shifting is to increase the tax base on a particular product or service. It is also known as environmental",
+      "answers": [
+        "to create a more responsive market"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 3.6363636363636362,
+      "precision": 2.0,
+      "recall": 20.0
+    },
+    {
+      "qid": "56df526396943c1400a5d3b1",
+      "title": "Russian_Soviet_Federative_Socialist_Republic",
+      "prediction": " The war between Russia and Russia was fought in 1700. The war between Russia and Russia was fought in 1700. The war between Russia and Russia was fought in 1700. The war between Russia and Russia was fought in 1700. The war between Russia",
+      "answers": [
+        "the Great Northern War"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 4.761904761904762,
+      "precision": 2.564102564102564,
+      "recall": 33.33333333333333
+    },
+    {
+      "qid": "56de2b36cffd8e1900b4b606",
+      "title": "Canadian_Armed_Forces",
+      "prediction": " Canadian forces were deployed in Afghanistan in 2011, under the NATO-led United Nations Security Assistance Force (ISAF) and in 2011, under the NATO-led United Nations Security Assistance Force (ISAF) and in 2011, under the NATO-led United Nations",
+      "answers": [
+        "peacekeeping"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57260cd689a1e219009ac198",
+      "title": "Clothing",
+      "prediction": " Clothing that is too large will not protect the wearer from the elements, including rain, wind, and other weather.\nQuestion: Clothing that is too large will not protect the wearer from the elements, including rain, wind, and other weather.\nAnswer: Clothing that is too large will not protect the wearer from the",
+      "answers": [
+        "protection"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "573423e9d058e614000b69db",
+      "title": "Tucson,_Arizona",
+      "prediction": " The answer is 10 minutes.\nThe answer is 10 minutes.\nThe answer is 10 minutes.\nThe answer is 10 minutes.\nThe answer is 10 minutes.\nThe answer is 10 minutes.\nThe answer is 10 minutes.\nThe",
+      "answers": [
+        "half of the 3.5 miles (5.6 km) to the Rillito River Park"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56dc78b114d3a41400c268bd",
+      "title": "Comprehensive_school",
+      "prediction": " The study was conducted by the National Center for Education Statistics (NCES). The study was conducted by the National Center for Education Statistics (NCES). The study was conducted by the National Center for Education Statistics (NCES).\nThe study was conducted by the National Center for Education Statistics (NCES). The study was",
+      "answers": [
+        "Helmut Fend"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572bf16ef182dd1900d7c799",
+      "title": "Tennessee",
+      "prediction": " The highest recorded temperature ever recorded in Tennessee is −32 °F (−36 °C) at Perryville on December 30, 1917.\nThe lowest recorded temperature ever recorded in Tennessee is −32 °F (−36 °C) at Perryville on December ",
+      "answers": [
+        "113 °F (45 °C)"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 10.526315789473683,
+      "precision": 5.88235294117647,
+      "recall": 50.0
+    },
+    {
+      "qid": "5726d0f1dd62a815002e9124",
+      "title": "Queen_(band)",
+      "prediction": " Queen members are not open to making a regular member of the band in 2014.\nQuestion: Who was the first person to make a regular member of the band in 2014?\nAnswer: The first person to make a regular member of the band in 2014 was",
+      "answers": [
+        "Lambert"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f96f4f9b226e1400dd1443",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " The 155 crosstown street grid was established in 1811 by the City of New York, which was the first city to establish a street grid.\nQuestion: What is the name of the street grid?\nAnswer: The street grid is a grid of streets that are located in Manhattan",
+      "answers": [
+        "Commissioner's Plan of 1811"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 9.090909090909092,
+      "precision": 5.0,
+      "recall": 50.0
+    },
+    {
+      "qid": "56f8ad589e9bad19000a02d4",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " East 3rd, 4th, and 7th Streets is Avenue D, with East 6th Street continuing to Bowery.\nQuestion: What is the East end of East 3rd, 4th, and 7th Streets?\nAnswer: East 3rd, 4",
+      "answers": [
+        "Avenue D"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 11.76470588235294,
+      "precision": 6.25,
+      "recall": 100.0
+    },
+    {
+      "qid": "572658de708984140094c342",
+      "title": "Napoleon",
+      "prediction": " The Robespierres were a group of French soldiers who were sent to the front in the summer of 1794 to fight the French army in the Battle of the Bulge. The French army was under the command of General de la Tour, who was under the command of General de la Tour. The",
+      "answers": [
+        "the Thermidorian Reaction"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570e8afb0dc6ce19002050e7",
+      "title": "Melbourne",
+      "prediction": " The answer is no. Townhouses are found in the suburbs of Melbourne, and in the suburbs of Melbourne. The majority of the population is in the suburbs of Melbourne, and the majority of the population is in the suburbs of Melbourne.\nThe question is: What is the difference between a residential and a commercial building?",
+      "answers": [
+        "metropolitan area (particularly in areas of urban sprawl)"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 8.0,
+      "precision": 4.761904761904762,
+      "recall": 25.0
+    },
+    {
+      "qid": "5730376e04bcaa1900d77397",
+      "title": "British_Isles",
+      "prediction": " The United Kingdom is part of the European Union. The United Kingdom is part of the European Union. The United Kingdom is part of the European Union. The United Kingdom is part of the European Union. The United Kingdom is part of the European Union. The United Kingdom is part of the European Union. The United Kingdom is",
+      "answers": [
+        "European Union (EU)"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 8.333333333333332,
+      "precision": 4.444444444444445,
+      "recall": 66.66666666666666
+    },
+    {
+      "qid": "56e035be7aa994140058e386",
+      "title": "Comics",
+      "prediction": " Japanese manga is a Japanese term for comics. The Japanese word for comics is \"kimono\" (Japanese for \"kimono\"), which is a Japanese word for \"kimono\" (Japanese for \"kimono\").\nThe Japanese word for comics is \"kimono\" (Japanese for \"k",
+      "answers": [
+        "manga"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 5.714285714285714,
+      "precision": 2.941176470588235,
+      "recall": 100.0
+    },
+    {
+      "qid": "56e0a6c4231d4119001ac336",
+      "title": "Russian_Soviet_Federative_Socialist_Republic",
+      "prediction": " The Communist Party of the Russian SFSR was a party of the Russian SFSR, which was a party of the Russian SFSR.\nThe Soviet Union was a party of the Russian SFSR, which was a party of the Russian SFSR, which was a party of the Russian SFS",
+      "answers": [
+        "Yeltsin"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56dde22166d3e219004dad92",
+      "title": "Canadian_Armed_Forces",
+      "prediction": " The goal of the CAF was to provide a unified defence of Europe. The CAF was to provide a unified defence of Europe.\nThe CAF was to provide a unified defence of Europe. The CAF was to provide a unified defence of Europe.\nThe CAF was to provide a unified defence of Europe",
+      "answers": [
+        "the security of Europe"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 8.88888888888889,
+      "precision": 4.761904761904762,
+      "recall": 66.66666666666666
+    },
+    {
+      "qid": "56f9551e9e9bad19000a0831",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " 122nd Street is divided into 122nd Street, W 122nd Street, W 122nd Street, W 122nd Street, W 122nd Street, W 122nd Street, W 122nd Street,",
+      "answers": [
+        "three"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57262af9ec44d21400f3db85",
+      "title": "Korean_War",
+      "prediction": " The Joint Commission was established in 1948 to investigate the causes of the Korean War. The Commission was established in 1948 to investigate the causes of the Korean War. The Commission was established in 1949 to investigate the causes of the Korean War.\nThe Commission was established in",
+      "answers": [
+        "North Korea"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56deea68c65bf219000b3e25",
+      "title": "Canadian_Armed_Forces",
+      "prediction": " The RCN is a member of the United Nations Security Council. The RCN is a member of the United Nations Security Council.\nQuestion: What is the RCN's role in the Canadian Navy?\nAnswer: The RCN is a member of the United Nations Security Council. The RCN is a member of",
+      "answers": [
+        "NATO exercises"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572c84d4dfb02c14005c6b91",
+      "title": "Tennessee",
+      "prediction": " The Methodist Episcopal Church of Tennessee.\nQuestion: Which denomination has its headquarters in Nashville, TN?\nAnswer: The Methodist Episcopal Church of Tennessee.\nQuestion: Which denomination has its headquarters in Nashville, TN?\nAnswer: The Methodist Episcopal Church of Tennessee.\nQuestion: Which denomination has its headquarters in Nashville,",
+      "answers": [
+        "National Baptist Convention"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726801fdd62a815002e875c",
+      "title": "Queen_(band)",
+      "prediction": " The Queen had a bitter split with the company, and the company was in a state of disarray. The Queen had a bitter split with the company, and the company was in a state of disarray. The Queen had a bitter split with the company, and the company was in a state of disarray. The",
+      "answers": [
+        "Trident Studios"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57303660947a6a140053d2ab",
+      "title": "Iran",
+      "prediction": " The Bahai Faith is a non-Muslim religious minority in Iran. The Bahai Faith is a non-Muslim religious minority in Iran. The Bahai Faith is a non-Muslim religious minority in Iran. The Bahai Faith is a non-Muslim religious minority in Iran.\nThe Bahai Faith is a non",
+      "answers": [
+        "since the 19th century"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56e0a1517aa994140058e66b",
+      "title": "Russian_Soviet_Federative_Socialist_Republic",
+      "prediction": " The 1924 Constitution was adopted on January 31, 1924 by the Second Congress of Soviets of the USSR. The 1924 Constitution was adopted on January 31, 1924 by the Second Congress of Soviets of the USSR.\nQuestion: What",
+      "answers": [
+        "the Second Congress of Soviets of the USSR"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 31.57894736842105,
+      "precision": 18.75,
+      "recall": 100.0
+    },
+    {
+      "qid": "570b4b85ec8fbc190045b96a",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " The Persian Gulf War was a war between the United States and the Soviet Union that lasted from 1941 to 1945. The United States and the Soviet Union fought a series of wars that lasted from 1941 to 1945. The United States and the Soviet Union",
+      "answers": [
+        "100 hours"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f85140a6d7ea1400e17556",
+      "title": "Szlachta",
+      "prediction": " No. The nobility were not the same as the nobility. The nobility were not the same as the nobility. The nobility were not the same as the nobility. The nobility were not the same as the nobility. The nobility were not the same as the nobility. The nobility were not the same as the nobility. The nobility",
+      "answers": [
+        "not hereditary"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 5.0,
+      "precision": 2.631578947368421,
+      "recall": 50.0
+    },
+    {
+      "qid": "56f73b54aef2371900625a26",
+      "title": "Slavs",
+      "prediction": " The word \"Slavs\" was used in the national anthem of Serbia and Montenegro in the 1939–1945 period.\nThe word \"Slavs\" was used in the national anthem of Serbia and Montenegro in the 1939–1945 period",
+      "answers": [
+        "2003–2006"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57320e760fdd8d15006c6723",
+      "title": "Bird",
+      "prediction": " Open nesters lay eggs with soft shells made mostly of calcium carbonate. Eggs are laid in the same way as the eggs of other birds, but the eggs are laid in the same way as the eggs of other birds.\nQuestion: What is the difference between a nest and a nest?\nAnswer: A nest is",
+      "answers": [
+        "camouflaged eggs"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 4.166666666666666,
+      "precision": 2.1739130434782608,
+      "recall": 50.0
+    },
+    {
+      "qid": "56f7488caef2371900625ab1",
+      "title": "Slavs",
+      "prediction": " Krashovans is located in the Czech Republic.\nThe answer is that the Krashovans is located in the Czech Republic.\nThe answer is that the Krashovans is located in the Czech Republic.\nThe answer is that the Krashovans is located in the Czech Republic.\nThe",
+      "answers": [
+        "Romania"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572803c04b864d190016422e",
+      "title": "Royal_assent",
+      "prediction": " The sovereign may appear in the House of Lords or in the House of Lords. In the UK, the sovereign may appear in the House of Lords or in the House of Lords. In the UK, the sovereign may appear in the House of Lords or in the House of Lords. In the UK, the sovereign may appear",
+      "answers": [
+        "House of Lords"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 12.5,
+      "precision": 6.666666666666667,
+      "recall": 100.0
+    },
+    {
+      "qid": "5726eeeddd62a815002e9594",
+      "title": "Napoleon",
+      "prediction": " Napoleon was a tyrant and usurper. He was considered a tyrant and usurper by his opponents. His critics charge that he was not significantly troubled when faced with the prospect of war and death for thousands, turned his search for undisputed rule in post-Revolutionary France. His critics charge that he was",
+      "answers": [
+        "Napoleon"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 4.081632653061225,
+      "precision": 2.083333333333333,
+      "recall": 100.0
+    },
+    {
+      "qid": "5726b67f708984140094cea4",
+      "title": "Raleigh,_North_Carolina",
+      "prediction": " 39.5% of the households comprised of what?\nThe average household size in Raleigh was 2.30 persons, and the average family size in Raleigh was 2.30 persons.\nThe average household size in Raleigh was 2.30 persons, and the average family size in",
+      "answers": [
+        "married couples living together"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56dde8e466d3e219004dade1",
+      "title": "Canadian_Armed_Forces",
+      "prediction": " The Canadian Military was a military organization that was formed in 1917. It was formed in 1917 to provide a military force to the British Empire. The Canadian Military was a military organization that was formed in 1917.\nQuestion: What was the Canadian Army known for in",
+      "answers": [
+        "the strategic bombing of German cities"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5730396404bcaa1900d773bd",
+      "title": "Tucson,_Arizona",
+      "prediction": " The city of Tuscon is located in the southern part of the United States, and is located in the southern part of the United States. The city of Tuscon is located in the southern part of the United States, and is located in the southern part of the United States.\nQuestion: What is the difference between",
+      "answers": [
+        "Alice Springs"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726c9c0f1498d1400e8eb38",
+      "title": "Botany",
+      "prediction": " Plants depend on abiotic and biotic factors in their environment. Plants depend on abiotic and biotic factors in their environment. Plants depend on abiotic and biotic factors in their environment.\nQuestion: What are the effects of abiotic and biotic factors on plant growth?\nAnswer: Plants depend on abiotic and biotic factors in their environment. Plants",
+      "answers": [
+        "edaphic (soil) and climatic factors"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 6.779661016949152,
+      "precision": 3.7037037037037033,
+      "recall": 40.0
+    },
+    {
+      "qid": "56f9429c9b226e1400dd12dc",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " The LaptopMD headquarters is located in the center of the city. The LaptopMD headquarters is located in the center of the city.\nThe LaptopMD headquarters is located in the center of the city. The LaptopMD headquarters is located in the center of the city.\nThe L",
+      "answers": [
+        "35th Street"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f7e518aef2371900625c4f",
+      "title": "Szlachta",
+      "prediction": " The name of the tribe was the ród/clan, which was the name of the tribe. The ród/clan was the name of the tribe, and the ród/clan was the name of the tribe. The ród/clan was the name of the tribe",
+      "answers": [
+        "grόd"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570b5c156b8089140040f8c2",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " The German Army was formed in 1918 to fight the German Army in the Mediterranean. The German Army was formed in 1918 to fight the German Army in the Mediterranean. The German Army was formed in 1918 to fight the German Army in the Mediterranean. The German Army was",
+      "answers": [
+        "doughboys"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572ee375dfa6aa1500f8d499",
+      "title": "Modern_history",
+      "prediction": " The Chinese Empire was a major influence in the Asian sphere. The Chinese Empire was a major influence in the Asian sphere. The Chinese Empire was a major influence in the Asian sphere. The Chinese Empire was a major influence in the Asian sphere. The Chinese Empire was a major influence in the Asian sphere. The Chinese Empire was",
+      "answers": [
+        "Chinese dynasties and Japanese shogunates"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 4.166666666666666,
+      "precision": 2.3255813953488373,
+      "recall": 20.0
+    },
+    {
+      "qid": "570d3a4ab3d812140066d588",
+      "title": "General_Electric",
+      "prediction": " GE was a subsidiary of the New York City branch of the GE Corporation. GE was a subsidiary of the New York City branch of the New York City branch of the New York branch of the New York branch of the New York branch of the New York branch of the New York branch of the New York branch of the New",
+      "answers": [
+        "Lexington Avenue"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572f8493a23a5019007fc6c9",
+      "title": "Modern_history",
+      "prediction": " The depression was caused by the economic crisis, which was caused by the economic crisis. The depression was caused by the economic crisis, which was caused by the economic crisis. The depression was caused by the economic crisis, which was caused by the economic crisis. The depression was caused by the economic crisis, which was caused by",
+      "answers": [
+        "virtually every country"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570d2a80b3d812140066d4d3",
+      "title": "General_Electric",
+      "prediction": " The GE's first headquarters was located in New York City. GE's first headquarters was located in New York City. GE's first headquarters was located in New York City. GE's first headquarters was located in New York City. GE's first headquarters was located in New York City. GE's first headquarters was located in New",
+      "answers": [
+        "Schenectady"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572f21aea23a5019007fc4ac",
+      "title": "Modern_history",
+      "prediction": " The European Revolutions of 1848, known as the Spring of Nations or the Year of Revolution, were a series of political upheavals throughout the European continent. The first of these was the Spring of Nations, which was a series of political upheavals in Europe. The second was the Spring of",
+      "answers": [
+        "Spring of Nations or the Year of Revolution"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 29.78723404255319,
+      "precision": 17.5,
+      "recall": 100.0
+    },
+    {
+      "qid": "570fd09a80d9841400ab36a7",
+      "title": "Dell",
+      "prediction": " Dell switched from using primarily ATX motherboards to using primarily ATX motherboards and power supplies with mechanically identical but different wired connectors.\nQuestion: What year did Dell revert its power connectors to the industry standard?\nAnswer: Dell switched from using primarily ATX motherboards to using primarily ATX motherboards and power",
+      "answers": [
+        "2003"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f977969e9bad19000a0976",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " The area of 187th Street is known as the “Cabin’s Corner” and is the main shopping district for the Hudson River area. The area of 187th Street is known as the “Cabin’s Corner” and is the main shopping district for the Hudson River",
+      "answers": [
+        "Hudson Heights"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 5.405405405405405,
+      "precision": 2.857142857142857,
+      "recall": 50.0
+    },
+    {
+      "qid": "572786705951b619008f8c5a",
+      "title": "Alsace",
+      "prediction": " The French Revolution was a period of religious and political unrest in the region. The French Revolution was a period of religious and political unrest in the region. The French Revolution was a period of religious and political unrest in the region. The French Revolution was a period of religious and political unrest in the region. The French Revolution was",
+      "answers": [
+        "Martin Bucer"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572ff0a2947a6a140053ce37",
+      "title": "Iran",
+      "prediction": " Iran has the largest natural gas reserves in the world, which is 100 times the world's reserves. Iran's natural gas reserves are 100 times the world's reserves.\nThe country's natural gas reserves are 100 times the world's reserves. Iran's natural gas reserves are ",
+      "answers": [
+        "natural gas"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 10.256410256410255,
+      "precision": 5.405405405405405,
+      "recall": 100.0
+    },
+    {
+      "qid": "5731e92f0fdd8d15006c6641",
+      "title": "Economy_of_Greece",
+      "prediction": " OECD is a member of the OECD, and is a member of the OECD.\nQuestion: What is the abbreviation OECD?\nAnswer: OECD is a member of the OECD.\nQuestion: What is the abbreviation OECD?\nAnswer: OECD is a member of the OECD.\nQuestion: What is the abbreviation OECD",
+      "answers": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 4.651162790697675,
+      "precision": 2.7027027027027026,
+      "recall": 16.666666666666664
+    },
+    {
+      "qid": "57264781f1498d1400e8daf9",
+      "title": "Poultry",
+      "prediction": " The geese are an important part of the poultry industry. The geese are a valuable source of protein, vitamins, minerals, and vitamins. The geese are also a source of protein for the poultry industry. The geese are also a source of protein for the poultry industry.\nThe geese are a valuable source of protein, vitamins",
+      "answers": [
+        "Despite their early domestication, geese have never gained the commercial importance of chickens and ducks."
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 10.714285714285714,
+      "precision": 7.142857142857142,
+      "recall": 21.428571428571427
+    },
+    {
+      "qid": "572bd14c34ae481900deaf17",
+      "title": "Tennessee",
+      "prediction": " Tennessee was the 16th state of the United States.\nQuestion: What was Tennessee’s first constitution?\nAnswer: Tennessee was the 16th state of the United States.\nQuestion: What was Tennessee’s first constitution?\nAnswer: Tennessee was the 16th state of the",
+      "answers": [
+        "June 1, 1796"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f73b54aef2371900625a23",
+      "title": "Slavs",
+      "prediction": " The word \"Slavs\" was used in the national anthem of the Slovak Republic (1939–1992) and Yugoslavia (1992–2003).\nThe word \"Slavs\" was used in the national anthem of the Slovak Republic (19",
+      "answers": [
+        "1939–1945"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56e7960900c9c71400d7730f",
+      "title": "University_of_Kansas",
+      "prediction": " The program was launched in 1965. The program was launched in 1965. The program was launched in 1966. The program was launched in 1967. The program was launched in 1968. The program was launched in 196",
+      "answers": [
+        "1965"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 6.451612903225806,
+      "precision": 3.3333333333333335,
+      "recall": 100.0
+    },
+    {
+      "qid": "56f8ba5a9b226e1400dd0ebb",
+      "title": "Gene",
+      "prediction": " The process of reading the information encoded in a gene's DNA and producing the specified protein is called gene expression.\nQuestion: How many steps are required to read the information encoded in a gene's DNA and produce the specified protein?\nAnswer: The process of reading the information encoded in a gene's DNA and producing the",
+      "answers": [
+        "two steps are required"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 12.5,
+      "precision": 6.8181818181818175,
+      "recall": 75.0
+    },
+    {
+      "qid": "56f7f437aef2371900625cd0",
+      "title": "Szlachta",
+      "prediction": " The Możni (Magnates) were the most powerful and powerful of the Możni (Magnates) and were the most powerful of the Możni (Magnates) and were the most powerful of the Możni (Magnates) and were the most powerful of the Mo�",
+      "answers": [
+        "możni"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 6.451612903225806,
+      "precision": 3.3333333333333335,
+      "recall": 100.0
+    },
+    {
+      "qid": "5726ac12708984140094cd77",
+      "title": "Somerset",
+      "prediction": " 120 tiers\nQuestion: How many tiers 120 tiers are in Somerset?\nAnswer: 120 tiers\nQuestion: How many tiers 120 tiers are in Somerset?\nAnswer: 120 tiers\nQuestion: How many t",
+      "answers": [
+        "The ceremonial county of Somerset consists of a two-tier non-metropolitan county"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 5.128205128205128,
+      "precision": 3.3333333333333335,
+      "recall": 11.11111111111111
+    },
+    {
+      "qid": "573416fcd058e614000b691a",
+      "title": "Richmond,_Virginia",
+      "prediction": " Long Pump is located in the southeast corner of the city.\nQuestion: What is the name of the city of Richmond?\nAnswer: Richmond is located in the southeast corner of the city.\nQuestion: What is the name of the city of Richmond?\nAnswer: Richmond is located in the southeast corner of the",
+      "answers": [
+        "west"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57345714acc1501500babe18",
+      "title": "Richmond,_Virginia",
+      "prediction": " The Richmond Times-Dispatch is the largest newspaper in Richmond, and is owned by BH Media. The Richmond Times-Dispatch is owned by BH Media, a subsidiary of Warren Buffett's Berkshire Hathaway company. The Richmond Times-Dispatch is owned by BH Media",
+      "answers": [
+        "120,000"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57343917d058e614000b6b4c",
+      "title": "Tucson,_Arizona",
+      "prediction": " The most famous writers of the city are:\n- Edward Abbey\n- Erskine Caldwell\n- Barbara Kingsolver\n- Erskine Caldwell\n- Erskine Caldwell\n- Erskine Caldwell\n- Erskine Caldwell\n- Erskine",
+      "answers": [
+        "Edward Abbey, Erskine Caldwell, Barbara Kingsolver and David Foster Wallace"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 38.70967741935484,
+      "precision": 28.57142857142857,
+      "recall": 60.0
+    },
+    {
+      "qid": "570c329dec8fbc190045bd82",
+      "title": "Federal_Bureau_of_Investigation",
+      "prediction": " The FBI was a group of Puerto Rican leaders who were involved in the 1930s and 1940s. They were the first to use the FBI’s intelligence to investigate the 1930s Puerto Rican independence movement.\nThe FBI was a group of Puerto Rican leaders who",
+      "answers": [
+        "Pedro Albizu Campos"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572f3211b2c2fd1400567f6e",
+      "title": "Modern_history",
+      "prediction": " The Bourbon Restoration was a period of liberal constitutional monarchy in France under King Louis-Philippe. The Bourbon Dynasty was a period of liberal constitutional monarchy in France under King Louis-Philippe. The Bourbon Dynasty was a period of liberal constitutional monarchy in France under King Louis-Philippe. The",
+      "answers": [
+        "Allies restored the Bourbon Dynasty to the French throne."
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 8.695652173913043,
+      "precision": 5.128205128205128,
+      "recall": 28.57142857142857
+    },
+    {
+      "qid": "573243d40fdd8d15006c68a7",
+      "title": "Armenians",
+      "prediction": " The Seljuk Turks were the first to invade Armenia in the 11th century. They were the first to invade Armenia in the 11th century. The Seljuk Turks were the first to invade Armenia in the 11th century.\nQuestion: Who was the first to invade Armenia in",
+      "answers": [
+        "Seljuk"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 5.263157894736842,
+      "precision": 2.7027027027027026,
+      "recall": 100.0
+    },
+    {
+      "qid": "56de8542cffd8e1900b4b9da",
+      "title": "Warsaw_Pact",
+      "prediction": " The Soviet Union was not prepared to invade the Soviet Union. The Soviet Union was prepared to invade the Soviet Union. The Soviet Union was prepared to invade the Soviet Union. The Soviet Union was prepared to invade the Soviet Union. The Soviet Union was prepared to invade the Soviet Union. The Soviet Union was prepared to invade the",
+      "answers": [
+        "Western Europe"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5728230b4b864d1900164542",
+      "title": "John_von_Neumann",
+      "prediction": " The Haar theorem is a general theory of the number system. It is a general theory of the number system. It is a general theory of the number system. It is a general theory of the number system.\nThe Haar theorem is a general theory of the number system. It is a general theory of the",
+      "answers": [
+        "Hilbert's fifth problem in the case of compact groups"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 4.0,
+      "precision": 2.380952380952381,
+      "recall": 12.5
+    },
+    {
+      "qid": "56e02a437aa994140058e2dd",
+      "title": "Comics",
+      "prediction": " The 1990s saw the emergence of a new genre of comics, the genre of comics that was popular in the 1980s. The genre of comics was dominated by the genre of comics that was popular in the 1980s. The genre of comics that was popular in",
+      "answers": [
+        "1980s"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 5.263157894736842,
+      "precision": 2.7027027027027026,
+      "recall": 100.0
+    },
+    {
+      "qid": "5726f6845951b619008f837f",
+      "title": "Napoleon",
+      "prediction": " The main goal of Napoleon's followers was to create a new order of things, a new order of things, and a new order of things. The new order of things was the order of things, and the new order of things was the order of things.\nThe new order of things was the order of things,",
+      "answers": [
+        "the Bourbon regime"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56ddf73e4396321400ee2523",
+      "title": "Institute_of_technology",
+      "prediction": " Germany has the highest ratio of universities of technology to standard universities.\nThe answer is: Germany has the highest ratio of universities of technology to standard universities.\nThe answer is: Germany has the highest ratio of universities of technology to standard universities.\nThe answer is: Germany has the highest ratio of universities of technology to",
+      "answers": [
+        "Saxony"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56ddfe9d4396321400ee2539",
+      "title": "Institute_of_technology",
+      "prediction": " The degree is a combination of two or more years of study in a university or university. The degree is usually offered in the form of a bachelor's degree, but it is not compulsory.\nThe degree is usually offered in the form of a bachelor's degree, but it is not compulsory.\nThe degree is usually",
+      "answers": [
+        "three"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f8b9549e9bad19000a03b7",
+      "title": "Gene",
+      "prediction": " A gene is defined as a union of genomic sequences encoding a coherent set of potentially overlapping functional products.\nThe definition of a gene is a union of genomic sequences encoding a coherent set of potentially overlapping functional products.\nThe definition of a gene is a union of genomic sequences encoding a coherent set of potentially overlapping functional products.",
+      "answers": [
+        "their specific DNA loci"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5734596aacc1501500babe2d",
+      "title": "Richmond,_Virginia",
+      "prediction": " The Governor's School is located in the city of Richmond, Virginia. The school is located in the city of Richmond, Virginia.\nQuestion: What is the name of the school?\nAnswer: The school is located in the city of Richmond, Virginia.\nQuestion: What is the name of the school?\n",
+      "answers": [
+        "Maggie L. Walker"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57278e565951b619008f8d76",
+      "title": "Botany",
+      "prediction": " The genus Pereskia is a genus of trees or bushes with a large number of leaves. The genus Echinocactus is a genus of trees or bushes with a large number of leaves. The genus Echinocactus is a genus of trees or bushes with a large number of leaves. The genus Echin",
+      "answers": [
+        "pad-like structures"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f8d9269e9bad19000a05f4",
+      "title": "Gene",
+      "prediction": " The genes that result from eukaryotic gene duplication are called pseudogenes. The pseudogenes are the genes that are not part of the genome. The pseudogenes are the genes that are part of the genome. The pseudogenes are the genes that are part of the genome. The pseudogenes are the genes that are part of the",
+      "answers": [
+        "paralogs"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57269a18dd62a815002e8aca",
+      "title": "Napoleon",
+      "prediction": " Frederick William III was a Prussian-Prussian prince who was a member of the Prussian-Prussian War. He was a member of the Prussian-Prussian War, and was a member of the Prussian-Prussian War. Frederick William III was a member of the Prussian-Prussian War, and was a member",
+      "answers": [
+        "Queen Louise"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57269fa7708984140094cc09",
+      "title": "Napoleon",
+      "prediction": " The Treaty of Tilsit was signed in 1801. The Treaty of Tilsit was signed in 1802. The Treaty of Tilsit was signed in 1803. The Treaty of Tilsit was signed in 1804. The Treaty of T",
+      "answers": [
+        "Tilsit"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 6.25,
+      "precision": 3.225806451612903,
+      "recall": 100.0
+    },
+    {
+      "qid": "572f87ec947a6a140053ca2d",
+      "title": "Modern_history",
+      "prediction": " The League of Nations was created after World War I, and was created after World War II. The League of Nations was created after World War II, and was created after World War II. The League of Nations was created after World War II, and was created after World War II.\nThe League of Nations was created",
+      "answers": [
+        "bellicosity of Nazi Germany, Imperial Japan, the Soviet Union, and Mussolini's Italy, and by the non-participation of the United States"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 11.428571428571429,
+      "precision": 7.547169811320755,
+      "recall": 23.52941176470588
+    },
+    {
+      "qid": "57345a6cacc1501500babe41",
+      "title": "Richmond,_Virginia",
+      "prediction": " The total number of airlines operating out of Richmond International Airport is 1,000,000.\nQuestion: How many airlines operate out of Richmond International Airport?\nAnswer: The total number of airlines operating out of Richmond International Airport is 1,000,000.\nQuestion",
+      "answers": [
+        "nine"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57320cb40fdd8d15006c671b",
+      "title": "Bird",
+      "prediction": " Male and female\nThe male and female are the most common birds in the polyandrous phalaropes. Males are the most common bird in the polyandrous phalaropes. Males are the most common bird in the polyandrous phalaropes.\nThe female is the most common bird in",
+      "answers": [
+        "Females"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57262d6838643c19005ad2a7",
+      "title": "Korean_War",
+      "prediction": " The Chinese Communists were supported by the North Korean government with matériel and manpower. The North Korean government provided the Chinese Communists with a safe refuge for non-combatants and communications with the rest of China. The Chinese Communists also provided the Chinese Communists with a safe refuge for non-combatants and communications with",
+      "answers": [
+        "North Korean government"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 13.043478260869565,
+      "precision": 6.976744186046512,
+      "recall": 100.0
+    },
+    {
+      "qid": "57281be43acd2414000df4b7",
+      "title": "St._John%27s,_Newfoundland_and_Labrador",
+      "prediction": " The new zone will allow for buildings of greater height to be built in the area of the commercial central retail area. The new zone will allow for buildings of greater height to be built in the area of the commercial central retail area.\nThe new zone will allow for buildings of greater height to be built in the area of",
+      "answers": [
+        "heritage regulations"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570b53996b8089140040f882",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " The Navy was to provide a means of carrying out the mission of the United States. The Navy was to provide a means of carrying out the mission of the United States. The Navy was to provide a means of carrying out the mission of the United States.\nQuestion: What was the purpose of this order?\nAnswer",
+      "answers": [
+        "to demonstrate the Navy's capability to extend to the global theater"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 11.320754716981133,
+      "precision": 6.8181818181818175,
+      "recall": 33.33333333333333
+    },
+    {
+      "qid": "56df5ac48bc80c19004e4b0b",
+      "title": "Russian_Soviet_Federative_Socialist_Republic",
+      "prediction": " The Karachays were expelled from the USSR in 1943.\nThe Karachays were expelled from the USSR in 1943.\nThe Karachays were expelled from the USSR in 1943.\nThe Karachays were expelled from the USSR in 19",
+      "answers": [
+        "Joseph Stalin"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570c30996b8089140040fbf0",
+      "title": "Federal_Bureau_of_Investigation",
+      "prediction": " The FBI's main tool against organized crime is the Racketeer Influenced and Corrupt Organizations (RICO) Act. The Racketeer Influenced and Corrupt Organizations (RICO) Act is a federal law that was enacted in 1970 to protect the rights of organized crime victims.",
+      "answers": [
+        "RICO"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 5.405405405405405,
+      "precision": 2.7777777777777777,
+      "recall": 100.0
+    },
+    {
+      "qid": "5728253a2ca10214002d9ef5",
+      "title": "Brigham_Young_University",
+      "prediction": " BYU is a 10-year university, and its enrollment is 100,000 students. The university's enrollment is 100,000 students, and its enrollment is 100,000 students.\nThe university's enrollment is 100",
+      "answers": [
+        "11"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f8dbb99e9bad19000a0607",
+      "title": "Gene",
+      "prediction": " Horizontal gene transfer is a common source of new genes in prokaryotes, often thought to contribute more to genetic variation than gene duplication. Horizontal gene transfer is a common source of new genes in prokaryotes, often thought to contribute more to adaptive metabolic functions.\nQuestion: What is horizontal gene transfer?\nAnswer:",
+      "answers": [
+        "prokaryotes"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 4.0,
+      "precision": 2.0408163265306123,
+      "recall": 100.0
+    },
+    {
+      "qid": "572f6ea004bcaa1900d7694b",
+      "title": "Modern_history",
+      "prediction": " The Bolsheviks were overthrown in 1917. The Bolsheviks were overthrown in 1918. The Bolsheviks were overthrown in 1920. The Bolsheviks were overthrown in 1921.\nQuestion: What happened in October of 1917?\nAnswer",
+      "answers": [
+        "a red faction revolution"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572812962ca10214002d9d42",
+      "title": "St._John%27s,_Newfoundland_and_Labrador",
+      "prediction": " The Vickers Vimy V-1000 was a 1919-1920 aircraft, which was the first non-stop transatlantic flight, and was the first non-stop transatlantic flight. The Vickers V-1000 was a 1919-1",
+      "answers": [
+        "replica Vickers Vimy"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 16.0,
+      "precision": 9.090909090909092,
+      "recall": 66.66666666666666
+    },
+    {
+      "qid": "56e79cf000c9c71400d773b6",
+      "title": "University_of_Kansas",
+      "prediction": " The National Debate Tournament is a national contest in the United States. The contest is held in the United States on the first Monday in October. The contest is held in the United States on the second Monday in October. The contest is held in the United States on the second Monday in October. The contest is held in",
+      "answers": [
+        "5"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56e0a5b6231d4119001ac323",
+      "title": "Russian_Soviet_Federative_Socialist_Republic",
+      "prediction": " On June 12, 1990, the Congress of People's Deputies of the Republic adopted the Declaration of State Sovereignty of the Russian SFSR adopted by the Congress of People's Deputies of the Republic.\nThe Congress of People's Deputies of the Republic adopted the Declaration of State",
+      "answers": [
+        "June 12, 1990"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 15.384615384615385,
+      "precision": 8.333333333333332,
+      "recall": 100.0
+    },
+    {
+      "qid": "57281c093acd2414000df4bd",
+      "title": "John_von_Neumann",
+      "prediction": " The axiomatic system of the theory of sets was formulated by the German mathematician and mathematician, Hermann von Neumann, in 1930. In 1931, the German mathematician and mathematician, Hermann von Neumann, proposed a new axiomatic system of the theory of sets. In 1932",
+      "answers": [
+        "Kurt Gödel"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f93cda9e9bad19000a0817",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " Madison Avenue is at the end of 24th Street and Madison Avenue is at the end of 25th Street.\nQuestion: Which park is at the end of 24th Street and Madison Avenue?\nAnswer: Madison Avenue is at the end of 24th Street and Madison Avenue is",
+      "answers": [
+        "Madison Square Park"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 8.88888888888889,
+      "precision": 4.761904761904762,
+      "recall": 66.66666666666666
+    },
+    {
+      "qid": "570c26b0ec8fbc190045bca9",
+      "title": "Federal_Bureau_of_Investigation",
+      "prediction": " The FBI is a federal agency that is responsible for the administration of national security. The FBI is a federal agency that is responsible for the administration of national security. The FBI is a federal agency that is responsible for the administration of national security.\nQuestion: What is the FBI's role in the United States?\nAnswer",
+      "answers": [
+        "FBI is primarily a domestic agency"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 12.0,
+      "precision": 6.666666666666667,
+      "recall": 60.0
+    },
+    {
+      "qid": "573445d3879d6814001ca45b",
+      "title": "Richmond,_Virginia",
+      "prediction": " The 1919 Broad Street Union Station was built in 1919. The 1919 Broad Street Union Station was built in 1920. The 1920 Broad Street Union Station was built in 1921. The 1920 Broad",
+      "answers": [
+        "neoclassical"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f8aaba9b226e1400dd0dae",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " The numbered streets begin just north of East Houston Street, and then extend east to Greenwich Village.\nThe numbered streets begin just north of East Houston Street, and then extend east to Greenwich Village.\nThe numbered streets begin just north of East Houston Street, and then extend east to Greenwich Village.\nThe numbered streets begin",
+      "answers": [
+        "East Houston Street"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 11.11111111111111,
+      "precision": 5.88235294117647,
+      "recall": 100.0
+    },
+    {
+      "qid": "5728ab684b864d1900164bf3",
+      "title": "Brigham_Young_University",
+      "prediction": " The BYU Broadcasting Technical Operations Center is a non-profit organization that provides programming and programming services to the public. The BYU Broadcasting Technical Operations Center is a non-profit organization that provides programming and programming services to the public. The BYU Broadcasting Technical Operations Center is a non-profit organization that provides programming and programming",
+      "answers": [
+        "BYU Television International"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 4.166666666666666,
+      "precision": 2.2222222222222223,
+      "recall": 33.33333333333333
+    },
+    {
+      "qid": "56f7fd1faef2371900625d3a",
+      "title": "Szlachta",
+      "prediction": " The sejm was granted by the sejm. The sejm was granted by the sejm. The sejm was granted by the sejm. The sejm was granted by the sejm. The sejm was granted by the sejm. The sejm",
+      "answers": [
+        "szlachta clan"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56de15cd4396321400ee25bf",
+      "title": "Institute_of_technology",
+      "prediction": " The 10th grade standardized exams are the most popular in Pakistan. The 10th grade standardized exams are the most popular in Pakistan.\nQuestion: How many years does it take to earn a diploma from polytechnic schools in Pakistan?\nAnswer: The 10th grade standardized exams are the",
+      "answers": [
+        "three"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56de05334396321400ee2552",
+      "title": "Iranian_languages",
+      "prediction": " The Iranian language is a mixture of Persian, Persian, and Aramaic. The Iranian language is a mixture of Persian, Persian, and Aramaic. The Iranian language is a mixture of Persian, Persian, and Aramaic. The Iranian language is a mixture of Persian, Persian, and Aramaic. The Iranian language is a mixture of Persian",
+      "answers": [
+        "Eastern"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f96f4f9b226e1400dd1444",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " Harlem and Washington Heights are the same neighborhood.\nThe 155th Street is the boundary between Harlem and Washington Heights.\nThe 155th Street is the boundary between Harlem and Washington Heights.\nThe 155th Street is the boundary between Harlem and Washington Heights.\nThe 1",
+      "answers": [
+        "Washington Heights"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 10.81081081081081,
+      "precision": 5.714285714285714,
+      "recall": 100.0
+    },
+    {
+      "qid": "5727a7132ca10214002d92f0",
+      "title": "Alsace",
+      "prediction": " The suspension of German teaching in schools was a major issue in the 1920s. The German government, in line with its traditional language policy, had been trying to suppress the use of German as a language of education. The German government, in line with its traditional language policy, had been trying to suppress",
+      "answers": [
+        "1927"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "573438bbd058e614000b6b44",
+      "title": "Tucson,_Arizona",
+      "prediction": " The Procession is a non-motorized parade, which is held at sundown, and is organized and funded by the non-profit arts organization The Mouths One Stomach. The parade is followed by performances on an outdoor stage, culminating in the burning of an urn in which written prayers have been collected from",
+      "answers": [
+        "Many Mouths One Stomach"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 13.043478260869565,
+      "precision": 7.142857142857142,
+      "recall": 75.0
+    },
+    {
+      "qid": "56f7302e711bf01900a44a49",
+      "title": "Slavs",
+      "prediction": " The Soviet Union was a major player in the war against the Soviet Union. The Soviet Union was a major player in the war against the Soviet Union. The Soviet Union was a major player in the war against the Soviet Union. The Soviet Union was a major player in the war against the Soviet Union.\nQuestion: What",
+      "answers": [
+        "The Nazi Hunger Plan and Generalplan Ost"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f7626aaef2371900625b85",
+      "title": "Slavs",
+      "prediction": " The Gorals of southern Poland and northern Slovakia are partially descended from Romance-speaking Vlachs who migrated into the region from the 14th to the 17th centuries and were absorbed into the local population.\nThe Gorals of southern Poland and northern Slovakia are partially descended from Romance-speaking V",
+      "answers": [
+        "southern Poland and northern Slovakia"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 21.73913043478261,
+      "precision": 12.195121951219512,
+      "recall": 100.0
+    },
+    {
+      "qid": "572f96ce947a6a140053ca92",
+      "title": "Modern_history",
+      "prediction": " China was a member of the Communist Party of China (CPC) and was a member of the Communist Party of China (CPC). The CPC was a communist party that was founded in 1949. The CPC was a communist party that was founded in 1949. The CP",
+      "answers": [
+        "the People's Republic of China."
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 9.75609756097561,
+      "precision": 5.405405405405405,
+      "recall": 50.0
+    },
+    {
+      "qid": "56df13b6c65bf219000b3f3c",
+      "title": "Warsaw_Pact",
+      "prediction": " The Warsaw Pact was a pact between the United States and the Soviet Union that was signed in 1945. The Warsaw Pact was a pact between the United States and the Soviet Union that was signed in 1945. The Warsaw Pact was a pact between the United States and the Soviet Union that was",
+      "answers": [
+        "Europe"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570b421bec8fbc190045b928",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " The Confederate forces were not the only ones to attack Fort Sumter. The Confederate forces were also the only ones to attack Fort Sumter. The Confederate forces were also the only ones to attack Fort Sumter.\nThe Confederate forces were also the only ones to attack Fort Sumter. The Confederate forces were also the only",
+      "answers": [
+        "April 12, 1861"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726715df1498d1400e8dfd2",
+      "title": "Napoleon",
+      "prediction": " 1,000.\nThe answer is 1,000.\nThe answer is 1,000.\nThe answer is 1,000.\nThe answer is 1,000.\nThe answer is 1,000.\nThe",
+      "answers": [
+        "1,500"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726ec2bdd62a815002e955a",
+      "title": "Korean_War",
+      "prediction": " The answer is no. The Chinese troops suffered from a shortage of manpower, and the Chinese troops suffered from a shortage of supplies. The Chinese troops suffered from a shortage of manpower, and the Chinese troops suffered from a shortage of supplies. The Chinese troops suffered from a shortage of supplies, and the Chinese troops suffered from a",
+      "answers": [
+        "Chinese troops"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 8.51063829787234,
+      "precision": 4.444444444444445,
+      "recall": 100.0
+    },
+    {
+      "qid": "573423e9d058e614000b69de",
+      "title": "Tucson,_Arizona",
+      "prediction": " The Central Tucson Shopping District is located in the middle of the city. The Central Tucson Shopping District is located in the middle of the city. The Central Tucson Shopping District is located in the middle of the city. The Central Tucson Shopping District is located in the middle of the city. The Central Tucson Shopping District is located in",
+      "answers": [
+        "Fourth Avenue Shopping District"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 7.8431372549019605,
+      "precision": 4.25531914893617,
+      "recall": 50.0
+    },
+    {
+      "qid": "572f78e104bcaa1900d769c9",
+      "title": "Modern_history",
+      "prediction": " Sun Yat-Sen was convinced that the Chinese Communist Party (CCP) was the only legitimate government in China. He was convinced that the Chinese Communist Party (CCP) was the only legitimate government in China. He was convinced that the Chinese Communist Party (CCP) was the only legitimate government in China.",
+      "answers": [
+        "aid"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570b38466b8089140040f812",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " The French were the first to invade North America, and the first to invade North America. The French were the first to invade North America, and the first to invade North America.\nQuestion: What was the French colony called?\nAnswer: The French were the first to invade North America, and the first to invade",
+      "answers": [
+        "Acadia"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726b0ca708984140094cdf4",
+      "title": "Napoleon",
+      "prediction": " Napoleon was a very powerful man, and he was a very powerful man. He was a very powerful man, and he was very powerful. He was very powerful, and he was very powerful. He was very powerful, and he was very powerful. He was very powerful, and he was very powerful. He was very",
+      "answers": [
+        "January 1810"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56de4d9ecffd8e1900b4b7e2",
+      "title": "Institute_of_technology",
+      "prediction": " The Banská Akadémia was founded in 1764. The first university was founded in 1764. The first university was founded in 1764. The first university was founded in 1764. The first university was founded in 1764",
+      "answers": [
+        "1735"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726884cf1498d1400e8e2f6",
+      "title": "Korean_War",
+      "prediction": " The Korean People's Army was a force of 1,000,000 men, mostly from the North, who were sent to the South to fight the Japanese. The South Koreans were also sent to the South to fight the Japanese. The South Koreans were also sent to the South to fight the Japanese",
+      "answers": [
+        "Syngman Rhee"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570d35c7b3d812140066d55b",
+      "title": "General_Electric",
+      "prediction": " GE has invested $1.4 billion in the project since 2008. GE has invested $1.4 billion in the project since 2008. GE has invested $1.4 billion in the project since 2008.\nQuestion: What is the impact of GE’",
+      "answers": [
+        "biogas"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "573420364776f419006618df",
+      "title": "Tucson,_Arizona",
+      "prediction": " The city of Tucson ranks 10th in the US. The city of Tucson ranks 10th in the US. The city of Tucson ranks 10th in the US. The city of Tucson ranks 10th in the US. The city of Tucson ranks 10th in the US",
+      "answers": [
+        "32nd largest"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f6e8fb3d8e2e1400e372b5",
+      "title": "Slavs",
+      "prediction": " Slavs are the largest Indo-European ethnic group in Europe. They inhabit Central Europe, Eastern Europe, North Asia and Central Asia.\nThe Slavs are the largest Indo-European ethnic group in Europe. They inhabit Central Europe, Eastern Europe, North Asia and Central Asia.\nThe Slavs are the largest Indo",
+      "answers": [
+        "They inhabit Central Europe, Eastern Europe, Southeast Europe, North Asia and Central Asia."
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 43.63636363636363,
+      "precision": 28.57142857142857,
+      "recall": 92.3076923076923
+    },
+    {
+      "qid": "56f8b1989b226e1400dd0e28",
+      "title": "Gene",
+      "prediction": " The regulatory region is a region of the DNA that is not bound to transcription factors. The regulatory region is a region of the DNA that is not bound to transcription factors.\nQuestion: What happens when a regulatory region binds to transcription factors?\nAnswer: The regulatory region is a region of the DNA that is not bound",
+      "answers": [
+        "the DNA to loop"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 8.0,
+      "precision": 4.25531914893617,
+      "recall": 66.66666666666666
+    },
+    {
+      "qid": "572ca85f750c471900ed4cbe",
+      "title": "Tennessee",
+      "prediction": " The Tennessee Department of Safety is responsible for all road safety violations in the state. The Department of Transportation is responsible for all road safety violations in the state. The Department of Transportation is responsible for all road safety violations in the state.\nQuestion: What is the law enforcement agency?\nAnswer: The Tennessee Department of Transportation",
+      "answers": [
+        "Highway Patrol"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570b47b6ec8fbc190045b959",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " The United States was the first country to use the bombing campaign in the Vietnam War. The United States was the first country to use the bombing campaign in the Vietnam War. The United States was the first country to use the bombing campaign in the Vietnam War.\nQuestion: What was the role of the United States in the",
+      "answers": [
+        "the White House"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572678ca5951b619008f73ad",
+      "title": "Brigham_Young_University",
+      "prediction": " BYU is the largest private university in the United States, with 29,672 on-campus students. BYU is the largest private university in the United States, with 29,672 on-campus students. BYU is the largest private university in the United States, with ",
+      "answers": [
+        "29,672"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 5.88235294117647,
+      "precision": 3.0303030303030303,
+      "recall": 100.0
+    },
+    {
+      "qid": "572971b83f37b319004783d9",
+      "title": "Renewable_energy_commercialization",
+      "prediction": " The Stern Review report found that the US mid-term elections in November 2006 were a success, and the Stern Review report found that the US mid-term elections were a success. The Stern Review report found that the US mid-term elections were a success, and the Stern Review report found that the",
+      "answers": [
+        "Stern Review"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 9.523809523809524,
+      "precision": 5.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "570e7c160b85d914000d7f41",
+      "title": "Melbourne",
+      "prediction": " The game show capital of Australia is known as the game show capital of Australia.\nQuestion: Which city is known as the game show capital of Australia?\nAnswer: The game show capital of Australia is known as the game show capital of Australia.\nQuestion: Which city is known as the game show capital of Australia",
+      "answers": [
+        "Melbourne"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572823673acd2414000df575",
+      "title": "Brigham_Young_University",
+      "prediction": " BYU's size ranks among the top 10 universities in the United States. BYU's size ranks among the top 10 universities in the U.S.\nThe BYU size ranks among the top 10 universities in the U.S.\nThe BYU size ranks among the top ",
+      "answers": [
+        "the third largest"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "573115ade6313a140071cc12",
+      "title": "Bird",
+      "prediction": " The dominant group of avialans was the enantiornithes, or \"opposite birds\" because the construction of their shoulder bones was in reverse to that of modern birds. The enantiornithes were the dominant group of avialans during the Cretaceous period, and the enantiornithes were",
+      "answers": [
+        "enantiornithes"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 5.555555555555555,
+      "precision": 2.857142857142857,
+      "recall": 100.0
+    },
+    {
+      "qid": "56f83269aef2371900625ef0",
+      "title": "Szlachta",
+      "prediction": " The rulers of the magnates were the most powerful and powerful families in the world. They were the most powerful and powerful families in the world.\nThe rulers of the magnates were the most powerful and powerful families in the world. They were the most powerful and powerful families in the world.\nThe rulers of the",
+      "answers": [
+        "often rivalled"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5728241e3acd2414000df58a",
+      "title": "John_von_Neumann",
+      "prediction": " The von Neumann algebras are the basic unit of the von Neumann algebra. The von Neumann algebras are the basic unit of the von Neumann algebra. The von Neumann algebras are the basic unit of the von Neumann algebra.\nThe von Neumann algebras are the basic unit of the von Neumann algebra",
+      "answers": [
+        "study of rings of operators"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 8.88888888888889,
+      "precision": 5.0,
+      "recall": 40.0
+    },
+    {
+      "qid": "570b53996b8089140040f880",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " The US Navy was a modernized, modernized, and modernized naval power strategy. The US Navy was a modernized, modernized, and modernized naval power strategy. The US Navy was a modernized, modernized, and modernized naval power strategy. The US Navy was a modernized, modernized",
+      "answers": [
+        "the Great White Fleet"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56de11834396321400ee25ae",
+      "title": "Institute_of_technology",
+      "prediction": " In 1990, the New Zealand government began consolidation of the tertiary education system. In 1991, the government began consolidation of the tertiary education system. In 1992, the government began consolidation of the tertiary education system. In 1993, the government began consolidation",
+      "answers": [
+        "1990s"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5730103fa23a5019007fcce3",
+      "title": "Tucson,_Arizona",
+      "prediction": " The campus of the University of Arizona is located in the downtown area of the campus. The campus is located in the downtown area of the campus. The campus is located in the downtown area of the campus. The campus is located in the downtown area of the campus. The campus is located in the downtown area of the campus",
+      "answers": [
+        "Fourth Avenue Shopping District"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  ]
+}

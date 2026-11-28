@@ -77,6 +77,22 @@
       "order_sha256": "b5e865efae8d6a98ef64350cb5225b32251eb29dc8fedc2c74576cc80e897a6b"
     }
   ],
+  "lora_before": [
+    {
+      "model": "Self",
+      "validation_f1": 4.449889188698039,
+      "validation_em": 0.0,
+      "n": 128,
+      "evaluation": "One greedy evaluation of the unchanged pretrained base"
+    },
+    {
+      "model": "Official",
+      "validation_f1": 7.320467638460897,
+      "validation_em": 0.0,
+      "n": 128,
+      "evaluation": "One greedy evaluation of the unchanged pretrained base"
+    }
+  ],
   "lora_config": {
     "epochs": 2,
     "micro_batch_size": 4,

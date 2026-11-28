@@ -10,6 +10,16 @@
     "sha256": "de0a36dff6d2695e3182f01822cc9913c74b6533074a8c2d6168a06755511a9b"
   },
   {
+    "original_workspace_path": "output/experiments/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/base_metrics.json",
+    "packaged_path": "repro/raw/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/base_metrics.json",
+    "sha256": "0d8dd516c4e1e43606756d8f1be32d2d2b13b1b0a7617547292c6b00fc5061da"
+  },
+  {
+    "original_workspace_path": "output/experiments/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/before_lora_dev.json",
+    "packaged_path": "repro/raw/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/before_lora_dev.json",
+    "sha256": "a297106dae07ca2c35b9adffc52d5e45a4b1a02f853c6a63731fd797f9df13f2"
+  },
+  {
     "original_workspace_path": "output/experiments/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/seed17/result.json",
     "packaged_path": "repro/raw/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/seed17/result.json",
     "sha256": "af282ad4818b455bc24e7dbf5dbfbdef45aecb87e7d225ecb3790aecd48e2bf8"
@@ -18,6 +28,11 @@
     "original_workspace_path": "output/experiments/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/seed17/protocol.json",
     "packaged_path": "repro/raw/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/seed17/protocol.json",
     "sha256": "2f745bbc9444044f9cfa71989950c648213d93c956737533df3f9ec5b23a1515"
+  },
+  {
+    "original_workspace_path": "output/experiments/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/seed17/dev.json",
+    "packaged_path": "repro/raw/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/seed17/dev.json",
+    "sha256": "40eaea74cbb8ade1d2f8c17afd1b9d2626c58e8dde10bfca3709c415cd7582df"
   },
   {
     "original_workspace_path": "output/experiments/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/seed123/result.json",
@@ -30,6 +45,11 @@
     "sha256": "57814ccdcdd4d22abc1baa01dee46ab785efd92fad0175365e8cf28b430811c9"
   },
   {
+    "original_workspace_path": "output/experiments/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/seed123/dev.json",
+    "packaged_path": "repro/raw/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/seed123/dev.json",
+    "sha256": "a148e69ba0e37609a0fc5a4bf948e9a7327277ca67f421c3e70790508a3f5230"
+  },
+  {
     "original_workspace_path": "output/experiments/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/seed2026/result.json",
     "packaged_path": "repro/raw/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/seed2026/result.json",
     "sha256": "bc8504102a92674cf94c657500547e978544e9148cb05c9b09161ae0bb662301"
@@ -38,6 +58,21 @@
     "original_workspace_path": "output/experiments/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/seed2026/protocol.json",
     "packaged_path": "repro/raw/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/seed2026/protocol.json",
     "sha256": "96de15432a3dde80d078f387716c18076c94ae9f9194bdafe3a86a91c3f92b84"
+  },
+  {
+    "original_workspace_path": "output/experiments/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/seed2026/dev.json",
+    "packaged_path": "repro/raw/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/seed2026/dev.json",
+    "sha256": "19990119c3845d7134ea79c1ca2cdda38b4a817fc300dd1f61dd0befe3a3ac53"
+  },
+  {
+    "original_workspace_path": "output/experiments/smol135_nersc_20261126/qa/official_cuda/base_metrics.json",
+    "packaged_path": "repro/raw/smol135_nersc_20261126/qa/official_cuda/base_metrics.json",
+    "sha256": "fe6a8a33b6b94d6caed3fa8dcc9acd8dd30f4ccf2cd971cc4f6701c3dc0db2b9"
+  },
+  {
+    "original_workspace_path": "output/experiments/smol135_nersc_20261126/qa/official_cuda/before_lora_dev.json",
+    "packaged_path": "repro/raw/smol135_nersc_20261126/qa/official_cuda/before_lora_dev.json",
+    "sha256": "92dd4dba36e8d1849d8f29b5bc3044be13d005c59e38b4b716efe6c7e7ab6e81"
   },
   {
     "original_workspace_path": "output/experiments/smol135_nersc_20261126/qa/official_cuda/seed17/result.json",
@@ -50,6 +85,11 @@
     "sha256": "0951c1e312c39a687234390632f14735aaaa0b2a82c2dd4182a84c97791e5826"
   },
   {
+    "original_workspace_path": "output/experiments/smol135_nersc_20261126/qa/official_cuda/seed17/dev.json",
+    "packaged_path": "repro/raw/smol135_nersc_20261126/qa/official_cuda/seed17/dev.json",
+    "sha256": "7e1f7c75cee93b3df0efae948dcc4914e4954809d7208f8416b4569850c4d8ad"
+  },
+  {
     "original_workspace_path": "output/experiments/smol135_nersc_20261126/qa/official_cuda/seed123/result.json",
     "packaged_path": "repro/raw/smol135_nersc_20261126/qa/official_cuda/seed123/result.json",
     "sha256": "ef04a3e4c292ae30e4b8e208f2eec5c951b2347f50572bdf967e2fd782bd3487"
@@ -60,6 +100,11 @@
     "sha256": "095acc1af50517b8439ac67e35586fb591234577747603230a1ec67e92652c25"
   },
   {
+    "original_workspace_path": "output/experiments/smol135_nersc_20261126/qa/official_cuda/seed123/dev.json",
+    "packaged_path": "repro/raw/smol135_nersc_20261126/qa/official_cuda/seed123/dev.json",
+    "sha256": "946879b6cdea5922662503618759d14545b812652e547b5e93cdfdaaaecdeb8d"
+  },
+  {
     "original_workspace_path": "output/experiments/smol135_nersc_20261126/qa/official_cuda/seed2026/result.json",
     "packaged_path": "repro/raw/smol135_nersc_20261126/qa/official_cuda/seed2026/result.json",
     "sha256": "75578f3ec09cff4219b87e43da8328d7812dd9f9eb951e93142a19c4e88b7102"
@@ -68,6 +113,11 @@
     "original_workspace_path": "output/experiments/smol135_nersc_20261126/qa/official_cuda/seed2026/protocol.json",
     "packaged_path": "repro/raw/smol135_nersc_20261126/qa/official_cuda/seed2026/protocol.json",
     "sha256": "acbd3b129cb7d6f74b30060bbc15885af1dd12bbb3c4329674ecf12e2c1b7a77"
+  },
+  {
+    "original_workspace_path": "output/experiments/smol135_nersc_20261126/qa/official_cuda/seed2026/dev.json",
+    "packaged_path": "repro/raw/smol135_nersc_20261126/qa/official_cuda/seed2026/dev.json",
+    "sha256": "d46e5a5946cee354be76565720310f9fd546c3a4eb7e83b3f1646cf73da001f3"
   },
   {
     "original_workspace_path": "output/experiments/smol135_budget_coherence_20261127/summary.json",

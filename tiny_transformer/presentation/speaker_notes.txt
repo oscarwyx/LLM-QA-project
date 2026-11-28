@@ -13,16 +13,19 @@ model with the same architecture and tokenizer as SmolLM2-135M.
 中文提示：故事示例只是引入。务必说清后续换成匹配架构的 135M，不能把两者当同一个模型。
 
 Cell 2 · 55 seconds
-We compared our pretrained base with the official SmolLM2-135M Base. Both
-received the same LoRA recipe: rank eight, two epochs, and the same 2,048
-SQuAD training questions. We repeated LoRA with three paired seeds and
-evaluated on the same 128 validation questions. Despite these controls,
-the mean validation F1 was about 30 for our model and 64 for the official
-model. So the downstream recipe and architecture do not by themselves
-explain performance. The pretrained starting point matters. This motivated
-our next question: which pretraining factor gives us a clear downstream trend?
+We compared our pretrained base with official SmolLM2-135M Base, both before
+and after the same LoRA training. Each received rank-eight LoRA for two epochs
+on the same 2,048 SQuAD questions. Both stages use the same 128 validation
+questions and greedy generation settings.
+The two lines show very different gains. Our model goes from 4.45 to 30.25 F1;
+the official model goes from 7.32 to 64.49. Thus the same post-training recipe
+gives a gain of about 26 points for our base, and 57 points for the official base.
+The starting point affects how well the model adapts, even when architecture
+and downstream settings are matched. Post-LoRA points are means over three
+paired seeds; the pre-LoRA point is one evaluation of each fixed base.
 
-中文提示：黑点是后训练种子，不是三个独立预训练模型。不要把官方差距全部归因于 token 数。
+中文提示：横轴是 LoRA 前/后，纵轴是同一验证集 F1；两条线分别代表两个底座。
+不是三次预训练，也不要把 LoRA 前的一个测量当作三次独立重复。
 
 Cell 3 · 75–100 seconds; extra factor panels are available for discussion
 Our third question asks which pretraining factors affect later QA.
@@ -59,6 +62,8 @@ So both models learn the training answers, but do not generalize equally well.
 Our conclusion is that the remaining gap is in generalization. Pretraining
 affects not only how quickly we fit the QA training set, but how well the
 result transfers to unseen questions. This is the main message of our section.
+My hypothesis is that insufficient pretraining data may bias subsequent
+post-training toward parameter solutions with poorer generalization.
 
 中文提示：标题保留 approximation / optimization / generalization 三项，
 直接给实验结论“剩余差距在泛化”。同等预算是后训练预算；这是 full SFT。

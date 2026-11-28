@@ -1,5 +1,5 @@
 question,experiment,result,scope
 1,13.68M TinyStories pretraining,Recorded readable story continuation,Illustrative example; separate from 135M QA models
-2,Same 135M architecture and fixed rank-8 LoRA,Self 30.25 vs official 64.49 validation F1,3 paired LoRA seeds; 128 historical validation questions
+2,Same 135M architecture and fixed rank-8 LoRA,Before → after LoRA: self 4.45 → 30.25; official 7.32 → 64.49 validation F1,One greedy base evaluation; 3 paired LoRA seeds afterward; same 128 validation questions
 3,67.1M to 1073.7M processed pretraining tokens,Post-LoRA validation F1 0.00 to 15.69,1 pretraining seed; 6 related checkpoints; repeated 300M-token pool
 4,Matched full SFT for 1024 steps,Training F1 99.87 vs 99.95; validation F1 34.97 vs 67.03,All 2048 training questions at final checkpoint; 128 validation; seed17 LR5e-5
