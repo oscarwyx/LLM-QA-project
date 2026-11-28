@@ -1,0 +1,41 @@
+{
+  "source": "/pscratch/sd/w/wyx345/smol135_control_20261126/output/experiments/smol135_overnight_20261127/branches/extend_best/checkpoints/step_1216.pt",
+  "source_sha256": "2af08d9548f972abf313ee5e34fa9df078c4e27a8776be3b0c9e518299becee2",
+  "label": "scratch_2617245696",
+  "seed": 123,
+  "team_hparams": {
+    "epochs": 2,
+    "micro_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "max_seq_length": 768,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "warmup_ratio": 0.1,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "gradient_checkpointing": true
+  },
+  "device": "cuda",
+  "precision": "FP32 weights/moments + BF16 autocast",
+  "trainable_parameters": 2442240,
+  "qa_sha256": "e0bf6d8ccae8abd43491d510d65cecf8092344fb320564599fad91d75d63c7e7",
+  "frozen_base_before": "a6766dc12119db9c0e73f8e3bb0a5a2886ca0563af4ef8e1abf3d1fcccd4841c",
+  "loss": "answer+EOS token-summed causal CE / all supervised tokens in effective batch",
+  "differences_from_team": [
+    "Plain base-model QA prompt instead of Qwen chat template.",
+    "Same local2048/128 article-disjoint SQuAD1.1 subset for all models; not team MRQA split.",
+    "FP32 master weights and FP32 weights/moments + BF16 autocast on cuda; not the team Qwen weight dtype."
+  ],
+  "planned_steps": 256
+}

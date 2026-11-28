@@ -1,0 +1,17 @@
+{
+  "cells": 4,
+  "execution_counts": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "errors": 0,
+  "figures": [
+    "cell_2_figure.png",
+    "cell_3_figure.png",
+    "cell_4_figure.png"
+  ],
+  "execution": "All four cells executed with the local Python kernel",
+  "no_gpu_or_network_used_by_notebook": true
+}

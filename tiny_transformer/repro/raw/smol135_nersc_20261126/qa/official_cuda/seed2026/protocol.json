@@ -1,0 +1,41 @@
+{
+  "source": "official",
+  "source_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+  "label": "official_cuda",
+  "seed": 2026,
+  "team_hparams": {
+    "epochs": 2,
+    "micro_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "max_seq_length": 768,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "warmup_ratio": 0.1,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "gradient_checkpointing": true
+  },
+  "device": "cuda",
+  "precision": "FP32 weights/moments + BF16 autocast",
+  "trainable_parameters": 2442240,
+  "qa_sha256": "e0bf6d8ccae8abd43491d510d65cecf8092344fb320564599fad91d75d63c7e7",
+  "frozen_base_before": "7ea27c4c20583ee02823ee9426a78ec25bef188ad48c7b5f94a18dac2eea760c",
+  "loss": "answer+EOS token-summed causal CE / all supervised tokens in effective batch",
+  "differences_from_team": [
+    "Plain base-model QA prompt instead of Qwen chat template.",
+    "Same local2048/128 article-disjoint SQuAD1.1 subset for all models; not team MRQA split.",
+    "FP32 master/BF16 autocast MPS, not Qwen low-precision CUDA."
+  ],
+  "planned_steps": 256
+}

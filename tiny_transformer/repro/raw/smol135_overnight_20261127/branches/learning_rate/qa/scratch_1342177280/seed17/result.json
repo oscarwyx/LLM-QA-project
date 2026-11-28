@@ -1,0 +1,30 @@
+{
+  "dev": {
+    "em": 10.15625,
+    "f1": 17.32294219771242,
+    "n": 128,
+    "eos_count": 127
+  },
+  "train128": {
+    "em": 16.40625,
+    "f1": 21.755384184052662,
+    "n": 128,
+    "eos_count": 127
+  },
+  "frozen_base_unchanged": true,
+  "merge_max_abs": 2.002716064453125e-05,
+  "merge_validation": {
+    "tolerance": 0.002,
+    "check_precision": "IEEE FP32, autocast disabled",
+    "original_allow_tf32": true,
+    "ieee_fp32_max_abs": 2.002716064453125e-05,
+    "tf32_max_abs": 0.014487266540527344,
+    "passed": true
+  },
+  "seed": 17,
+  "model": "scratch_1342177280",
+  "steps": 256,
+  "supervised_tokens": 22814,
+  "order_sha256": "5e7abfe25fdadc7e95efb9b9d2ff32ef966b187911e5733de539e4b8e5ce1435",
+  "seconds": 352.02625292900484
+}

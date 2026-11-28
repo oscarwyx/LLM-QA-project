@@ -1,17 +1,17 @@
-# Qwen3-0.6B LLM course project
+# LLM course project: Qwen3 QA and pretraining experiments
 
-This repository brings together four project parts. The first three contain completed work; `tiny_transformer/` is reserved for the remaining team component. The training source history and the inference teammate's source history are preserved in Git.
+This repository brings together four project parts. All four contain completed work, including the separate tiny-Transformer and SmolLM2 pretraining study. The training source history and the inference teammate's source history are preserved in Git.
 
 | Part | Contents | Start here |
 |---|---|---|
 | **Training** | Qwen3-0.6B baseline, prompting, LoRA training, fixed 900-question test set, and the published epoch-2 adapter | [training/README.md](training/README.md) |
 | **Generalization** | Prepended irrelevant-context experiments, 90/810 results, analysis code, report, and live demo | [generalization/README.md](generalization/README.md) |
 | **Inference** | Teammate's KV-cache, batch-size, and decoding benchmarks with saved results | [inference/README.md](inference/README.md) and [integration notes](inference/INTEGRATION.md) |
-| **Tiny Transformer** | Future team component | [tiny_transformer/README.md](tiny_transformer/README.md) |
+| **Tiny Transformer** | Story pretraining, matched LoRA, token-budget and full-SFT diagnostics | [tiny_transformer/README.md](tiny_transformer/README.md) |
 
 ## Checkpoint and quick demo
 
-Open the [unified Colab project demo](https://colab.research.google.com/github/oscarwyx/LLM-generalization/blob/main/project_demo.ipynb) for training, generalization, inference, and the future tiny Transformer section in one notebook. It reads saved results and runs on a CPU runtime. The separate generalization notebook below provides optional live GPU inference.
+Open the [unified Colab project demo](https://colab.research.google.com/github/oscarwyx/LLM-generalization/blob/main/project_demo.ipynb) for training, generalization, inference, and the four-question pretraining section in one notebook. It reads saved results and runs on a CPU runtime. The separate generalization notebook below provides optional live GPU inference.
 
 The [LoRA adapter](training/published/seed17_epoch2/adapter/) is included as ordinary Git files. The fixed Qwen3-0.6B base model (about 1.5 GB) downloads on first GPU inference; its revision is pinned in the [publication manifest](training/published/seed17_epoch2/manifest.json). The archived training checkpoint passes the manifest's file and data checks.
 
@@ -37,6 +37,15 @@ The published training run reached **77.11% EM** and **86.13% F1** for LoRA on t
 
 The inference teammate measured a KV-cache throughput increase from **2.06 to 2.51 questions/s** (about 22%), a batch-size 1-to-16 increase from **1.27 to 5.70 questions/s**, and lower EM/F1 with beam widths 2 and 4 than with greedy decoding in that run. See the saved CSVs and provenance notes in [`inference/`](inference/).
 
+The pretraining component compares self-pretrained and official SmolLM2-135M bases: matched LoRA yields **30.25 vs 64.49 validation F1**, while eight epochs of matched full SFT yield **99.87 vs 99.95 training F1** but **34.97 vs 67.03 validation F1**. Its six-checkpoint trajectory also shows improving downstream QA with more processed pretraining tokens. This uses a separate 128-question historical validation set; do not compare these absolute scores directly with the Qwen3 900-question results. See the [four-cell presentation](tiny_transformer/notebooks/pretraining_qa_4cells.ipynb) and [report](tiny_transformer/report/pretraining_final_section.md).
+
+To reproduce its saved figures on CPU without training:
+
+```bash
+python -m pip install -r tiny_transformer/repro/requirements-analysis.txt
+python tiny_transformer/repro/reproduce.py
+```
+
 ## Sources and reproducibility
 
 - [Training source](https://github.com/sunweiyi2026-ship-it/LLM-project) at commit `2359fd5d9ea34bb9d1845fe1a6732d657343361f`.
@@ -44,4 +53,4 @@ The inference teammate measured a KV-cache throughput increase from **2.06 to 2.
 - [Generalization prediction-level bundle](generalization/repro/README.md), including frozen manifests and checksums.
 - [Final generalization report section](generalization/report/generalization_final_section.md).
 
-Run each component from its own directory as described in its README. The two archived result sets retain their original configurations and raw measurements.
+Run each component from its own directory as described in its README. The component result sets retain their original configurations and raw measurements.

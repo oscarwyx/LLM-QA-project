@@ -1,0 +1,191 @@
+{
+  "status": "running_or_incomplete",
+  "rows": [
+    {
+      "seed": 101,
+      "step": 64,
+      "tokens": 67108864,
+      "logtokens": 18.021826694558577,
+      "f1": 0.0,
+      "f1_lora_sd": 0.0,
+      "train_f1": 0.0,
+      "coherence": 0.12032550975722335,
+      "coherence128": 0.11872947965700349,
+      "wrong_coherence": 0.13169850205106778,
+      "cosine": 0.1347227745749258,
+      "answer_nll": 9.264711007475853,
+      "lm_nll": 7.090020909905434,
+      "frozen_bases_unchanged": true
+    },
+    {
+      "seed": 101,
+      "step": 128,
+      "tokens": 134217728,
+      "logtokens": 18.714973875118524,
+      "f1": 0.0,
+      "f1_lora_sd": 0.0,
+      "train_f1": 0.26041666666666663,
+      "coherence": 0.12222222281510815,
+      "coherence128": 0.11727348847731654,
+      "wrong_coherence": 0.09705970793028056,
+      "cosine": 0.12364002814043873,
+      "answer_nll": 8.365654265508056,
+      "lm_nll": 6.5279150158166885,
+      "frozen_bases_unchanged": true
+    },
+    {
+      "seed": 101,
+      "step": 256,
+      "tokens": 268435456,
+      "logtokens": 19.408121055678468,
+      "f1": 0.2604166666666667,
+      "f1_lora_sd": 0.22552744890219759,
+      "train_f1": 0.33482142857142855,
+      "coherence": 0.05420127808576305,
+      "coherence128": 0.03828747799697984,
+      "wrong_coherence": 0.037845535592561506,
+      "cosine": 0.04558730476693138,
+      "answer_nll": 7.897157955914736,
+      "lm_nll": 5.881701409816742,
+      "frozen_bases_unchanged": true
+    },
+    {
+      "seed": 101,
+      "step": 512,
+      "tokens": 536870912,
+      "logtokens": 20.101268236238415,
+      "f1": 5.318287037037037,
+      "f1_lora_sd": 0.11952193027964625,
+      "train_f1": 6.754493464052287,
+      "coherence": 0.047087909987467015,
+      "coherence128": 0.047639392829258276,
+      "wrong_coherence": 0.059429393969157106,
+      "cosine": 0.05904641985414266,
+      "answer_nll": 5.943125620484352,
+      "lm_nll": 4.886419005692005,
+      "frozen_bases_unchanged": true
+    },
+    {
+      "seed": 101,
+      "step": 768,
+      "tokens": 805306368,
+      "logtokens": 20.50673334434658,
+      "f1": 12.308137464387464,
+      "f1_lora_sd": 1.0020540651000114,
+      "train_f1": 15.49117570372166,
+      "coherence": 0.049654197915546754,
+      "coherence128": 0.04090707752198571,
+      "wrong_coherence": 0.04476131357880634,
+      "cosine": 0.05491838319032625,
+      "answer_nll": 5.319501938298345,
+      "lm_nll": 4.5121744349598885,
+      "frozen_bases_unchanged": true
+    },
+    {
+      "seed": 101,
+      "step": 1024,
+      "tokens": 1073741824,
+      "logtokens": 20.79441541679836,
+      "f1": 15.689155387996115,
+      "f1_lora_sd": 1.253585108359968,
+      "train_f1": 18.404685019274375,
+      "coherence": 0.06972403644175858,
+      "coherence128": 0.06503996966984764,
+      "wrong_coherence": 0.054407515907845115,
+      "cosine": 0.0834572237589223,
+      "answer_nll": 5.000749107450247,
+      "lm_nll": 4.274130813777447,
+      "frozen_bases_unchanged": true
+    }
+  ],
+  "pending": [
+    {
+      "seed": 202,
+      "step": 64
+    },
+    {
+      "seed": 202,
+      "step": 128
+    },
+    {
+      "seed": 202,
+      "step": 256
+    },
+    {
+      "seed": 202,
+      "step": 512
+    },
+    {
+      "seed": 202,
+      "step": 768
+    },
+    {
+      "seed": 202,
+      "step": 1024
+    },
+    {
+      "seed": 303,
+      "step": 64
+    },
+    {
+      "seed": 303,
+      "step": 128
+    },
+    {
+      "seed": 303,
+      "step": 256
+    },
+    {
+      "seed": 303,
+      "step": 512
+    },
+    {
+      "seed": 303,
+      "step": 768
+    },
+    {
+      "seed": 303,
+      "step": 1024
+    }
+  ],
+  "audit": [
+    {
+      "seed": 101,
+      "step": 64,
+      "checkpoint_sha256": "c6180d5cc32bde474d5ebbe1c33a996169c18530ff7484bcab9d5947004e0bdd",
+      "all_lora_and_probe_sources_match": true
+    },
+    {
+      "seed": 101,
+      "step": 128,
+      "checkpoint_sha256": "ed0b1913ea364431119880084dc3b4bac55df861c643e7eee6682c8b89bbcd29",
+      "all_lora_and_probe_sources_match": true
+    },
+    {
+      "seed": 101,
+      "step": 256,
+      "checkpoint_sha256": "351bdcbab157f7459b0c14278e525c99834c6b9cc3de6d495ead018e0c069a1b",
+      "all_lora_and_probe_sources_match": true
+    },
+    {
+      "seed": 101,
+      "step": 512,
+      "checkpoint_sha256": "e8fac03134be36d975a52bdfa667b65119fa7b29db5da6e9968ccf6f37225788",
+      "all_lora_and_probe_sources_match": true
+    },
+    {
+      "seed": 101,
+      "step": 768,
+      "checkpoint_sha256": "5d1ae582f48e42441a79dbed32fe2e5aab45cf63b37d1d2d2b64b93f5f328767",
+      "all_lora_and_probe_sources_match": true
+    },
+    {
+      "seed": 101,
+      "step": 1024,
+      "checkpoint_sha256": "df949e4521c5c002cc231cb97d16dea52983da6cc7119a357de4e5dec82daf58",
+      "all_lora_and_probe_sources_match": true
+    }
+  ],
+  "validation_scope": "历史验证集。新初始化种子重复，不是全新测试集；同一轨迹的checkpoint不是独立样本。",
+  "protocol": "3 independent initializations, common fixed data order,6 token budgets,3 identical downstream LoRA seeds."
+}

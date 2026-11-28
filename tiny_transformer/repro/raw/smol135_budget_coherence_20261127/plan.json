@@ -1,0 +1,162 @@
+{
+  "created_utc": "2026-11-27T21:29:52.467066+00:00",
+  "objective": "Replicate pretraining-budget -> pre-LoRA gradient coherence -> fixed-LoRA validation QA association; compare prediction with loss.",
+  "status": "preregistered_before_new_runs",
+  "init_seeds": [
+    101,
+    202,
+    303
+  ],
+  "lora_seeds": [
+    17,
+    123,
+    2026
+  ],
+  "steps": [
+    64,
+    128,
+    256,
+    512,
+    768,
+    1024
+  ],
+  "tokens_per_step": 1048576,
+  "token_budgets": [
+    67108864,
+    134217728,
+    268435456,
+    536870912,
+    805306368,
+    1073741824
+  ],
+  "architecture": "Official SmolLM2-135M configuration/tokenizer, random weights; 134515008 parameters",
+  "initialization": "Same HF normal plus o_proj/down_proj residual scaling as prior NERSC run",
+  "pretraining": {
+    "sequence": 2048,
+    "global_batch": 512,
+    "micro_per_gpu": 4,
+    "world_size": 4,
+    "peak_lr": 0.003,
+    "warmup_steps": 32,
+    "schedule": "warmup then CONSTANT; no budget-specific decay or cooldown",
+    "optimizer": "AdamW fused",
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "master_and_optimizer_dtype": "FP32",
+    "matmul_dtype": "BF16",
+    "data_order_seed": 8,
+    "corpus": "output/experiments/smol135_nersc_20261126/fineweb_edu.npy",
+    "corpus_sha256": "7d2e8c15177954cf2371e701ccc9c56cb2255a44dd2a0b435a58dd317ab2cfce",
+    "unique_corpus_tokens": 300000000,
+    "repetition": "Fixed finite corpus; deterministic block shuffle per epoch, common across initialization seeds. Processed tokens are not unique data."
+  },
+  "qa": {
+    "train": 2048,
+    "validation": 128,
+    "epochs": 2,
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "learning_rate": 0.0002,
+    "effective_batch": 16,
+    "micro": 4,
+    "weight_decay": 0.01,
+    "seeds": [
+      17,
+      123,
+      2026
+    ],
+    "note": "Unmodified existing team-derived LoRA implementation and data order per seed; historical validation, not untouched final test."
+  },
+  "probe": {
+    "primary_n": 64,
+    "secondary_n": 128,
+    "selection": "One QA training question per distinct article; first64 identical to previous diagnostic.",
+    "primary": "Mean off-diagonal loss-gradient Gram / mean diagonal, answer CE excluding EOS, initial LoRA B=0.",
+    "precision": "IEEE FP32, TF32 disabled, dropout off; only LoRA parameter gradients.",
+    "wrong_answer": "Prespecified length-matched wrong answer from another training article; negative control only.",
+    "baselines": [
+      "same64 QA answer CE",
+      "WikiText validation LM NLL",
+      "log(processed_tokens)"
+    ],
+    "additional": [
+      "128-question coherence",
+      "mean pairwise cosine stiffness",
+      "gradient norm",
+      "wrong-answer coherence"
+    ],
+    "relation_to_literature": "alpha=(1+(n-1)*C)/n; m_coherence=1+(n-1)*C. This is not a novel metric."
+  },
+  "analysis": {
+    "primary_outcome": "Validation F1 averaged over3 LoRA seeds, at every checkpoint; report all results.",
+    "unit": "3 initialization trajectories, not18 independent checkpoints; stream order held fixed.",
+    "descriptive": [
+      "Within-trajectory Spearman",
+      "pooled Pearson/Spearman with dependence warning",
+      "train128 F1 alongside validation F1"
+    ],
+    "prediction": "Leave-one-pretraining-seed-out, average LoRA seeds first. Fixed OLS: C; answerNLL; LMNLL; logtokens; answerNLL+C; LMNLL+C; logtokens+C. Standardization fit on training folds only. MAE and RMSE on held-out trajectory.",
+    "budget_generalization": "Supplementary leave-one-budget-out across all seeds; related trajectories, not independent final test.",
+    "incremental": "Compare held-out error for loss vs loss+C. Also remove budget means to inspect within-budget association.",
+    "uncertainty": "Report3 separate seed curves and paired held-out errors; only3 pretraining seeds, no strong significance claim or checkpoint-iid p-values.",
+    "limitations": [
+      "No mediation/causality claim from correlation.",
+      "No new QA dataset; historical validation repeatedly explored.",
+      "Common pretraining data stream; initialization robustness only.",
+      "Constant schedule differs from earlier final20%decay; do not pool old runs into new primary analysis.",
+      "Wrong-answer alignment may also rise.",
+      "Initial tangent geometry does not exactly describe finite-time AdamW LoRA."
+    ]
+  },
+  "resources": {
+    "single_node_gpus": 4,
+    "max_concurrent_gpus": 4,
+    "allocation_hours": 4,
+    "max_allocations": 3,
+    "expected_hours": 8,
+    "method": "tmux+salloc; serial one allocation per initialization seed; stop on failure, no blind retries",
+    "no_other_jobs": "Never operate unrelated job61144425 or any job outside this experiment."
+  },
+  "hashes": {
+    "qa": "e0bf6d8ccae8abd43491d510d65cecf8092344fb320564599fad91d75d63c7e7",
+    "probe": "529b17c90c87cb307f47f741f64c1812f668bf7a3ecdc8a8b029c2a1a128a33f",
+    "config": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+    "tokenizer": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+  },
+  "dependencies": {
+    "scripts/qa_smol135_control.py": "d230d6937c6ce0a18939545bdca476f94752ec21ac6fd08df9b702d6bd1e2587",
+    "scripts/qa_smol135_eval_recovery.py": "9ff92b91fc8abc4abcd5c04492a6e8b3f41b209bdc75cd08583112881fdcdac8",
+    "scripts/qa_prepare_natural_diversity.py": "42ad2c12a92acae0c8140ef74e150507f41e45bf02da43245bc79211e94a5161",
+    "output/colab/teammate_repo_review_20261126/LLM-generalization/training/src/genqa/engine.py": "05c8efe847a3c4e316d684169c2b5f4cbaee926f1d1921d653d080367c4dd76b"
+  },
+  "sources": [
+    {
+      "title": "Coherent Gradients",
+      "year": 2020,
+      "url": "https://arxiv.org/abs/2002.10657"
+    },
+    {
+      "title": "Making Coherence Out of Nothing At All",
+      "year": 2020,
+      "url": "https://arxiv.org/abs/2008.01217",
+      "equations": "3 and m-coherence; our diagonal-excluded statistic is an affine transform at fixed n"
+    },
+    {
+      "title": "On the Generalization Mystery in Deep Learning",
+      "year": 2022,
+      "url": "https://arxiv.org/abs/2203.10036",
+      "scope": "Data-dependent GD stability analysis; not a theorem about initial LoRA coherence predicting QA F1."
+    },
+    {
+      "title": "Stiffness: A New Perspective on Generalization in Neural Networks",
+      "year": 2019,
+      "url": "https://arxiv.org/abs/1901.09491"
+    }
+  ]
+}

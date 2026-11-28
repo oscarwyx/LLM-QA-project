@@ -1,0 +1,11 @@
+{
+  "step": 35097,
+  "additional_target_tokens": 240000107,
+  "qid": "story_dev_0",
+  "kind": "story_continuation",
+  "prompt": "Once upon a time, there was a silly little girl named Jane. She was three years old and loved to explore the world around her.\n\nOne day, in her exploration of the",
+  "decoding": "greedy",
+  "output": " forest, she found a big, shiny box. She was so excited and opened it up. Inside, she found a beautiful necklace. She put it on and it fit perfectly.\n\nJane was so happy with her new necklace. She wore it every day and showed it off to her friends. Everyone thought it was so pretty and they",
+  "stop": "length_cap",
+  "repeated_trigram_fraction": 0.018181818181818188
+}

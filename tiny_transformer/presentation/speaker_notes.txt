@@ -1,0 +1,63 @@
+FROM PRETRAINING TO QA — approximately 5 minutes
+
+Cell 1 · 40 seconds
+Our starting point was a small decoder-only Transformer trained on TinyStories.
+It has about 13.7 million parameters. Here is a recorded greedy continuation:
+the model continues the story about Jane finding a box and a necklace. It is
+readable, although the example ends at the generation length limit. This gave
+us a practical starting point: the model can generate language. But can a
+model that generates readable language also learn question answering well?
+For the controlled experiments, we moved to a different 135-million-parameter
+model with the same architecture and tokenizer as SmolLM2-135M.
+
+中文提示：故事示例只是引入。务必说清后续换成匹配架构的 135M，不能把两者当同一个模型。
+
+Cell 2 · 55 seconds
+We compared our pretrained base with the official SmolLM2-135M Base. Both
+received the same LoRA recipe: rank eight, two epochs, and the same 2,048
+SQuAD training questions. We repeated LoRA with three paired seeds and
+evaluated on the same 128 validation questions. Despite these controls,
+the mean validation F1 was about 30 for our model and 64 for the official
+model. So the downstream recipe and architecture do not by themselves
+explain performance. The pretrained starting point matters. This motivated
+our next question: which pretraining factor gives us a clear downstream trend?
+
+中文提示：黑点是后训练种子，不是三个独立预训练模型。不要把官方差距全部归因于 token 数。
+
+Cell 3 · 75 seconds
+We focused on the pretraining token budget. We took six checkpoints from one
+training trajectory, keeping the architecture, data pool and training recipe
+fixed. We then applied exactly the same LoRA protocol to every checkpoint.
+The left plot shows that language cross-entropy falls as pretraining proceeds.
+The right plot shows that downstream validation F1 improves overall, from
+approximately zero to sixteen. This is consistent with the course idea that
+a better pretrained starting point can support downstream learning.
+There is an important distinction here: these are processed training tokens,
+not the number of unique tokens. Our fixed corpus is reused. We also tried
+short data-freshness and learning-rate changes, but those did not close the
+large reference gap. This does not mean those factors are universally unimportant.
+Next, we asked whether more optimization on the QA training set could close the gap.
+
+中文提示：主图只讲预算趋势。其他因素的小表默认折叠，被问到再展开。
+
+Cell 4 · 110 seconds
+Our last question follows Lecture 1: is the gap due to approximation,
+optimization, or generalization? Our experiment points to generalization.
+We used the same 135M architecture and trained all parameters of both bases.
+The QA data, data order, learning rate, batch size and number of steps are matched.
+Orange is our model; blue is the official model. Dashed lines show training,
+and solid lines show validation.
+The official model fits faster at first. With more training, both reach nearly
+perfect training F1. On all 2,048 training questions, the final scores are
+99.87 and 99.95. But validation F1 remains about 35 for our model and 67 for
+the official model. The right plot shows that training loss keeps falling
+while validation loss rises late in training.
+So both models learn the training answers, but do not generalize equally well.
+Our conclusion is that the remaining gap is in generalization. Pretraining
+affects not only how quickly we fit the QA training set, but how well the
+result transfers to unseen questions. This is the main message of our section.
+
+中文提示：标题保留 approximation / optimization / generalization 三项，
+直接给实验结论“剩余差距在泛化”。同等预算是后训练预算；这是 full SFT。
+图中训练 F1 是固定 128 题，下方最终表格是全部 2048 训练题；验证集 128 题。
+主线不展开隐式偏置、局部极小值或其它未验证的机制。

@@ -1,5 +1,39 @@
-# Tiny Transformer
+# Tiny Transformer: from pretraining to QA
 
-Reserved for the team's tiny Transformer component. No experiment or checkpoint is claimed here yet.
+**Question:** How does pretraining affect post-training QA performance? Does the downstream gap reflect approximation, optimization, or generalization?
 
-When the work is ready, add the implementation, configuration, saved model weights or checkpoint, results, and reproduction instructions in this directory. For the [project-wide demo](../project_demo.ipynb) to display the results automatically, add `results/summary.csv` (any labeled tabular columns are accepted) and, optionally, `results/figure.png`. The notebook reads the latest repository `main` when opened in Colab, so newly committed results appear on its next run.
+This component contains completed experiments and a four-question presentation (~5 minutes):
+
+1. A 13.68M TinyStories Transformer produces a recorded readable story continuation.
+2. Matched 135M bases receive the same rank-8 LoRA recipe: self/official validation F1 is **30.25/64.49** (three paired LoRA seeds).
+3. A six-checkpoint trajectory shows post-LoRA validation F1 increasing **0.00 to 15.69** as processed pretraining tokens increase **67.1M to 1,073.7M**.
+4. **Approximation, optimization, or generalization?** Both models nearly fit the training set (**99.87/99.95** full-training F1), but validation differs (**34.97/67.03**): the remaining gap is in generalization.
+
+## Presentation
+
+- [Four-cell notebook](notebooks/pretraining_qa_4cells.ipynb): saved outputs; Run All only redraws recorded results on CPU.
+- [Offline HTML presentation](presentation/pretraining_qa_4cells.html): open the downloaded file in a browser.
+- [Speaker notes](presentation/speaker_notes.txt): English narration with Chinese reminders.
+- [Short report section](report/pretraining_final_section.md).
+- [Unified team notebook](../project_demo.ipynb): this component replaces the former pending placeholder.
+
+## Protocol boundaries
+
+The story model and controlled 135M QA models are different models. The QA work uses a fixed local SQuAD 1.1 split (2,048 training / 128 historical validation questions), a plain QA prompt, and SmolLM2 architecture/tokenizer. It is separate from the team's Qwen3-0.6B / 900-question evaluation. Absolute scores across those protocols should not be combined.
+
+Token budget means **processed tokens**, including reuse of a 300M-token corpus. Six checkpoints are from one pretraining seed, each with three LoRA seeds. The selected 2.617B-token base is a separate continuation branch. Full SFT changes all weights and is distinct from longer LoRA. Its main figure compares both bases at identical post-training settings and steps; their pretraining budgets are not matched.
+
+## Reproduce the displayed results
+
+From the repository root:
+
+```bash
+python -m pip install -r tiny_transformer/repro/requirements-analysis.txt
+python tiny_transformer/repro/reproduce.py
+```
+
+This verifies packaged measurements and hashes, executes the four display cells, and writes an executed notebook, HTML and figures under `tiny_transformer/reproduced/`. It uses no GPU, model download, training or inference. The self-contained notebook also runs directly in Colab on CPU.
+
+`results/` contains small JSON/CSV tables and figures. `repro/raw/` contains the original measurement records; `repro/raw_index.json` maps them to original paths and hashes. `source_snapshot/` preserves the historical implementations, including team-derived LoRA code with its original attribution. Those scripts require the original runtime, corpus and checkpoints; they are not a standalone retraining command. Model weights and training corpora are not bundled in this presentation contribution.
+
+All completed learning-rate settings and all LoRA seeds in the reported comparisons are retained. Validation is not a sealed test. The main conclusion concerns the tested setting; initialization-dependent implicit bias is an interpretation, not a proved mechanism or performance ceiling.
