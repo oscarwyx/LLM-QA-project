@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+from copy import deepcopy
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 import re
@@ -14,7 +15,10 @@ import traceback
 from . import engine, runtime
 
 
-DEFAULT_PUBLICATION = 'published/seed17_epoch2'
+DEFAULT_PUBLICATION = 'published/search_winner'
+ORIGINAL_PUBLICATION = 'published/seed17_epoch2'
+WINNER_ADAPTER_SHA256 = '73096602099a143c4890e6e8ed2a3a483feb916974255c3726baaf4d98cf3e4b'
+WINNER_MANIFEST_SHA256 = '53f53ac20f32821842358b28733488de8ca5fc7a6106135c171bfa3ee15478ae'
 EXPECTED_COUNTS = {'train': 2048, 'validation': 256, 'test': 900}
 
 
@@ -43,7 +47,7 @@ def _require(condition, message):
         raise ValueError(message)
 
 
-def _verified_bundle(root, published_dir, model_dir=None):
+def _verified_v1_bundle(root, published_dir, model_dir=None):
     root, folder = _publication(root, published_dir)
     manifest_path = folder / 'manifest.json'
     spec = engine.load_json(manifest_path)
@@ -179,6 +183,124 @@ def _verified_bundle(root, published_dir, model_dir=None):
     }
     return {'root': root, 'publication_dir': folder, 'spec': spec, 'config': config,
             'rows': rows, 'prompt': prompt, 'adapter_dir': adapter_dir, 'verification': verification}
+
+
+
+def _verified_search_bundle(root, published_dir, model_dir=None):
+    """最小增量包：旧发布包只提供已核验的公共依赖，不冒充新训练证据。"""
+    root, folder = _publication(root, published_dir)
+    manifest_path = folder / 'manifest.json'
+    _require(engine.file_sha256(manifest_path) == WINNER_MANIFEST_SHA256,
+             '搜索赢家 manifest SHA256 不符；请使用同一版本的 loader 和发布清单')
+    spec = engine.load_json(manifest_path)
+    _require(spec.get('schema_version') == 2 and spec.get('kind') == 'genqa_search_winner_overlay'
+             and spec.get('artifact_version') == 'search_winner', '不支持的搜索赢家发布格式')
+    shared = spec['shared_publication']
+    _require(shared['path'] == ORIGINAL_PUBLICATION, '共享数据必须来自保留的原 v1 发布包')
+    original = _verified_v1_bundle(root, ORIGINAL_PUBLICATION, model_dir)
+    _require(original['verification']['manifest_sha256'] == shared['manifest_sha256'],
+             '原 v1 发布清单与搜索训练使用的固定数据来源不一致')
+    _require(spec['model'] == original['spec']['model']
+             and spec['runtime'] == original['spec']['runtime']
+             and spec['evaluation'] == original['spec']['evaluation'], '模型、精度或评测协议不一致')
+    _require(spec['data'] == original['spec']['data'] and spec['prompt'] == original['spec']['prompt']
+             and spec['data_path_base'] == spec['prompt_path_base'] == 'shared_publication',
+             '共享数据或提示词引用不一致')
+    _require(spec['prompt_sha256'] == engine.object_sha256(original['prompt']), '搜索提示词 SHA256 不符')
+    expected_files = {'adapter/adapter_config.json', 'adapter/adapter_model.safetensors'}
+    _require(spec['adapter_dir'] == 'adapter' and set(spec['files']) == expected_files,
+             '最小发布包必须恰好列出两个 adapter 文件')
+    for name, record in spec['files'].items():
+        path = _inside(folder, name)
+        _require(path.is_file() and path.stat().st_size == record['bytes']
+                 and engine.file_sha256(path) == record['sha256'], f'搜索发布文件 SHA256/大小不符：{name}')
+    weights = folder / 'adapter/adapter_model.safetensors'
+    _require(engine.file_sha256(weights) == spec['adapter_sha256'] == WINNER_ADAPTER_SHA256,
+             'adapter 不是验证集选中的搜索赢家权重')
+    hp = spec['training_config']
+    expected_hp = deepcopy(original['config']['training'])
+    expected_hp.update(learning_rate=4e-4, gradient_accumulation_steps=2,
+        scheduler='token-progress warmup 0.1 + cosine; fixed full two-epoch horizon',
+        scheduler_unit='nonpadding_input_tokens', scheduler_horizon_tokens=939880,
+        fp16_init_scale=1024.0,
+        overflow_policy='Fail explicitly; no silent skipped update, no optimizer resume')
+    _require(hp == expected_hp, '搜索训练配置不符；不得把原模型超参数标为搜索赢家')
+    training = spec['training']
+    expected_training = {'seed': 17, 'epoch': 2, 'train_examples': 2048, 'examples_presented': 4096,
+        'learning_rate': 4e-4, 'micro_batch_size': 4, 'effective_batch_size': 8,
+        'gradient_accumulation_steps': 2, 'optimizer_steps': 512,
+        'input_tokens': 939880, 'supervised_tokens': 25392, 'scheduler': hp['scheduler'],
+        'from_base_fresh_adapter': True, 'base_parameters_unchanged': True,
+        'adapter_parameters_changed': True}
+    _require(training == expected_training, '搜索训练身份或预算不一致')
+    selection = spec['selection']
+    _require(selection['split'] == 'validation' and selection['candidate_count'] == 48
+             and selection['trajectory_count'] == 12 and selection['seeds'] == [17]
+             and selection['fraction'] == 1.0 and selection['peak_lr'] == 4e-4
+             and selection['effective_batch'] == 8 and selection['validation_n'] == 256
+             and selection['selection_frozen_before_test'] is True,
+             '发布权重不符合已冻结的验证集选择')
+    adapter = engine.load_json(folder / 'adapter/adapter_config.json')
+    _require(adapter.get('base_model_name_or_path') == engine.MODEL_ID
+             and adapter.get('revision') == engine.MODEL_REVISION
+             and adapter.get('peft_type') == 'LORA' and adapter.get('task_type') == 'CAUSAL_LM'
+             and adapter.get('r') == hp['lora_r'] and adapter.get('lora_alpha') == hp['lora_alpha']
+             and adapter.get('lora_dropout') == hp['lora_dropout'] and adapter.get('bias') == 'none'
+             and set(adapter.get('target_modules', [])) == set(hp['target_modules'])
+             and not adapter.get('use_dora', False) and not adapter.get('use_rslora', False)
+             and not adapter.get('modules_to_save'), '搜索 adapter 配置或固定底座不一致')
+    # 不继承旧训练身份。配置保留真实 token 调度，而非旧 optimizer-step 调度。
+    config = deepcopy(original['config'])
+    config['training'] = deepcopy(hp)
+    config['runtime'] = deepcopy(spec['runtime'])
+    config['evaluation'] = deepcopy(spec['evaluation'])
+    verification = {
+        'status': 'passed', 'publication_dir': str(folder),
+        'manifest_sha256': engine.file_sha256(manifest_path), 'verified_files': len(spec['files']),
+        'counts': {name: len(rows) for name, rows in original['rows'].items()},
+        'source_run': spec['source_run']['name'], 'source_commit': spec['source_run']['source_commit'],
+        'source_commit_scope': spec['source_run']['source_commit_scope'],
+        'model_revision': spec['model']['revision'], 'model_files_checked': model_dir is not None,
+        'model_dir': original['verification']['model_dir'], 'gpu_used': False, 'network_used': False,
+        'shared_publication': {'path': ORIGINAL_PUBLICATION,
+            'manifest_sha256': original['verification']['manifest_sha256'],
+            'verified_files': original['verification']['verified_files']},
+        'verification_scope': spec['verification_scope'], 'source_logs_reaudited': False,
+    }
+    return {'root': root, 'publication_dir': folder, 'spec': spec, 'config': config,
+        'rows': original['rows'], 'prompt': original['prompt'], 'adapter_dir': folder / 'adapter',
+        'shared_publication_dir': original['publication_dir'], 'verification': verification}
+
+
+def _verified_bundle(root, published_dir, model_dir=None):
+    """旧格式仍执行原 v1 校验；缺失或损坏的新目录不会自动回退到旧目录。"""
+    root, folder = _publication(root, published_dir)
+    header = engine.load_json(folder / 'manifest.json')
+    if header.get('schema_version') == 1 and header.get('kind') == 'genqa_lora_publication':
+        bundle = _verified_v1_bundle(root, published_dir, model_dir)
+        version = 'original_epoch2'
+    else:
+        bundle = _verified_search_bundle(root, published_dir, model_dir)
+        version = 'search_winner'
+    adapter_sha = engine.file_sha256(bundle['adapter_dir'] / 'adapter_model.safetensors')
+    artifact_id = version + ':' + adapter_sha
+    bundle['verification'].update(adapter_sha256=adapter_sha, artifact_version=version,
+        artifact_id=artifact_id, prompt_sha256=engine.object_sha256(bundle['prompt']),
+        data_rows_sha256={name: engine.object_sha256(rows) for name, rows in bundle['rows'].items()})
+    bundle.update(artifact_id=artifact_id, artifact_version=version, adapter_version=version,
+        manifest=bundle['spec'], model_spec=bundle['spec']['model'],
+        settings=dict(bundle['spec']['evaluation']), engine=engine)
+    return bundle
+
+
+def read_published_bundle(root='.', published_dir=DEFAULT_PUBLICATION, *, model_dir=None):
+    """CPU 只读入口：返回已校验的数据、提示词、配置和权重路径，不加载模型。"""
+    return _verified_bundle(root, published_dir, model_dir)
+
+
+def verify_original_results(root='.', published_dir=ORIGINAL_PUBLICATION):
+    """核验保留的原 v1 发布及历史结果，供旧结果展示的 SHA 断言使用。"""
+    return _verified_v1_bundle(root, published_dir)['verification']
 
 
 def verify_published(root='.', published_dir=DEFAULT_PUBLICATION, *, model_dir=None):
