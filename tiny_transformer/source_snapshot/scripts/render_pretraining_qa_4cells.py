@@ -47,25 +47,23 @@ for number, cell in enumerate(nb.cells, 1):
             body.append(markdown2html(data['text/markdown']))
         elif output.output_type == 'stream':
             body.append('<pre>'+html.escape(output.text)+'</pre>')
-    code = html.escape(cell.source)
-    sections.append(f'<section id="q{number}" class="question">'+''.join(body)
-                    + '<details class="source"><summary>Show executable notebook cell</summary><pre>'
-                    + code + '</pre></details></section>')
+    sections.append(f'<section id="q{number}" class="question">'+''.join(body)+'</section>')
 
 page = '''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>From Pretraining to QA · Four Questions</title>
 <style>
 :root{color-scheme:light}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:#f0f4f7;color:#233746;font:17px/1.55 system-ui,-apple-system,sans-serif}
-nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-background:#143248;color:white;padding:12px max(20px,calc((100vw - 1160px)/2));box-shadow:0 2px 12px #122a3d22}
-nav b{margin-right:auto;font-size:15px;white-space:nowrap}nav a{color:#fff;text-decoration:none;
-padding:6px 11px;border-radius:6px;font-size:14px;background:#ffffff14}nav a:hover{background:#ffffff30}
-main{max-width:1160px;margin:25px auto 65px;padding:0 18px}.question{background:white;
-padding:24px 30px 28px;margin-bottom:25px;border:1px solid #dce6ed;border-radius:12px}
+body{margin:0;background:white;color:#222;font:16px/1.55 system-ui,-apple-system,sans-serif}
+nav{display:flex;gap:18px;flex-wrap:wrap;max-width:1060px;margin:24px auto 0;
+padding:0 24px 14px;border-bottom:1px solid #ddd}
+nav b{display:none}nav a{color:#176b78;text-decoration:none;font-size:14px}
+nav a:hover{text-decoration:underline}
+main{max-width:1060px;margin:20px auto 65px;padding:0 24px}.question{
+padding:10px 0 28px;margin-bottom:20px;border-bottom:1px solid #ddd}
 img{display:block;max-width:100%;height:auto;margin:16px auto}p{margin:10px 0 14px}
-h1{font-size:32px;line-height:1.2;margin:8px 0 14px}h2{font-size:27px}h3{font-size:23px}
+h1{font-size:29px;line-height:1.2;margin:8px 0 14px}h2{font-size:23px;font-weight:600}h3{font-size:19px}
+table{border-collapse:collapse;font-size:14px}th,td{padding:8px 12px;text-align:left;border-bottom:1px solid #ddd}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,monospace}
 .source{border-top:1px solid #dce6ed;padding-top:10px;margin-top:20px;font-size:13px;color:#607886}
 .source summary{cursor:pointer}.source pre{background:#f5f7f9;padding:16px;max-height:500px;overflow:auto}

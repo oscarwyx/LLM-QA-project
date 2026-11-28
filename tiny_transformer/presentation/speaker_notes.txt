@@ -45,7 +45,7 @@ Our last question follows Lecture 1: is the gap due to approximation,
 optimization, or generalization? Our experiment points to generalization.
 We used the same 135M architecture and trained all parameters of both bases.
 The QA data, data order, learning rate, batch size and number of steps are matched.
-Orange is our model; blue is the official model. Dashed lines show training,
+Gray-blue is our model; teal is the official model. Dashed lines show training,
 and solid lines show validation.
 The official model fits faster at first. With more training, both reach nearly
 perfect training F1. On all 2,048 training questions, the final scores are

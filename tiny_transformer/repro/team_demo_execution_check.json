@@ -1,8 +1,14 @@
 {
   "executed_code_cells": 8,
-  "total_cells": 15,
+  "total_cells": 19,
   "errors": 0,
   "teammate_result_cells_unchanged": true,
+  "tiny_result_source_lines": [
+    6,
+    6,
+    6,
+    7
+  ],
   "mode": "Recorded results; CPU only; no model training or inference",
   "base_commit": "167cb51ca120b03d4ac4441465c7a870610b7dc5"
 }

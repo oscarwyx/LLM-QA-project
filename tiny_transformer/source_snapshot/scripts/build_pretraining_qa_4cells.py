@@ -153,27 +153,22 @@ get_ipython().run_line_magic('matplotlib', 'inline')
 
 # Completed experiment records are embedded: Run All needs no GPU or downloads.
 DATA = json.loads(DATA_PLACEHOLDER)
-COLORS = {'train':'#236b8e', 'validation':'#d87535', 'self':'#d87535', 'official':'#236b8e'}
-plt.rcParams.update({'font.size':11, 'figure.dpi':120, 'axes.spines.top':False,
-                     'axes.spines.right':False, 'axes.titleweight':'bold',
-                     'axes.labelcolor':'#233746', 'text.color':'#233746'})
+COLORS = {'train':'#8393a7', 'validation':'#196b78', 'self':'#8393a7', 'official':'#196b78'}
+plt.rcParams.update({'font.size':12, 'figure.dpi':120, 'axes.spines.top':True,
+                     'axes.spines.right':True, 'axes.titleweight':'normal',
+                     'axes.labelcolor':'black', 'text.color':'black'})
 
 def text(s): display(Markdown(s))
 def heading(number, question, seconds):
-    display(HTML(f'<div style="border-left:5px solid #236b8e;padding:8px 18px;margin:20px 0 14px;">'
-                 f'<div style="color:#597181;font:600 12px sans-serif;letter-spacing:1px;">'
-                 f'QUESTION {number} / 4 · {seconds} SECONDS</div>'
-                 f'<h2 style="margin:6px 0;font-size:27px;line-height:1.25;">{html.escape(question)}</h2></div>'))
+    display(Markdown(f'## {number}. {question}'))
 def answer(s):
-    display(HTML('<div style="background:#eaf3f5;padding:12px 16px;border-radius:8px;margin:12px 0;">'
-                 '<b>Answer.</b> '+s+'</div>'))
+    display(Markdown('**Result.** '+s.replace('<b>','**').replace('</b>','**')))
 def details(title, body):
     display(HTML('<details style="margin:14px 0;color:#48606e;"><summary style="cursor:pointer;">'
                  +html.escape(title)+'</summary><div style="padding:10px 14px;font-size:14px;">'+body+'</div></details>'))
 def table(headers, rows):
-    return ('<table style="border-collapse:collapse;width:100%;font-size:15px;"><tr>'
-            + ''.join(f'<th style="text-align:left;padding:8px;border-bottom:2px solid #b9cbd5;">{html.escape(str(h))}</th>' for h in headers)
-            + '</tr>' + ''.join('<tr>'+''.join(f'<td style="padding:8px;border-bottom:1px solid #dce5ea;">{html.escape(str(v))}</td>' for v in row)+'</tr>' for row in rows) + '</table>')
+    return ('<table><tr>' + ''.join(f'<th>{html.escape(str(h))}</th>' for h in headers)
+            + '</tr>' + ''.join('<tr>'+''.join(f'<td>{html.escape(str(v))}</td>' for v in row)+'</tr>' for row in rows) + '</table>')
 def code_details(title, code, explanation=''):
     details(title, '<p>'+html.escape(explanation)+'</p><pre style="overflow:auto;background:#f2f5f7;padding:14px;">'+html.escape(code)+'</pre>')
 
@@ -182,10 +177,8 @@ heading(1, 'Can our tiny Transformer learn to continue a story?', 40)
 text('**Experiment.** Next-token pretraining on TinyStories: **13.68M parameters**, '
      '**16 layers**, hidden width **256**, and a **4,000-token vocabulary**.')
 story=DATA['story']
-display(HTML('<div style="background:#f4f6f8;padding:16px 20px;border-radius:8px;">'
-    '<b>Prompt</b><p style="margin:6px 0 16px;">'+html.escape(story['prompt']).replace('\n','<br>')+'</p>'
-    '<b>Recorded greedy continuation</b><p style="margin:6px 0;">'
-    +html.escape(story['output'].strip()).replace('\n','<br>')+'</p></div>'))
+text('**Prompt**\n\n'+story['prompt'])
+text('**Recorded greedy continuation**\n\n'+story['output'].strip())
 answer('The model produces a readable short continuation. <b>Does that make it ready to learn QA?</b>')
 text('*This is a recorded illustrative example, not live generation. The continuation stops at its length cap.*')
 code_details('Method & code: next-token training', """# Core objective used by the story model
@@ -245,7 +238,7 @@ text('**Experiment.** Hold the 135M architecture, corpus pool, data order and tr
 rows=sorted(DATA['budget'],key=lambda r:r['tokens'])
 tokens=np.array([r['tokens']/1e6 for r in rows])
 fig,axes=plt.subplots(1,2,figsize=(11.5,3.8),layout='constrained')
-axes[0].plot(tokens,[r['lm_nll'] for r in rows],'o-',color='#695b9a',linewidth=2)
+axes[0].plot(tokens,[r['lm_nll'] for r in rows],'o-',color=COLORS['self'],linewidth=2)
 axes[0].set(title='Language loss improves',ylabel='Held-out language cross-entropy')
 axes[1].errorbar(tokens,[r['f1'] for r in rows],yerr=[r['f1_lora_sd'] for r in rows],
                 fmt='o-',capsize=4,color=COLORS['self'],linewidth=2)
@@ -304,8 +297,8 @@ for r in matched:
     axes[0].annotate(f'{ss[-1]["validation_f1"]:.1f}',
                      (steps[-1],ss[-1]['validation_f1']),xytext=(-7,9),
                      textcoords='offset points',ha='right',color=color,weight='bold')
-axes[0].set(title='Training fit catches up; validation gap persists',ylabel='F1 (0–100)',ylim=(-2,107))
-axes[1].set(title='Both bases show a growing loss gap',ylabel='QA cross-entropy (answer + EOS)')
+axes[0].set(title='Training and validation F1',ylabel='F1 (0–100)',ylim=(-2,107))
+axes[1].set(title='Training and validation loss',ylabel='QA cross-entropy (answer + EOS)')
 for ax in axes:
     ax.set_xlabel('Full-SFT optimizer step (matched budget)');ax.grid(alpha=.18);ax.legend(fontsize=8.3)
 plt.show()
@@ -353,7 +346,15 @@ text('*Presentation notebook: four executable result-analysis cells; all figures
 
 assert len(cells) == 4
 for cell in cells:
-    ast.parse(cell.source)
+    # Keep the presentation as plain notebook prose and plots. Detailed methods,
+    # all prespecified runs and original source remain in the report/data bundle.
+    tree = ast.parse(cell.source)
+    omit = {'details', 'code_details'}
+    tree.body = [n for n in tree.body
+                 if not (isinstance(n, ast.FunctionDef) and n.name in omit)
+                 and not (isinstance(n, ast.Expr) and isinstance(n.value, ast.Call)
+                          and isinstance(n.value.func, ast.Name) and n.value.func.id in omit)]
+    cell.source = ast.unparse(tree)
     assert 'Bezier' not in cell.source and 'Bézier' not in cell.source
 nb = nbformat.v4.new_notebook(cells=cells, metadata={
     'kernelspec': {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'},
