@@ -17,6 +17,8 @@ This component contains completed experiments and a four-question presentation (
 - [Short report section](report/pretraining_final_section.md).
 - [Unified team notebook](../project_demo.ipynb): this component replaces the former pending placeholder.
 
+- [Original training code and configurations](training/README.md): code map for all four questions, runtime prerequisites, and source hashes.
+
 ## Protocol boundaries
 
 The story model and controlled 135M QA models are different models. The QA work uses a fixed local SQuAD 1.1 split (2,048 training / 128 historical validation questions), a plain QA prompt, and SmolLM2 architecture/tokenizer. It is separate from the team's Qwen3-0.6B / 900-question evaluation. Absolute scores across those protocols should not be combined.

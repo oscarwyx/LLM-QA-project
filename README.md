@@ -46,6 +46,8 @@ python -m pip install -r tiny_transformer/repro/requirements-analysis.txt
 python tiny_transformer/repro/reproduce.py
 ```
 
+The Tiny Transformer original training implementations and configurations are organized in [tiny_transformer/training/](tiny_transformer/training/README.md), with a code map for the four presentation questions.
+
 ## Sources and reproducibility
 
 - [Training source](https://github.com/sunweiyi2026-ship-it/LLM-project) at commit `2359fd5d9ea34bb9d1845fe1a6732d657343361f`.

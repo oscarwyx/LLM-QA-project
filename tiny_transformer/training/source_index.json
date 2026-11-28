@@ -1,0 +1,350 @@
+{
+  "format_version": 1,
+  "policy": "All indexed files are byte-for-byte copies. No training was run during packaging.",
+  "files": [
+    {
+      "file": "story/initial_pipeline.py",
+      "original_path": "output/notebooks/tiny_transformer_squad_lora.py",
+      "sha256": "086d4ffb33d59949fb04f051af46ffacbf4549e15352c5a59d5e0611d8561df5",
+      "bytes": 26311,
+      "purpose": "Initial course-style model, tokenizer, data and QA pipeline; not the final story run",
+      "section": "4.1"
+    },
+    {
+      "file": "story/qa_story_language_iteration.py",
+      "original_path": "scripts/qa_story_language_iteration.py",
+      "sha256": "2a18c7842ef9c1e46273962a4be925084fd6320144004acc950baab1ef1a8910",
+      "bytes": 10696,
+      "purpose": "TinyStories corpus, batching, training and generation helpers",
+      "section": "4.1"
+    },
+    {
+      "file": "story/qa_story_continue.py",
+      "original_path": "scripts/qa_story_continue.py",
+      "sha256": "52d880c7445687eccf884f54568d4024ba3a32bea7a5056bf07d145d00f94a08",
+      "bytes": 2447,
+      "purpose": "Continuation of the initial story model",
+      "section": "4.1"
+    },
+    {
+      "file": "story/qa_story_capacity_iteration.py",
+      "original_path": "scripts/qa_story_capacity_iteration.py",
+      "sha256": "86f9a6da0fd556daafea16c7ceeac5f16d38b375e3bd5ddc9838971890e4c359",
+      "bytes": 5381,
+      "purpose": "Four-to-eight-layer continuation",
+      "section": "4.1"
+    },
+    {
+      "file": "story/qa_story_diversity_iteration.py",
+      "original_path": "scripts/qa_story_diversity_iteration.py",
+      "sha256": "f1cd285acccdec53bcbd7db2474289c8f13cac15b8ca65e5014d95d61b021316",
+      "bytes": 5857,
+      "purpose": "Expanded story corpus continuation",
+      "section": "4.1"
+    },
+    {
+      "file": "story/qa_story_consolidation.py",
+      "original_path": "scripts/qa_story_consolidation.py",
+      "sha256": "7bede6850b4da8794bfeccb230979500dd8545f7989d1c55f9f66192c9f5dc54",
+      "bytes": 4175,
+      "purpose": "Eight-layer consolidation before depth growth",
+      "section": "4.1"
+    },
+    {
+      "file": "story/qa_story_depth16_iteration.py",
+      "original_path": "scripts/qa_story_depth16_iteration.py",
+      "sha256": "d297ef9af567322b3b050cb4c0f310f4695ea419681f754bff33b33248092db3",
+      "bytes": 5937,
+      "purpose": "Sixteen-layer continuation used in the presentation",
+      "section": "4.1"
+    },
+    {
+      "file": "story/qa_story_decoding_check.py",
+      "original_path": "scripts/qa_story_decoding_check.py",
+      "sha256": "ef0f33bda302a7ddb88a19e4475a2e30c3a2a84400d582cab625b47b5058c3b2",
+      "bytes": 1563,
+      "purpose": "Recorded development decoding checks",
+      "section": "4.1"
+    },
+    {
+      "file": "story/recorded_depth16_experiment.py",
+      "original_path": "output/experiments/20261114_235827_story_depth16/experiment.py",
+      "sha256": "d297ef9af567322b3b050cb4c0f310f4695ea419681f754bff33b33248092db3",
+      "bytes": 5937,
+      "purpose": "Experiment-local copy of the final story training code",
+      "section": "4.1"
+    },
+    {
+      "file": "story/attention_speed_probe_v2.py",
+      "original_path": "output/experiments/20261114_235827_story_depth16/attention_speed_probe_v2.py",
+      "sha256": "cc9b5114f9f36495da7de3652dce0d83f14734f13b3db704cd20180477bb093d",
+      "bytes": 2459,
+      "purpose": "SDPA implementation and original numerical equivalence check",
+      "section": "4.1"
+    },
+    {
+      "file": "story/inspect_checkpoint.ipynb",
+      "original_path": "output/experiments/20261114_235827_story_depth16/tiny_transformer_language_playground.ipynb",
+      "sha256": "b4ee468c8965fd1c9da0d247c69e915966cea0ec5ce49d3a8938cbeaf1dd57c2",
+      "bytes": 12513,
+      "purpose": "Original saved-checkpoint inference notebook; does not train",
+      "section": "4.1"
+    },
+    {
+      "file": "configs/story_final.json",
+      "original_path": "output/experiments/20261114_235827_story_depth16/manifest.json",
+      "sha256": "04b2db849985771ea33662150a52a541ba06ad4c47bc5c095e4efa4cfc686bdf",
+      "bytes": 1953,
+      "purpose": "Final story model and training configuration",
+      "section": "4.1"
+    },
+    {
+      "file": "smol135/qa_smol135_control.py",
+      "original_path": "scripts/qa_smol135_control.py",
+      "sha256": "d230d6937c6ce0a18939545bdca476f94752ec21ac6fd08df9b702d6bd1e2587",
+      "bytes": 27033,
+      "purpose": "Shared model loading, masked QA CE, LoRA training and EM/F1 evaluation",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "smol135/qa_smol135_eval_recovery.py",
+      "original_path": "scripts/qa_smol135_eval_recovery.py",
+      "sha256": "9ff92b91fc8abc4abcd5c04492a6e8b3f41b209bdc75cd08583112881fdcdac8",
+      "bytes": 4709,
+      "purpose": "IEEE FP32 adapter merge check and evaluation recovery",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "smol135/qa_smol135_nersc_train.py",
+      "original_path": "scripts/qa_smol135_nersc_train.py",
+      "sha256": "08623291fae6917890da41d120efd48374a7b83e344bce4d6507ac5ca139e463",
+      "bytes": 11659,
+      "purpose": "Four-GPU random-initialized 135M pretraining",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "smol135/qa_smol135_budget_run.py",
+      "original_path": "scripts/qa_smol135_budget_run.py",
+      "sha256": "f16faae55bcd676f1cf98e56a0e6366f7dfdfcd72241c111b96b271419bf3182",
+      "bytes": 13851,
+      "purpose": "Fixed-schedule checkpoint-budget experiment and downstream evaluations",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "smol135/qa_smol135_night_train.py",
+      "original_path": "scripts/qa_smol135_night_train.py",
+      "sha256": "705697d02813da5e1ac4f0f16979a07d76a0f80f2174a7b7fae305e1e0a9b44d",
+      "bytes": 7972,
+      "purpose": "Common-parent continuation for corpus, learning-rate and extended-budget experiments",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "smol135/qa_smol135_fullsft_diagnostic.py",
+      "original_path": "scripts/qa_smol135_fullsft_diagnostic.py",
+      "sha256": "7df9cd63fcdc4a76a036829a5e89fa1f6133e137420eb7906493ba68362879f8",
+      "bytes": 12326,
+      "purpose": "Matched full-parameter SFT learning curves and descent checks",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "smol135/qa_prepare_natural_diversity.py",
+      "original_path": "scripts/qa_prepare_natural_diversity.py",
+      "sha256": "42ad2c12a92acae0c8140ef74e150507f41e45bf02da43245bc79211e94a5161",
+      "bytes": 9471,
+      "purpose": "Natural-text normalization and overlap filtering helpers",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "smol135/qa_smol135_web_corpus.py",
+      "original_path": "scripts/qa_smol135_web_corpus.py",
+      "sha256": "eb32efe30d155f9ae6ce5cc10b15e65964cde2cee1e868f1de92733e2e794fde",
+      "bytes": 4851,
+      "purpose": "Initial FineWeb-Edu corpus preparation",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "smol135/qa_smol135_overnight_corpus.py",
+      "original_path": "scripts/qa_smol135_overnight_corpus.py",
+      "sha256": "695cccd4f9d1a825a02f8285e0c75d8f4e2c6980508762e796d319a01627a252",
+      "bytes": 5164,
+      "purpose": "Fresh-corpus preparation excluding earlier document hashes",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "factor_screens/architecture.py",
+      "original_path": "scripts/qa_architecture_screen.py",
+      "sha256": "42cfc19bd9834f9d3c1456bbf65887432941374078b460a1221f77d793d3bc3c",
+      "bytes": 26660,
+      "purpose": "Matched early RoPE/SwiGLU architecture screen",
+      "section": "4.3"
+    },
+    {
+      "file": "factor_screens/corpus_and_learning_rate.py",
+      "original_path": "output/colab/pretrain_factor_study/run_factors_v4.py",
+      "sha256": "a2bb963d6567fcda828618b929b235480ef287bdcecef7f3a5c7fb8246f0402c",
+      "bytes": 11449,
+      "purpose": "Paired corpus, formatting, duration and learning-rate experiments",
+      "section": "4.3"
+    },
+    {
+      "file": "factor_screens/tiny_architecture.py",
+      "original_path": "output/colab/tiny_smol_matched/tiny_smol_matched_bundle/tiny_architecture.py",
+      "sha256": "defffb95a8f23bba830eb9ed27e479e147ed3c2733c7b2f6383014b1b2d4a450",
+      "bytes": 6472,
+      "purpose": "Original early-model architecture dependency",
+      "section": "4.3"
+    },
+    {
+      "file": "factor_screens/run_matched.py",
+      "original_path": "output/colab/tiny_smol_matched/tiny_smol_matched_bundle/run_matched.py",
+      "sha256": "08d98f31f2c58350af8924818f099687a0d3ba17fd32e07ba558f3a8deef6db6",
+      "bytes": 12337,
+      "purpose": "Earlier 320-question LoRA protocol; distinct from main 135M recipe",
+      "section": "4.3"
+    },
+    {
+      "file": "factor_screens/capacity_and_data.py",
+      "original_path": "output/experiments/pretrain_5x_pilot_20261116/experiment_source.py",
+      "sha256": "71bfe476681fcb062580c6769dfa11966bc5a5da40e247b315ee19f9c9997115",
+      "bytes": 14380,
+      "purpose": "Original capacity-by-unique-data language-loss pilot",
+      "section": "4.3"
+    },
+    {
+      "file": "shared/genqa/__init__.py",
+      "original_path": "output/colab/teammate_repo_review_20261126/LLM-generalization/training/src/genqa/__init__.py",
+      "sha256": "eb47267c9bbfa67b78e08b5a9435a210425bf522e354764310fa6f891f964423",
+      "bytes": 75,
+      "purpose": "Team-derived LoRA defaults/scoring dependency, preserved unchanged",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "shared/genqa/engine.py",
+      "original_path": "output/colab/teammate_repo_review_20261126/LLM-generalization/training/src/genqa/engine.py",
+      "sha256": "05c8efe847a3c4e316d684169c2b5f4cbaee926f1d1921d653d080367c4dd76b",
+      "bytes": 42195,
+      "purpose": "Team-derived LoRA defaults/scoring dependency, preserved unchanged",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "shared/genqa/budget.py",
+      "original_path": "output/colab/teammate_repo_review_20261126/LLM-generalization/training/src/genqa/budget.py",
+      "sha256": "7a3c61a0a791372497abc19b530544d42df579b02fc2395302cdb4424747c44d",
+      "bytes": 7612,
+      "purpose": "Team-derived LoRA defaults/scoring dependency, preserved unchanged",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "configs/smol135_model.json",
+      "original_path": "output/models/SmolLM2-135M/config.json",
+      "sha256": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+      "bytes": 704,
+      "purpose": "Architecture shared by self and official bases",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "configs/smol135_initial_pretraining.json",
+      "original_path": "output/experiments/smol135_nersc_20261126/training_plan.json",
+      "sha256": "494733f0741353dbbb99a2642510527761f443d3eb9800bc18a473189f25bc84",
+      "bytes": 4073,
+      "purpose": "Original 135M pretraining plan",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "configs/token_budget_plan.json",
+      "original_path": "output/experiments/smol135_budget_coherence_20261127/plan.json",
+      "sha256": "5dd3d5963ce4146da042536f6dfeb66d9b7d46cfb81e689ae919e9e93bbd80cd",
+      "bytes": 6452,
+      "purpose": "Original budget plan; planned seeds are not a completion claim",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "configs/full_sft_plan.json",
+      "original_path": "output/experiments/smol135_fullsft_diagnostic_20261128/plan.json",
+      "sha256": "0035ebacc5440117b5d8c172fe5ec6b1ed93fd23d05f60c307f04a792cb72c57",
+      "bytes": 3757,
+      "purpose": "Both bases, both learning rates and fixed SFT snapshots",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "configs/full_sft_recorded_source_hashes.json",
+      "original_path": "output/experiments/smol135_fullsft_diagnostic_20261128/source_hashes.json",
+      "sha256": "56ae642a9d612202851fbe89f78be4da76f3c5968a2c5c7ec75a43ff19c00542",
+      "bytes": 467,
+      "purpose": "Run-recorded source identities",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "configs/capacity_data_protocol.json",
+      "original_path": "output/experiments/pretrain_5x_pilot_20261116/protocol.json",
+      "sha256": "1f41b04c6ff5abd98c3da9f7c3645851a9ede8125f855a0b945c4e2b73ec7cfe",
+      "bytes": 1898712,
+      "purpose": "Capacity/data pilot protocol",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "configs/capacity_data_environment.json",
+      "original_path": "output/experiments/pretrain_5x_pilot_20261116/environment.json",
+      "sha256": "8f4ddc8ff4a4e3ad339df1e2a3b87603530389f773e8cb333da43be87b1168db",
+      "bytes": 328,
+      "purpose": "Recorded local pilot environment",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "configs/early_factor_protocol.json",
+      "original_path": "output/colab/pretrain_factor_study/v4_screening_protocol.json",
+      "sha256": "f91f54ff04e78d924f688d9f006327f85ef62fc71a001c2e7c0905005ea4c21f",
+      "bytes": 864,
+      "purpose": "Early factors and their separate downstream recipe",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "configs/self_lora_protocol.json",
+      "original_path": "output/experiments/smol135_overnight_20261127/branches/extend_best/qa/scratch_2617245696/seed17/protocol.json",
+      "sha256": "2f745bbc9444044f9cfa71989950c648213d93c956737533df3f9ec5b23a1515",
+      "bytes": 1482,
+      "purpose": "Main self-model LoRA training configuration",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "configs/official_lora_protocol.json",
+      "original_path": "output/experiments/smol135_nersc_20261126/qa/official_cuda/seed17/protocol.json",
+      "sha256": "0951c1e312c39a687234390632f14735aaaa0b2a82c2dd4182a84c97791e5826",
+      "bytes": 1305,
+      "purpose": "Matched official-base LoRA configuration",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "configs/reused_corpus_plan.json",
+      "original_path": "output/experiments/smol135_overnight_20261127/branches/repeat_data/training_plan.json",
+      "sha256": "2c39ae737f61892d5589bb8bf4d56d6ffa55c81a62d960d9d89ba450a89e1415",
+      "bytes": 3132,
+      "purpose": "Recorded continuation configuration",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "configs/fresh_corpus_plan.json",
+      "original_path": "output/experiments/smol135_overnight_20261127/branches/fresh_data/training_plan.json",
+      "sha256": "7f9a9e9999108775493ccdd9ab41bc8fa8dfd5f60905c3510a1ead0799899d93",
+      "bytes": 3656,
+      "purpose": "Recorded continuation configuration",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "configs/higher_learning_rate_plan.json",
+      "original_path": "output/experiments/smol135_overnight_20261127/branches/learning_rate/training_plan.json",
+      "sha256": "7124357df69523f12f51802ffb215cbc1178e0d202098aca8d47ff9534eab5fa",
+      "bytes": 3655,
+      "purpose": "Recorded continuation configuration",
+      "section": "4.2–4.4"
+    },
+    {
+      "file": "configs/extended_pretraining_plan.json",
+      "original_path": "output/experiments/smol135_overnight_20261127/branches/extend_best/training_plan.json",
+      "sha256": "ab820d10dae92b5f1ddf618a0587bdc07403fd15aeddfc12215fd0e70da2efa3",
+      "bytes": 3715,
+      "purpose": "Recorded continuation configuration",
+      "section": "4.2–4.4"
+    }
+  ]
+}

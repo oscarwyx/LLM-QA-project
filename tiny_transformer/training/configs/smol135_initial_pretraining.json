@@ -1,0 +1,106 @@
+{
+  "world_size": 4,
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "parameters": 134515008,
+  "model_config_sha256": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+  "tokenizer_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+  "global_sequences": 512,
+  "input_sequence_length": 2048,
+  "target_tokens_per_sequence": 2048,
+  "micro_per_gpu": 4,
+  "accumulation_per_gpu": 32,
+  "tokens_per_update": 1048576,
+  "total_steps": 1024,
+  "total_tokens": 1073741824,
+  "seed": 8,
+  "initialization": "HF normal std=1/sqrt(576); o_proj and down_proj scaled by1/sqrt(2*30), following historical Nanotron standard parametrization.",
+  "optimizer": {
+    "type": "AdamW fused",
+    "lr": 0.003,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.01,
+    "clip": 1.0
+  },
+  "warmup_steps": 32,
+  "decay_start": 819,
+  "decay": "linear final20%",
+  "dtype": "FP32 master parameters, Adam states and accumulated/all-reduced gradients; BF16 matmuls",
+  "data": {
+    "source": {
+      "repo": "HuggingFaceFW/fineweb-edu",
+      "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "files": [
+        "sample/10BT/000_00000.parquet",
+        "sample/10BT/001_00000.parquet",
+        "sample/10BT/002_00000.parquet",
+        "sample/10BT/003_00000.parquet",
+        "sample/10BT/004_00000.parquet",
+        "sample/10BT/005_00000.parquet",
+        "sample/10BT/006_00000.parquet",
+        "sample/10BT/007_00000.parquet",
+        "sample/10BT/008_00000.parquet",
+        "sample/10BT/009_00000.parquet",
+        "sample/10BT/010_00000.parquet",
+        "sample/10BT/011_00000.parquet",
+        "sample/10BT/012_00000.parquet",
+        "sample/10BT/013_00000.parquet"
+      ],
+      "subset": "sample-10BT",
+      "license": "odc-by"
+    },
+    "used_files": [
+      {
+        "file": "sample/10BT/010_00000.parquet",
+        "sha256": "e5a2eae25f057f0856a10bfae314c6ca8ea8bb08456d2131e9e89b2b8305e2f6",
+        "bytes": 2152798864
+      }
+    ],
+    "target_tokens": 300000000,
+    "documents": 291834,
+    "sha256": "7d2e8c15177954cf2371e701ccc9c56cb2255a44dd2a0b435a58dd317ab2cfce",
+    "tokenizer": "Official SmolLM2-135M tokenizer",
+    "excluded": {
+      "13gram_excluded": 688,
+      "length_excluded": 40,
+      "duplicates": 195
+    },
+    "seconds": 147.20704627037048,
+    "recipe": "FineWeb-Edu sample-10BT, native score>=3, exact13-word QA/LM-validation exclusion, exact-text dedup, document EOS packing.",
+    "caveats": [
+      "One educational-web component, not the complete official SmolLM2 data mixture.",
+      "Exact13-word filtering does not rule out shorter or semantic overlap.",
+      "The final document may be truncated at the fixed token cap."
+    ]
+  },
+  "qa_steps": [
+    32,
+    128,
+    512,
+    1024
+  ],
+  "qa_seeds": [
+    17,
+    123,
+    2026
+  ],
+  "qa_data_sha256": "e0bf6d8ccae8abd43491d510d65cecf8092344fb320564599fad91d75d63c7e7",
+  "official_config_source": {
+    "commit": "dc52ac136e52b2372dbaf1289cd256d7aa7881f3",
+    "url": "https://raw.githubusercontent.com/huggingface/smollm/dc52ac136e52b2372dbaf1289cd256d7aa7881f3/text/pretraining/smollm2/config_smollm2_135M.yaml",
+    "sha256": "baee4683d42404a84b2e85ffe9feb6eea2c35d3b7240b021a7205fccdd0ae2d2"
+  },
+  "differences_from_official": [
+    "4 GPUs + accumulation instead of64-way data parallelism; effective512 sequences preserved.",
+    "Final published checkpoint RoPE theta100000 retained for architecture-matched QA; released initial training config uses10000.",
+    "Final model maximum context8192 retained; pretraining input length2048 matches released training YAML.",
+    "Budget compressed to1024updates; warmup32 instead of2000; last20%linear decay retained.",
+    "Filtered FineWeb-Edu300M-token pool, not the full official mixed2T-token stream.",
+    "Transformers+DDP with FP32 master weights; not a bitwise reproduction of Nanotron initialization/kernels.",
+    "QA uses team LoRA recipe rather than official SFT+DPO."
+  ]
+}

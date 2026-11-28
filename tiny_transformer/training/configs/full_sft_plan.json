@@ -1,0 +1,98 @@
+{
+  "created_utc": "2026-11-28T02:57:22.563799+00:00",
+  "objective": "Distinguish finite-step full-SFT optimization from residual validation generalization gap for an adequately pretrained self model.",
+  "models": {
+    "scratch": {
+      "source": "output/experiments/smol135_overnight_20261127/branches/extend_best/checkpoints/step_1216.pt",
+      "sha256": "2af08d9548f972abf313ee5e34fa9df078c4e27a8776be3b0c9e518299becee2",
+      "pretraining_processed_tokens": 2617245696,
+      "historical_language_ce": 3.7614802569150925,
+      "historical_fixed_lora_validation_f1_mean": 30.249625800612638
+    },
+    "official": {
+      "source": "official",
+      "sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+      "historical_language_ce": 3.0776613503694534,
+      "historical_fixed_lora_validation_f1_mean": 64.48671761511434
+    }
+  },
+  "selection_reason": "Most language-competent self135M checkpoint in prior mechanism study, yet ~34F1 behind official with fixedLoRA. Selection uses historical explored validation, not blind.",
+  "tasks": [
+    {
+      "id": "scratch_lr1e-05",
+      "model": "scratch",
+      "lr": 1e-05
+    },
+    {
+      "id": "scratch_lr5e-05",
+      "model": "scratch",
+      "lr": 5e-05
+    },
+    {
+      "id": "official_lr1e-05",
+      "model": "official",
+      "lr": 1e-05
+    },
+    {
+      "id": "official_lr5e-05",
+      "model": "official",
+      "lr": 5e-05
+    }
+  ],
+  "seed": 17,
+  "epochs": 8,
+  "batch": 16,
+  "micro_batch": 4,
+  "warmup_steps": 26,
+  "weight_decay": 0.01,
+  "gradient_clip": 1.0,
+  "schedule": "linear26step warmup then constant; all1024steps same prefix, no per-budget schedule change",
+  "snapshot_steps": [
+    0,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "diagnostic_steps": [
+    256,
+    1024
+  ],
+  "qa_file": "output/experiments/smol135_control_20261126/qa_data.json",
+  "qa_sha256": "e0bf6d8ccae8abd43491d510d65cecf8092344fb320564599fad91d75d63c7e7",
+  "language_file": "output/experiments/smol135_control_20261126/wiki_validation.npy",
+  "language_sha256": "19dd187dd2786d8642fd821150c3c7dde212e34db76d1191cee68d298cc04616",
+  "loss": "answer+EOS token-weighted cross entropy; same2048train/128historical validation; no truncation; sealed test never read",
+  "trainable": "All134515008 parameters, including embeddings/norms; starts from pretrained base, noLoRA adapter applied",
+  "diagnostics": {
+    "full_train_ce_gradient": 2048,
+    "unit_negative_gradient_step_norms": [
+      0.001,
+      0.01,
+      0.1
+    ],
+    "positive_direction_central_difference": 0.001,
+    "preview_adam_multipliers": [
+      0.1,
+      1.0
+    ],
+    "precision": "IEEE FP32 full-data diagnostics; BF16 autocast training and generation; FP32 master/optimizer",
+    "restore": "Exact weights restore; optimizer states not changed by diagnostics"
+  },
+  "resources": {
+    "nodes": 1,
+    "gpus": 4,
+    "allocations_max": 1,
+    "hours": 2,
+    "method": "tmux+salloc; four independent runs; no other training launches"
+  },
+  "interpretation": [
+    "Official is a pretrained reference, not a known global optimum.",
+    "Full SFT changes rank and trainable module coverage; improvement alone cannot isolate rank8 representational limits.",
+    "A nonzero gradient and measured descent rule out stationarity for this empirical objective, but not a validation-performance ceiling.",
+    "Failure of finite-step gradient probes does not prove local minimality; curvature/numerics matter.",
+    "Historical128 validation explored repeatedly; no selection, early stop, tuning based on its values.",
+    "One training seed, two preregistered learning rates; no universal conclusion.",
+    "Training data repeats over8epochs intentionally; no additional pretraining."
+  ]
+}

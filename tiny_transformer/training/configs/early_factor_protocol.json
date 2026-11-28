@@ -1,0 +1,21 @@
+{
+  "status": "queued; compare after V2 complete",
+  "primary_question": "Does restoring original document/window boundaries, and lowering continuation LR, preserve language quality and improve fixed-LoRA QA?",
+  "arms": [
+    {
+      "format": "documents",
+      "lr": 0.0001
+    },
+    {
+      "format": "documents",
+      "lr": 2e-05
+    }
+  ],
+  "source": "wiki",
+  "processed_tokens": 2000000,
+  "batch": 8,
+  "seed": 261126,
+  "lora": "same500-step baseline, seed17101, LR.001",
+  "controls": "The two document arms have identical input/target order, initialization, budget and optimizer; LR differs. Document-vs-packed comparison also changes target order and artificial cross-boundary prediction, so interpret as a formatting/sampling package.",
+  "not_evidence": "No claims before QA results. Lower language loss is not itself proof of better transfer."
+}

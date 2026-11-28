@@ -1,0 +1,42 @@
+{
+  "original_files": 43,
+  "run_recorded_source_checks": [
+    {
+      "study": "budget",
+      "file": "smol135/qa_smol135_control.py",
+      "sha256_matches": true
+    },
+    {
+      "study": "budget",
+      "file": "smol135/qa_smol135_eval_recovery.py",
+      "sha256_matches": true
+    },
+    {
+      "study": "budget",
+      "file": "smol135/qa_prepare_natural_diversity.py",
+      "sha256_matches": true
+    },
+    {
+      "study": "budget",
+      "file": "shared/genqa/engine.py",
+      "sha256_matches": true
+    },
+    {
+      "study": "full_sft",
+      "file": "smol135/qa_smol135_fullsft_diagnostic.py",
+      "sha256_matches": true
+    },
+    {
+      "study": "full_sft",
+      "file": "smol135/qa_smol135_control.py",
+      "sha256_matches": true
+    },
+    {
+      "study": "full_sft",
+      "file": "configs/full_sft_plan.json",
+      "sha256_matches": true
+    }
+  ],
+  "training_executed": false,
+  "code_outputs_and_figures_unchanged": true
+}

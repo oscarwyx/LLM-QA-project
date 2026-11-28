@@ -1,0 +1,88 @@
+{
+  "parameters": 134515008,
+  "parent": "/pscratch/sd/w/wyx345/smol135_control_20261126/output/experiments/smol135_nersc_20261126",
+  "parent_checkpoint": "/pscratch/sd/w/wyx345/smol135_control_20261126/output/experiments/smol135_nersc_20261126/checkpoints/step_1024.pt",
+  "parent_sha256": "37e31bfbfc90f9f1d8395f6c3acbcbbcada96a53945c55f210eb12198f025f6d",
+  "base_tokens": 1073741824,
+  "total_steps": 256,
+  "added_tokens": 268435456,
+  "total_tokens": 1342177280,
+  "data_dir": "/pscratch/sd/w/wyx345/smol135_control_20261126/output/experiments/smol135_nersc_20261126",
+  "data": {
+    "source": {
+      "repo": "HuggingFaceFW/fineweb-edu",
+      "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "files": [
+        "sample/10BT/000_00000.parquet",
+        "sample/10BT/001_00000.parquet",
+        "sample/10BT/002_00000.parquet",
+        "sample/10BT/003_00000.parquet",
+        "sample/10BT/004_00000.parquet",
+        "sample/10BT/005_00000.parquet",
+        "sample/10BT/006_00000.parquet",
+        "sample/10BT/007_00000.parquet",
+        "sample/10BT/008_00000.parquet",
+        "sample/10BT/009_00000.parquet",
+        "sample/10BT/010_00000.parquet",
+        "sample/10BT/011_00000.parquet",
+        "sample/10BT/012_00000.parquet",
+        "sample/10BT/013_00000.parquet"
+      ],
+      "subset": "sample-10BT",
+      "license": "odc-by"
+    },
+    "used_files": [
+      {
+        "file": "sample/10BT/010_00000.parquet",
+        "sha256": "e5a2eae25f057f0856a10bfae314c6ca8ea8bb08456d2131e9e89b2b8305e2f6",
+        "bytes": 2152798864
+      }
+    ],
+    "target_tokens": 300000000,
+    "documents": 291834,
+    "sha256": "7d2e8c15177954cf2371e701ccc9c56cb2255a44dd2a0b435a58dd317ab2cfce",
+    "tokenizer": "Official SmolLM2-135M tokenizer",
+    "excluded": {
+      "13gram_excluded": 688,
+      "length_excluded": 40,
+      "duplicates": 195
+    },
+    "seconds": 147.20704627037048,
+    "recipe": "FineWeb-Edu sample-10BT, native score>=3, exact13-word QA/LM-validation exclusion, exact-text dedup, document EOS packing.",
+    "caveats": [
+      "One educational-web component, not the complete official SmolLM2 data mixture.",
+      "Exact13-word filtering does not rule out shorter or semantic overlap.",
+      "The final document may be truncated at the fixed token cap."
+    ]
+  },
+  "start_block": 524288,
+  "sequence": 2048,
+  "global_batch": 512,
+  "micro": 4,
+  "accumulation": 32,
+  "optimizer": {
+    "name": "AdamW",
+    "peak_lr": 0.0006,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.01,
+    "clip": 1.0
+  },
+  "optimizer_moments": "carried from common parent",
+  "warmup": 16,
+  "decay_start": 204,
+  "decay": "linear final20%",
+  "qa_sha256": "e0bf6d8ccae8abd43491d510d65cecf8092344fb320564599fad91d75d63c7e7",
+  "qa_seeds": [
+    17,
+    123,
+    2026
+  ],
+  "qa_protocol": "unchanged team LoRA2epochs, fixed2048train/128article-disjoint development",
+  "seed": 8,
+  "tokenizer_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+  "model_config_sha256": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843"
+}

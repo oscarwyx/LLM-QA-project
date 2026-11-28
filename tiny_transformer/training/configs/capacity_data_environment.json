@@ -1,0 +1,10 @@
+{
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "torch": "2.13.0",
+  "tokenizers": "0.22.1",
+  "device": "Apple MPS",
+  "parameters_optimizer_dtype": "float32",
+  "autocast_dtype": "bfloat16",
+  "loss_dtype": "float32"
+}
