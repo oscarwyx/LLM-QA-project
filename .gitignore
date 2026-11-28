@@ -24,3 +24,4 @@ venv/
 /training/data/raw/
 /training/data/prepared/
 /training/runs/
+!/training/published/search_winner/adapter/adapter_model.safetensors
