@@ -1,0 +1,49 @@
+{
+  "source_run": "20261126T223810_168521Z",
+  "learning_rates": [
+    5e-05,
+    0.0001,
+    0.0002,
+    0.0004
+  ],
+  "effective_batches": [
+    8,
+    16,
+    32
+  ],
+  "fractions": [
+    0.125,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "seeds": [
+    17
+  ],
+  "training_data": {
+    "seed": 17,
+    "train_examples": 2048,
+    "max_train_tokens": 1000000,
+    "epochs": 2,
+    "max_seq_length": 768
+  },
+  "expected_data_sha256": {
+    "train": "0758b054beccd6533516b668955005708aaf7a818172882501fd96b6d835da12",
+    "validation": "4745fb7f1bc83056ce43486a49187eabd825e65dab6d1d172691c65119a51029",
+    "test": "71a8fd29a830250c70739e1edc2a6fa764cd1b6633459e9c5aa601154d094d0e"
+  },
+  "expected_prompt_sha256": {
+    "baseline": "0fd193999987c5c402bcfb9dd2b70856aa95264dc310af3539f8927d3c57c049",
+    "prompting": "17f582cc85fdf5f49009bf46a82b41c608ab81a5d9143d74a52bb20f24622258"
+  },
+  "reference_winner": {
+    "fraction": 1.0,
+    "peak_lr": 0.0004,
+    "effective_batch": 8,
+    "seed": 17,
+    "input_tokens": 939880,
+    "optimizer_steps": 512,
+    "adapter_sha256": "73096602099a143c4890e6e8ed2a3a483feb916974255c3726baaf4d98cf3e4b"
+  },
+  "note_zh": "历史最优只用于说明来源。重新搜索以本次验证集结果选优，不强制选回历史参数。"
+}
