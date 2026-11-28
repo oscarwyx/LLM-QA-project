@@ -1,0 +1,247 @@
+{
+  "runs": {
+    "small_model_small_data": {
+      "name": "small_model_small_data",
+      "size": "small",
+      "data": "small",
+      "parameters": 13680896,
+      "steps": 1281,
+      "target_tokens": 4372116,
+      "unique_documents_seen": 4096,
+      "unique_target_positions_seen": 874050,
+      "average_token_repetitions": 5.002134889308392,
+      "initial_weight_sha256": "07d5fbe8852027c9ad4dd78eb8827efda743508f648ee249a3eaccc11f1a8aa3",
+      "training_stream_sha256": "572ffca3c74844b985c524485a38b11c8c16b837cbdabe94d7dd3a03c3b5ad3a",
+      "training_seconds": 148.23712533083744,
+      "wall_seconds": 162.48091649985872,
+      "checkpoint_reload_verified": true,
+      "checkpoint_sha256": "6c75d7bb9a0347fd4785be3cb4cffdf2842601eddaaa1b2a023ac258cc030aa3"
+    },
+    "small_model_large_data": {
+      "name": "small_model_large_data",
+      "size": "small",
+      "data": "large",
+      "parameters": 13680896,
+      "steps": 1280,
+      "target_tokens": 4372116,
+      "unique_documents_seen": 20480,
+      "unique_target_positions_seen": 4372116,
+      "average_token_repetitions": 1.0,
+      "initial_weight_sha256": "07d5fbe8852027c9ad4dd78eb8827efda743508f648ee249a3eaccc11f1a8aa3",
+      "training_stream_sha256": "806fedb334701c6d7399b9960b6358948d5a0162241243c924f33a9769a591c9",
+      "training_seconds": 157.53800371452235,
+      "wall_seconds": 170.7581148329191,
+      "checkpoint_reload_verified": true,
+      "checkpoint_sha256": "35de9487cd251729b1339c8b8b386921a0714a7f1e06315cf148005dc0d280cd"
+    },
+    "large_model_small_data": {
+      "name": "large_model_small_data",
+      "size": "large",
+      "data": "small",
+      "parameters": 68261376,
+      "steps": 1281,
+      "target_tokens": 4372116,
+      "unique_documents_seen": 4096,
+      "unique_target_positions_seen": 874050,
+      "average_token_repetitions": 5.002134889308392,
+      "initial_weight_sha256": "28d371c85b42233288dd42c6df66cdf674e204bac39ca55cd71ef50964740761",
+      "training_stream_sha256": "572ffca3c74844b985c524485a38b11c8c16b837cbdabe94d7dd3a03c3b5ad3a",
+      "training_seconds": 463.6241224461701,
+      "wall_seconds": 495.5232137499843,
+      "checkpoint_reload_verified": true,
+      "checkpoint_sha256": "60416f798e776c3aac50142d6181827c740eb1fdc137eec612343b2d01b54d84"
+    },
+    "large_model_large_data": {
+      "name": "large_model_large_data",
+      "size": "large",
+      "data": "large",
+      "parameters": 68261376,
+      "steps": 1280,
+      "target_tokens": 4372116,
+      "unique_documents_seen": 20480,
+      "unique_target_positions_seen": 4372116,
+      "average_token_repetitions": 1.0,
+      "initial_weight_sha256": "28d371c85b42233288dd42c6df66cdf674e204bac39ca55cd71ef50964740761",
+      "training_stream_sha256": "806fedb334701c6d7399b9960b6358948d5a0162241243c924f33a9769a591c9",
+      "training_seconds": 454.2558829167392,
+      "wall_seconds": 484.4602743750438,
+      "checkpoint_reload_verified": true,
+      "checkpoint_sha256": "08c2cf392a161f87df49f4e7d684451d265b4fa78c4028a0473f94730bd8383a"
+    }
+  },
+  "results": [
+    {
+      "arm": "small_model_small_data",
+      "parameters": 13680896,
+      "documents": 4096,
+      "unique_target_tokens": 874050,
+      "processed_target_tokens": 4372116,
+      "average_repetitions": 5.002134889308392,
+      "train_shared128_nll": 2.290612396047444,
+      "large_only128_nll": 2.5594424252063224,
+      "same_source_dev_nll": 2.567319718206464,
+      "gpt4_source_dev_nll": 2.4741297319255517,
+      "context_pairs_correct": 0,
+      "context_pairs_total": 24,
+      "training_seconds": 148.23712533083744,
+      "wall_seconds": 162.48091649985872,
+      "sustained_target_tokens_per_second": 29494.068980643395
+    },
+    {
+      "arm": "small_model_large_data",
+      "parameters": 13680896,
+      "documents": 20480,
+      "unique_target_tokens": 4372116,
+      "processed_target_tokens": 4372116,
+      "average_repetitions": 1.0,
+      "train_shared128_nll": 2.4469012370653553,
+      "large_only128_nll": 2.430242677639852,
+      "same_source_dev_nll": 2.4843365767555623,
+      "gpt4_source_dev_nll": 2.3806312587301797,
+      "context_pairs_correct": 0,
+      "context_pairs_total": 24,
+      "training_seconds": 157.53800371452235,
+      "wall_seconds": 170.7581148329191,
+      "sustained_target_tokens_per_second": 27752.770105699674
+    },
+    {
+      "arm": "large_model_small_data",
+      "parameters": 68261376,
+      "documents": 4096,
+      "unique_target_tokens": 874050,
+      "processed_target_tokens": 4372116,
+      "average_repetitions": 5.002134889308392,
+      "train_shared128_nll": 1.5396605146812798,
+      "large_only128_nll": 2.2222264809649084,
+      "same_source_dev_nll": 2.244617108305166,
+      "gpt4_source_dev_nll": 2.134694194358882,
+      "context_pairs_correct": 0,
+      "context_pairs_total": 24,
+      "training_seconds": 463.6241224461701,
+      "wall_seconds": 495.5232137499843,
+      "sustained_target_tokens_per_second": 9430.30310185733
+    },
+    {
+      "arm": "large_model_large_data",
+      "parameters": 68261376,
+      "documents": 20480,
+      "unique_target_tokens": 4372116,
+      "processed_target_tokens": 4372116,
+      "average_repetitions": 1.0,
+      "train_shared128_nll": 2.006103136848668,
+      "large_only128_nll": 1.9838772216265845,
+      "same_source_dev_nll": 2.073432940613581,
+      "gpt4_source_dev_nll": 1.9686780454458674,
+      "context_pairs_correct": 0,
+      "context_pairs_total": 24,
+      "training_seconds": 454.2558829167392,
+      "wall_seconds": 484.4602743750438,
+      "sustained_target_tokens_per_second": 9624.7867433813
+    }
+  ],
+  "effects": {
+    "old_source": {
+      "capacity_at_small_data": {
+        "nll_change": -0.3227026099012978,
+        "paired_document_bootstrap_95ci": [
+          -0.3319444134804461,
+          -0.3138864595812777
+        ]
+      },
+      "capacity_at_large_data": {
+        "nll_change": -0.4109036361419812,
+        "paired_document_bootstrap_95ci": [
+          -0.4190677614381335,
+          -0.4029138895851648
+        ]
+      },
+      "data_at_small_model": {
+        "nll_change": -0.08298314145090145,
+        "paired_document_bootstrap_95ci": [
+          -0.08906032994929791,
+          -0.07711850174515258
+        ]
+      },
+      "data_at_large_model": {
+        "nll_change": -0.17118416769158487,
+        "paired_document_bootstrap_95ci": [
+          -0.1806659250406882,
+          -0.162091937160354
+        ]
+      },
+      "joint_change": {
+        "nll_change": -0.4938867775928827,
+        "paired_document_bootstrap_95ci": [
+          -0.5042102117694314,
+          -0.48397077968652447
+        ]
+      },
+      "interaction": {
+        "nll_change": -0.08820102624068342,
+        "paired_document_bootstrap_95ci": [
+          -0.09548254005315236,
+          -0.08108189852642683
+        ]
+      }
+    },
+    "gpt4_source": {
+      "capacity_at_small_data": {
+        "nll_change": -0.3394355375666701,
+        "paired_document_bootstrap_95ci": [
+          -0.3492016793446139,
+          -0.330075535080025
+        ]
+      },
+      "capacity_at_large_data": {
+        "nll_change": -0.4119532132843123,
+        "paired_document_bootstrap_95ci": [
+          -0.42044167042180236,
+          -0.4036328263351372
+        ]
+      },
+      "data_at_small_model": {
+        "nll_change": -0.0934984731953721,
+        "paired_document_bootstrap_95ci": [
+          -0.09989583672882187,
+          -0.08750741729140138
+        ]
+      },
+      "data_at_large_model": {
+        "nll_change": -0.16601614891301425,
+        "paired_document_bootstrap_95ci": [
+          -0.17442848911285927,
+          -0.1572869744768123
+        ]
+      },
+      "joint_change": {
+        "nll_change": -0.5054516864796844,
+        "paired_document_bootstrap_95ci": [
+          -0.5154921279499042,
+          -0.49538281026536984
+        ]
+      },
+      "interaction": {
+        "nll_change": -0.07251767571764213,
+        "paired_document_bootstrap_95ci": [
+          -0.08002149136119208,
+          -0.06525576149384389
+        ]
+      }
+    }
+  },
+  "verification": {
+    "runs": 4,
+    "parent_unchanged": true,
+    "matched_initial_weights": true,
+    "matched_data_streams": true
+  },
+  "caveat": "Bootstrap resamples fixed development documents only; no training-seed or data-subset uncertainty.",
+  "limitations": [
+    "Short early-learning pilot, not fully trained language models or a QA success claim.",
+    "Scaled-down pools: 4096 vs 20480 documents, not full 64M vs 320M unique-token corpora.",
+    "One seed and one nested subset; fixed LR is not separately tuned for each size.",
+    "Same total supervised tokens, different compute and data repetition.",
+    "Previously reused development sets; exact dedup only, near-duplicates not audited.",
+    "Existing pretrained tokenizer is shared; parent language-model weights are not used."
+  ]
+}

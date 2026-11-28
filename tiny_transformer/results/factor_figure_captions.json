@@ -1,0 +1,12 @@
+[
+  {
+    "file": "pretraining_factors.png",
+    "title": "Corpus reuse, learning rate, architecture and corpus domain",
+    "caption": "Upper panels: the same 135M parent, 268M additional tokens and three LoRA repeats per setting. Fresh text gives 15.11 F1 versus 17.32 for reused text; a higher learning rate on fresh text gives 18.14. Lower left: approximately 68M models trained from scratch for only 2M tokens; all QA scores remain below 1. Lower right: a common early 68M parent, 2M additional tokens and three paired repeats; Wikipedia gives mean F1 5.11 versus 2.41 for stories. Dots are repeats; error bars are sample standard deviations. The domain experiment uses 320 QA training questions and 500 LoRA steps; the other panels use 2,048 questions and two epochs. Compare settings within a panel."
+  },
+  {
+    "file": "early_factor_screens.png",
+    "title": "Earlier capacity and data-processing checks",
+    "caption": "Upper left is a language-only pilot: 13.7M versus 68.3M parameters and two unique-data pools, each trained for 4.37M processed tokens; it does not measure post-training QA. Other panels use the early 68M base with 320 QA questions and 500 LoRA steps. Broader versus smaller corpus coverage gives 3.50 versus 3.54 F1 at 20M additional tokens. Preserving document boundaries gives 4.99 versus 3.78 for packed text, but also changes sampling. The learning-rate trajectories show all completed budgets, not just the best checkpoint. Each setting has one run."
+  }
+]

@@ -111,10 +111,13 @@ def main():
     nbformat.write(nb, out / 'pretraining_qa_4cells.ipynb')
     figures = []
     for i, cell in enumerate(nb.cells, 1):
+        figure_number = 0
         for output in cell.outputs:
             image = output.get('data', {}).get('image/png')
             if image:
-                name = f'cell_{i}_figure.png'
+                figure_number += 1
+                suffix = '' if figure_number == 1 else f'_{figure_number}'
+                name = f'cell_{i}_figure{suffix}.png'
                 (out / name).write_bytes(base64.b64decode(image))
                 figures.append(name)
     (out / 'pretraining_qa_4cells.html').write_text(render_html(nb))

@@ -1,0 +1,1006 @@
+{
+  "status": "complete_screen",
+  "interpretation": "One-seed discovery only. LR and coverage primary contrasts are fixed at20M, not the best intermediate checkpoint. Article intervals condition on these trained models and are not corrected for multiple exploratory comparisons. Replicate selected effects before using the sealed test. Token exposure is not unique data.",
+  "pretraining_states": [
+    {
+      "label": "lr_high",
+      "branch": "pretrain_documents_high",
+      "source": "wiki",
+      "tokens": 2000000,
+      "checkpoint": {
+        "sha256": "f9eb2299d900aa927c5cfc2d85abd36238e31d7eb5986f1e095ce497db97cc8c",
+        "tokens": 2000000,
+        "unique_windows": 7996,
+        "pool_windows": 63707,
+        "epochs": 0,
+        "seconds": 126.10771226882935
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 3.840237271149235,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 2.3679509363075284,
+          "tokens": 26930
+        }
+      },
+      "downstream_complete": true
+    },
+    {
+      "label": "lr_high",
+      "branch": "pretrain_documents_high",
+      "source": "wiki",
+      "tokens": 10000000,
+      "checkpoint": {
+        "sha256": "928aa5f96ca6e8d8a77ee2cb1b36c8d7dc50f61967c9f4c203c25ad2407c4b84",
+        "tokens": 10000000,
+        "unique_windows": 39983,
+        "pool_windows": 63707,
+        "epochs": 0,
+        "seconds": 617.8147079944611
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 3.5532969549313957,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 3.147138956148209,
+          "tokens": 26930
+        }
+      },
+      "downstream_complete": true
+    },
+    {
+      "label": "lr_high",
+      "branch": "pretrain_documents_high",
+      "source": "wiki",
+      "tokens": 20000000,
+      "checkpoint": {
+        "sha256": "6ec82e763327b15c23ad2b0861c0ee90db1034c8cc20d45bd5fac8f5eabf23d9",
+        "tokens": 20000000,
+        "unique_windows": 63699,
+        "pool_windows": 63707,
+        "epochs": 1,
+        "seconds": 1244.1503381729126
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 3.392833686358768,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 3.3140033066427668,
+          "tokens": 26930
+        }
+      },
+      "downstream_complete": true
+    },
+    {
+      "label": "lr_low",
+      "branch": "pretrain_documents_low",
+      "source": "wiki",
+      "tokens": 2000000,
+      "checkpoint": {
+        "sha256": "d023ee6afdc8ecaf35a7215a3c5b91811284249c26b5db3611e02895eaf42dcb",
+        "tokens": 2000000,
+        "unique_windows": 7996,
+        "pool_windows": 63707,
+        "epochs": 0,
+        "seconds": 126.30558586120605
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 3.746786204856833,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 1.6800194994162947,
+          "tokens": 26930
+        }
+      },
+      "downstream_complete": true
+    },
+    {
+      "label": "lr_low",
+      "branch": "pretrain_documents_low",
+      "source": "wiki",
+      "tokens": 10000000,
+      "checkpoint": {
+        "sha256": "b0f621165dba9dedb52ff95b5bd80234e16419bd13ee485b97d09ca24a2f9196",
+        "tokens": 10000000,
+        "unique_windows": 39983,
+        "pool_windows": 63707,
+        "epochs": 0,
+        "seconds": 643.3277723789215
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 3.6254627518832945,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 1.9647392336294371,
+          "tokens": 26930
+        }
+      },
+      "downstream_complete": true
+    },
+    {
+      "label": "lr_low",
+      "branch": "pretrain_documents_low",
+      "source": "wiki",
+      "tokens": 20000000,
+      "checkpoint": {
+        "sha256": "4057c78a3dd7e41bb7a79b85f7509eb9fc37ba75f95336b2eef5d3d15aeabf77",
+        "tokens": 20000000,
+        "unique_windows": 63699,
+        "pool_windows": 63707,
+        "epochs": 1,
+        "seconds": 1300.8084700107574
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 3.529064191366447,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 2.1636883438275376,
+          "tokens": 26930
+        }
+      },
+      "downstream_complete": true
+    },
+    {
+      "label": "new_small",
+      "branch": "pretrain_new_diversity",
+      "source": "wiki_small",
+      "tokens": 2000000,
+      "checkpoint": {
+        "sha256": "7878970bdd8ab461adab7b8d977e717e3a451de80fa96bf694ae9ec7e21e73f2",
+        "tokens": 2000000,
+        "unique_windows": 7875,
+        "pool_windows": 7875,
+        "epochs": 1,
+        "seconds": 118.66443347930908
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 3.740453718617685,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 1.6995200288371,
+          "tokens": 26930
+        }
+      },
+      "downstream_complete": true
+    },
+    {
+      "label": "new_small",
+      "branch": "pretrain_new_diversity",
+      "source": "wiki_small",
+      "tokens": 20000000,
+      "checkpoint": {
+        "sha256": "d66e904722ed66fb53f5be52dcfd59ff374d7d51edfc03f01f6421a4ad83943e",
+        "tokens": 20000000,
+        "unique_windows": 7875,
+        "pool_windows": 7875,
+        "epochs": 10,
+        "seconds": 1336.9433770179749
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 4.28544137640577,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 2.1527668718861417,
+          "tokens": 26930
+        }
+      },
+      "downstream_complete": true
+    },
+    {
+      "label": "new_large",
+      "branch": "pretrain_new_diversity",
+      "source": "wiki_large",
+      "tokens": 2000000,
+      "checkpoint": {
+        "sha256": "bc82af143f3703ee49b5c82c68535987363beb7d469014530313c2a00baf4af4",
+        "tokens": 2000000,
+        "unique_windows": 7875,
+        "pool_windows": 125453,
+        "epochs": 0,
+        "seconds": 124.85284185409546
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 3.7435509828708997,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 1.7222071923777555,
+          "tokens": 26930
+        }
+      },
+      "downstream_complete": true
+    },
+    {
+      "label": "new_large",
+      "branch": "pretrain_new_diversity",
+      "source": "wiki_large",
+      "tokens": 20000000,
+      "checkpoint": {
+        "sha256": "bfd90c83406a463698d938792c860b123f72f25302fc2386dcee3ea2d9deca6c",
+        "tokens": 20000000,
+        "unique_windows": 78742,
+        "pool_windows": 125453,
+        "epochs": 0,
+        "seconds": 1371.743566274643
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 3.499662655153495,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 2.555531260713166,
+          "tokens": 26930
+        }
+      },
+      "downstream_complete": true
+    }
+  ],
+  "runs": [
+    {
+      "label": "lr_high",
+      "branch": "pretrain_documents_high",
+      "source": "wiki",
+      "tokens": 2000000,
+      "snapshot": {
+        "dev": {
+          "em": 0.78125,
+          "f1": 3.532327047952048,
+          "n": 128,
+          "eos_count": 125
+        },
+        "train64": {
+          "em": 50.0,
+          "f1": 64.40656354515049,
+          "n": 64,
+          "eos_count": 62
+        },
+        "no_context": {
+          "em": 0.0,
+          "f1": 0.5508814102564102,
+          "n": 128,
+          "eos_count": 101
+        },
+        "synthetic": {
+          "em": 0.0,
+          "f1": 4.166666666666666,
+          "n": 16,
+          "eos_count": 16
+        },
+        "data_order_sha256": "256aad496c65a551220fac3a214304a8bb38399b3213bd91094f572bfe837e2b"
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 3.840237271149235,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 2.3679509363075284,
+          "tokens": 26930
+        }
+      },
+      "checkpoint": {
+        "sha256": "f9eb2299d900aa927c5cfc2d85abd36238e31d7eb5986f1e095ce497db97cc8c",
+        "tokens": 2000000,
+        "unique_windows": 7996,
+        "pool_windows": 63707,
+        "epochs": 0,
+        "seconds": 126.10771226882935
+      },
+      "updates": {
+        "attempted": 1000,
+        "amp_skipped": 0,
+        "successful": 1000
+      }
+    },
+    {
+      "label": "lr_high",
+      "branch": "pretrain_documents_high",
+      "source": "wiki",
+      "tokens": 10000000,
+      "snapshot": {
+        "dev": {
+          "em": 2.34375,
+          "f1": 4.323402292152292,
+          "n": 128,
+          "eos_count": 124
+        },
+        "train64": {
+          "em": 78.125,
+          "f1": 90.19476959444064,
+          "n": 64,
+          "eos_count": 64
+        },
+        "no_context": {
+          "em": 0.0,
+          "f1": 0.6867439516129032,
+          "n": 128,
+          "eos_count": 120
+        },
+        "synthetic": {
+          "em": 6.25,
+          "f1": 6.25,
+          "n": 16,
+          "eos_count": 16
+        },
+        "data_order_sha256": "256aad496c65a551220fac3a214304a8bb38399b3213bd91094f572bfe837e2b"
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 3.5532969549313957,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 3.147138956148209,
+          "tokens": 26930
+        }
+      },
+      "checkpoint": {
+        "sha256": "928aa5f96ca6e8d8a77ee2cb1b36c8d7dc50f61967c9f4c203c25ad2407c4b84",
+        "tokens": 10000000,
+        "unique_windows": 39983,
+        "pool_windows": 63707,
+        "epochs": 0,
+        "seconds": 617.8147079944611
+      },
+      "updates": {
+        "attempted": 4999,
+        "amp_skipped": 0,
+        "successful": 4999
+      }
+    },
+    {
+      "label": "lr_high",
+      "branch": "pretrain_documents_high",
+      "source": "wiki",
+      "tokens": 20000000,
+      "snapshot": {
+        "dev": {
+          "em": 0.78125,
+          "f1": 5.029530502392345,
+          "n": 128,
+          "eos_count": 126
+        },
+        "train64": {
+          "em": 93.75,
+          "f1": 97.93981481481482,
+          "n": 64,
+          "eos_count": 64
+        },
+        "no_context": {
+          "em": 0.0,
+          "f1": 0.8593749999999999,
+          "n": 128,
+          "eos_count": 123
+        },
+        "synthetic": {
+          "em": 12.5,
+          "f1": 19.166666666666664,
+          "n": 16,
+          "eos_count": 16
+        },
+        "data_order_sha256": "256aad496c65a551220fac3a214304a8bb38399b3213bd91094f572bfe837e2b"
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 3.392833686358768,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 3.3140033066427668,
+          "tokens": 26930
+        }
+      },
+      "checkpoint": {
+        "sha256": "6ec82e763327b15c23ad2b0861c0ee90db1034c8cc20d45bd5fac8f5eabf23d9",
+        "tokens": 20000000,
+        "unique_windows": 63699,
+        "pool_windows": 63707,
+        "epochs": 1,
+        "seconds": 1244.1503381729126
+      },
+      "updates": {
+        "attempted": 9994,
+        "amp_skipped": 1,
+        "successful": 9993
+      }
+    },
+    {
+      "label": "lr_low",
+      "branch": "pretrain_documents_low",
+      "source": "wiki",
+      "tokens": 2000000,
+      "snapshot": {
+        "dev": {
+          "em": 3.125,
+          "f1": 5.0293441240132415,
+          "n": 128,
+          "eos_count": 128
+        },
+        "train64": {
+          "em": 54.6875,
+          "f1": 68.42423201798202,
+          "n": 64,
+          "eos_count": 63
+        },
+        "no_context": {
+          "em": 0.0,
+          "f1": 1.48861020199731,
+          "n": 128,
+          "eos_count": 112
+        },
+        "synthetic": {
+          "em": 6.25,
+          "f1": 11.666666666666666,
+          "n": 16,
+          "eos_count": 16
+        },
+        "data_order_sha256": "256aad496c65a551220fac3a214304a8bb38399b3213bd91094f572bfe837e2b"
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 3.746786204856833,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 1.6800194994162947,
+          "tokens": 26930
+        }
+      },
+      "checkpoint": {
+        "sha256": "d023ee6afdc8ecaf35a7215a3c5b91811284249c26b5db3611e02895eaf42dcb",
+        "tokens": 2000000,
+        "unique_windows": 7996,
+        "pool_windows": 63707,
+        "epochs": 0,
+        "seconds": 126.30558586120605
+      },
+      "updates": {
+        "attempted": 1000,
+        "amp_skipped": 0,
+        "successful": 1000
+      }
+    },
+    {
+      "label": "lr_low",
+      "branch": "pretrain_documents_low",
+      "source": "wiki",
+      "tokens": 10000000,
+      "snapshot": {
+        "dev": {
+          "em": 0.78125,
+          "f1": 3.914366883116883,
+          "n": 128,
+          "eos_count": 127
+        },
+        "train64": {
+          "em": 60.9375,
+          "f1": 72.21645541958041,
+          "n": 64,
+          "eos_count": 62
+        },
+        "no_context": {
+          "em": 0.0,
+          "f1": 1.4961952315251044,
+          "n": 128,
+          "eos_count": 122
+        },
+        "synthetic": {
+          "em": 12.5,
+          "f1": 16.666666666666664,
+          "n": 16,
+          "eos_count": 16
+        },
+        "data_order_sha256": "256aad496c65a551220fac3a214304a8bb38399b3213bd91094f572bfe837e2b"
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 3.6254627518832945,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 1.9647392336294371,
+          "tokens": 26930
+        }
+      },
+      "checkpoint": {
+        "sha256": "b0f621165dba9dedb52ff95b5bd80234e16419bd13ee485b97d09ca24a2f9196",
+        "tokens": 10000000,
+        "unique_windows": 39983,
+        "pool_windows": 63707,
+        "epochs": 0,
+        "seconds": 643.3277723789215
+      },
+      "updates": {
+        "attempted": 4999,
+        "amp_skipped": 0,
+        "successful": 4999
+      }
+    },
+    {
+      "label": "lr_low",
+      "branch": "pretrain_documents_low",
+      "source": "wiki",
+      "tokens": 20000000,
+      "snapshot": {
+        "dev": {
+          "em": 1.5625,
+          "f1": 4.846297936347279,
+          "n": 128,
+          "eos_count": 127
+        },
+        "train64": {
+          "em": 75.0,
+          "f1": 84.46313582251082,
+          "n": 64,
+          "eos_count": 64
+        },
+        "no_context": {
+          "em": 0.0,
+          "f1": 0.9883996212121212,
+          "n": 128,
+          "eos_count": 125
+        },
+        "synthetic": {
+          "em": 12.5,
+          "f1": 12.5,
+          "n": 16,
+          "eos_count": 16
+        },
+        "data_order_sha256": "256aad496c65a551220fac3a214304a8bb38399b3213bd91094f572bfe837e2b"
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 3.529064191366447,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 2.1636883438275376,
+          "tokens": 26930
+        }
+      },
+      "checkpoint": {
+        "sha256": "4057c78a3dd7e41bb7a79b85f7509eb9fc37ba75f95336b2eef5d3d15aeabf77",
+        "tokens": 20000000,
+        "unique_windows": 63699,
+        "pool_windows": 63707,
+        "epochs": 1,
+        "seconds": 1300.8084700107574
+      },
+      "updates": {
+        "attempted": 9994,
+        "amp_skipped": 0,
+        "successful": 9994
+      }
+    },
+    {
+      "label": "new_small",
+      "branch": "pretrain_new_diversity",
+      "source": "wiki_small",
+      "tokens": 2000000,
+      "snapshot": {
+        "dev": {
+          "em": 0.78125,
+          "f1": 3.312928391053391,
+          "n": 128,
+          "eos_count": 127
+        },
+        "train64": {
+          "em": 48.4375,
+          "f1": 63.39860696056817,
+          "n": 64,
+          "eos_count": 61
+        },
+        "no_context": {
+          "em": 0.0,
+          "f1": 0.7930871212121212,
+          "n": 128,
+          "eos_count": 120
+        },
+        "synthetic": {
+          "em": 6.25,
+          "f1": 10.416666666666666,
+          "n": 16,
+          "eos_count": 16
+        },
+        "data_order_sha256": "256aad496c65a551220fac3a214304a8bb38399b3213bd91094f572bfe837e2b"
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 3.740453718617685,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 1.6995200288371,
+          "tokens": 26930
+        }
+      },
+      "checkpoint": {
+        "sha256": "7878970bdd8ab461adab7b8d977e717e3a451de80fa96bf694ae9ec7e21e73f2",
+        "tokens": 2000000,
+        "unique_windows": 7875,
+        "pool_windows": 7875,
+        "epochs": 1,
+        "seconds": 118.66443347930908
+      },
+      "updates": {
+        "attempted": 985,
+        "amp_skipped": 0,
+        "successful": 985
+      }
+    },
+    {
+      "label": "new_small",
+      "branch": "pretrain_new_diversity",
+      "source": "wiki_small",
+      "tokens": 20000000,
+      "snapshot": {
+        "dev": {
+          "em": 0.0,
+          "f1": 3.5360863095238093,
+          "n": 128,
+          "eos_count": 127
+        },
+        "train64": {
+          "em": 70.3125,
+          "f1": 85.29555003819709,
+          "n": 64,
+          "eos_count": 64
+        },
+        "no_context": {
+          "em": 0.0,
+          "f1": 1.0044642857142856,
+          "n": 128,
+          "eos_count": 121
+        },
+        "synthetic": {
+          "em": 6.25,
+          "f1": 10.416666666666666,
+          "n": 16,
+          "eos_count": 16
+        },
+        "data_order_sha256": "256aad496c65a551220fac3a214304a8bb38399b3213bd91094f572bfe837e2b"
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 4.28544137640577,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 2.1527668718861417,
+          "tokens": 26930
+        }
+      },
+      "checkpoint": {
+        "sha256": "d66e904722ed66fb53f5be52dcfd59ff374d7d51edfc03f01f6421a4ad83943e",
+        "tokens": 20000000,
+        "unique_windows": 7875,
+        "pool_windows": 7875,
+        "epochs": 10,
+        "seconds": 1336.9433770179749
+      },
+      "updates": {
+        "attempted": 9844,
+        "amp_skipped": 1,
+        "successful": 9843
+      }
+    },
+    {
+      "label": "new_large",
+      "branch": "pretrain_new_diversity",
+      "source": "wiki_large",
+      "tokens": 2000000,
+      "snapshot": {
+        "dev": {
+          "em": 1.5625,
+          "f1": 5.216703869047619,
+          "n": 128,
+          "eos_count": 124
+        },
+        "train64": {
+          "em": 56.25,
+          "f1": 69.6155753968254,
+          "n": 64,
+          "eos_count": 63
+        },
+        "no_context": {
+          "em": 0.0,
+          "f1": 1.168937969924812,
+          "n": 128,
+          "eos_count": 120
+        },
+        "synthetic": {
+          "em": 6.25,
+          "f1": 10.416666666666666,
+          "n": 16,
+          "eos_count": 16
+        },
+        "data_order_sha256": "256aad496c65a551220fac3a214304a8bb38399b3213bd91094f572bfe837e2b"
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 3.7435509828708997,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 1.7222071923777555,
+          "tokens": 26930
+        }
+      },
+      "checkpoint": {
+        "sha256": "bc82af143f3703ee49b5c82c68535987363beb7d469014530313c2a00baf4af4",
+        "tokens": 2000000,
+        "unique_windows": 7875,
+        "pool_windows": 125453,
+        "epochs": 0,
+        "seconds": 124.85284185409546
+      },
+      "updates": {
+        "attempted": 985,
+        "amp_skipped": 0,
+        "successful": 985
+      }
+    },
+    {
+      "label": "new_large",
+      "branch": "pretrain_new_diversity",
+      "source": "wiki_large",
+      "tokens": 20000000,
+      "snapshot": {
+        "dev": {
+          "em": 0.78125,
+          "f1": 3.504532063331405,
+          "n": 128,
+          "eos_count": 126
+        },
+        "train64": {
+          "em": 71.875,
+          "f1": 80.97210194696608,
+          "n": 64,
+          "eos_count": 62
+        },
+        "no_context": {
+          "em": 0.0,
+          "f1": 0.5722489316239315,
+          "n": 128,
+          "eos_count": 101
+        },
+        "synthetic": {
+          "em": 0.0,
+          "f1": 8.333333333333332,
+          "n": 16,
+          "eos_count": 16
+        },
+        "data_order_sha256": "256aad496c65a551220fac3a214304a8bb38399b3213bd91094f572bfe837e2b"
+      },
+      "language": {
+        "wiki_validation": {
+          "nll": 3.499662655153495,
+          "tokens": 32326
+        },
+        "story_validation": {
+          "nll": 2.555531260713166,
+          "tokens": 26930
+        }
+      },
+      "checkpoint": {
+        "sha256": "bfd90c83406a463698d938792c860b123f72f25302fc2386dcee3ea2d9deca6c",
+        "tokens": 20000000,
+        "unique_windows": 78742,
+        "pool_windows": 125453,
+        "epochs": 0,
+        "seconds": 1371.743566274643
+      },
+      "updates": {
+        "attempted": 9844,
+        "amp_skipped": 1,
+        "successful": 9843
+      }
+    }
+  ],
+  "contrasts": [
+    {
+      "name": "low_minus_high_lr",
+      "tokens": 2000000,
+      "primary": false,
+      "f1_delta": 1.4970170760611938,
+      "cluster_bootstrap_95_ci": [
+        -1.770725743519861,
+        5.244712065428177
+      ],
+      "articles": 40,
+      "questions": 128,
+      "interpretation": "Exploratory paired CI conditional on these model runs. Does not measure training-seed variation or correct adaptive selection. Confirm selected contrast on sealed test with replicated training."
+    },
+    {
+      "name": "low_minus_high_lr",
+      "tokens": 10000000,
+      "primary": false,
+      "f1_delta": -0.40903540903540925,
+      "cluster_bootstrap_95_ci": [
+        -4.113572811464993,
+        3.2871080024641093
+      ],
+      "articles": 40,
+      "questions": 128,
+      "interpretation": "Exploratory paired CI conditional on these model runs. Does not measure training-seed variation or correct adaptive selection. Confirm selected contrast on sealed test with replicated training."
+    },
+    {
+      "name": "low_minus_high_lr",
+      "tokens": 20000000,
+      "primary": true,
+      "f1_delta": -0.18323256604506605,
+      "cluster_bootstrap_95_ci": [
+        -4.035953803652919,
+        3.471662690965539
+      ],
+      "articles": 40,
+      "questions": 128,
+      "interpretation": "Exploratory paired CI conditional on these model runs. Does not measure training-seed variation or correct adaptive selection. Confirm selected contrast on sealed test with replicated training."
+    },
+    {
+      "name": "large_minus_small_pool",
+      "tokens": 2000000,
+      "primary": false,
+      "f1_delta": 1.9037754779942277,
+      "cluster_bootstrap_95_ci": [
+        -0.7426354338781814,
+        4.685572983083882
+      ],
+      "articles": 40,
+      "questions": 128,
+      "interpretation": "Exploratory paired CI conditional on these model runs. Does not measure training-seed variation or correct adaptive selection. Confirm selected contrast on sealed test with replicated training."
+    },
+    {
+      "name": "large_minus_small_pool",
+      "tokens": 20000000,
+      "primary": true,
+      "f1_delta": -0.03155424619240384,
+      "cluster_bootstrap_95_ci": [
+        -3.1333941451772667,
+        2.867438854180517
+      ],
+      "articles": 40,
+      "questions": 128,
+      "interpretation": "Exploratory paired CI conditional on these model runs. Does not measure training-seed variation or correct adaptive selection. Confirm selected contrast on sealed test with replicated training."
+    },
+    {
+      "name": "duration_lr_high",
+      "first_tokens": 2000000,
+      "last_tokens": 10000000,
+      "primary": false,
+      "analysis_note": "Exploratory trajectory summary; endpoint contrast added after high-LR20M outcome was observed.",
+      "f1_delta": 0.7910752442002442,
+      "cluster_bootstrap_95_ci": [
+        -1.9295663952984825,
+        4.089478712599012
+      ],
+      "articles": 40,
+      "questions": 128,
+      "interpretation": "Exploratory paired CI conditional on these model runs. Does not measure training-seed variation or correct adaptive selection. Confirm selected contrast on sealed test with replicated training."
+    },
+    {
+      "name": "duration_lr_high",
+      "first_tokens": 10000000,
+      "last_tokens": 20000000,
+      "primary": false,
+      "analysis_note": "Exploratory trajectory summary; endpoint contrast added after high-LR20M outcome was observed.",
+      "f1_delta": 0.7061282102400522,
+      "cluster_bootstrap_95_ci": [
+        -3.4149631155969993,
+        5.264718108045654
+      ],
+      "articles": 40,
+      "questions": 128,
+      "interpretation": "Exploratory paired CI conditional on these model runs. Does not measure training-seed variation or correct adaptive selection. Confirm selected contrast on sealed test with replicated training."
+    },
+    {
+      "name": "duration_lr_high",
+      "first_tokens": 2000000,
+      "last_tokens": 20000000,
+      "primary": false,
+      "analysis_note": "Exploratory trajectory summary; endpoint contrast added after high-LR20M outcome was observed.",
+      "f1_delta": 1.4972034544402966,
+      "cluster_bootstrap_95_ci": [
+        -2.576592519352793,
+        6.190279774062557
+      ],
+      "articles": 40,
+      "questions": 128,
+      "interpretation": "Exploratory paired CI conditional on these model runs. Does not measure training-seed variation or correct adaptive selection. Confirm selected contrast on sealed test with replicated training."
+    },
+    {
+      "name": "duration_lr_low",
+      "first_tokens": 2000000,
+      "last_tokens": 10000000,
+      "primary": false,
+      "analysis_note": "Exploratory trajectory summary; endpoint contrast added after high-LR20M outcome was observed.",
+      "f1_delta": -1.1149772408963583,
+      "cluster_bootstrap_95_ci": [
+        -4.567944279350134,
+        1.90420454851694
+      ],
+      "articles": 40,
+      "questions": 128,
+      "interpretation": "Exploratory paired CI conditional on these model runs. Does not measure training-seed variation or correct adaptive selection. Confirm selected contrast on sealed test with replicated training."
+    },
+    {
+      "name": "duration_lr_low",
+      "first_tokens": 10000000,
+      "last_tokens": 20000000,
+      "primary": false,
+      "analysis_note": "Exploratory trajectory summary; endpoint contrast added after high-LR20M outcome was observed.",
+      "f1_delta": 0.9319310532303955,
+      "cluster_bootstrap_95_ci": [
+        -1.5004712541304523,
+        3.374563947933959
+      ],
+      "articles": 40,
+      "questions": 128,
+      "interpretation": "Exploratory paired CI conditional on these model runs. Does not measure training-seed variation or correct adaptive selection. Confirm selected contrast on sealed test with replicated training."
+    },
+    {
+      "name": "duration_lr_low",
+      "first_tokens": 2000000,
+      "last_tokens": 20000000,
+      "primary": false,
+      "analysis_note": "Exploratory trajectory summary; endpoint contrast added after high-LR20M outcome was observed.",
+      "f1_delta": -0.18304618766596314,
+      "cluster_bootstrap_95_ci": [
+        -3.4750430239188472,
+        2.8064137537798173
+      ],
+      "articles": 40,
+      "questions": 128,
+      "interpretation": "Exploratory paired CI conditional on these model runs. Does not measure training-seed variation or correct adaptive selection. Confirm selected contrast on sealed test with replicated training."
+    },
+    {
+      "name": "duration_new_small",
+      "first_tokens": 2000000,
+      "last_tokens": 20000000,
+      "primary": false,
+      "analysis_note": "Exploratory trajectory summary; endpoint contrast added after high-LR20M outcome was observed.",
+      "f1_delta": 0.22315791847041816,
+      "cluster_bootstrap_95_ci": [
+        -2.4916608914173852,
+        2.5007629133904636
+      ],
+      "articles": 40,
+      "questions": 128,
+      "interpretation": "Exploratory paired CI conditional on these model runs. Does not measure training-seed variation or correct adaptive selection. Confirm selected contrast on sealed test with replicated training."
+    },
+    {
+      "name": "duration_new_large",
+      "first_tokens": 2000000,
+      "last_tokens": 20000000,
+      "primary": false,
+      "analysis_note": "Exploratory trajectory summary; endpoint contrast added after high-LR20M outcome was observed.",
+      "f1_delta": -1.7121718057162134,
+      "cluster_bootstrap_95_ci": [
+        -5.297354332990241,
+        1.5440812755748303
+      ],
+      "articles": 40,
+      "questions": 128,
+      "interpretation": "Exploratory paired CI conditional on these model runs. Does not measure training-seed variation or correct adaptive selection. Confirm selected contrast on sealed test with replicated training."
+    }
+  ],
+  "pending": []
+}

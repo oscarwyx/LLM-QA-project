@@ -33,11 +33,14 @@ sections = []
 figures = []
 for number, cell in enumerate(nb.cells, 1):
     body = []
+    figure_number = 0
     for output in cell.outputs:
         data = output.get('data', {})
         if 'image/png' in data:
             b64 = data['image/png'].replace('\n', '')
-            name = f'cell_{number}_figure.png'
+            figure_number += 1
+            suffix = '' if figure_number == 1 else f'_{figure_number}'
+            name = f'cell_{number}_figure{suffix}.png'
             (OUT / name).write_bytes(base64.b64decode(b64))
             figures.append(name)
             body.append(f'<img alt="Question {number} recorded result figure" src="data:image/png;base64,{b64}">')
@@ -71,7 +74,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,monos
 @media print{nav,.source,details{display:none}.question{break-before:page;border:none;margin:0;padding:0}
 .question:first-child{break-before:auto}body{background:white}main{margin:0;padding:0}}
 </style></head><body><nav><b>FROM PRETRAINING TO QA · ≈5 MIN</b>
-<a href="#q1">1 · Language</a><a href="#q2">2 · QA gap</a><a href="#q3">3 · Budget</a>
+<a href="#q1">1 · Language ability</a><a href="#q2">2 · Adaptation</a><a href="#q3">3 · Pretraining factors</a>
 <a href="#q4">4 · Generalization</a></nav><main>'''+''.join(sections)+'''</main></body></html>'''
 (OUT / 'pretraining_qa_4cells.html').write_text(page)
 audit = dict(cells=4, execution_counts=[c.execution_count for c in nb.cells], errors=0,

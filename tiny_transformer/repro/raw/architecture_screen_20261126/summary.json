@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "rows": [
+    {
+      "variant": "baseline",
+      "parameters": 68261376,
+      "planned_pretraining_tokens": 2000000,
+      "status": "complete",
+      "initial_validation_nll": 8.359101405217787,
+      "final_validation_nll": 5.578816250970603,
+      "pretrain_seconds": 347.80195220792666,
+      "adapter_parameters": 1548288,
+      "before_lora_dev_f1": 1.0630820420920017,
+      "after_lora_dev_f1": 0.0,
+      "after_lora_dev_em": 0.0,
+      "after_lora_train128_f1": 0.0
+    },
+    {
+      "variant": "rope",
+      "parameters": 68130304,
+      "planned_pretraining_tokens": 2000000,
+      "status": "complete",
+      "initial_validation_nll": 8.350095460521535,
+      "final_validation_nll": 5.376787632724064,
+      "pretrain_seconds": 431.9955219998956,
+      "adapter_parameters": 1548288,
+      "before_lora_dev_f1": 1.1967067778068166,
+      "after_lora_dev_f1": 0.5584754893580264,
+      "after_lora_dev_em": 0.0,
+      "after_lora_train128_f1": 0.6136214983764892
+    },
+    {
+      "variant": "swiglu",
+      "parameters": 68089344,
+      "planned_pretraining_tokens": 2000000,
+      "status": "complete",
+      "initial_validation_nll": 8.384111394712862,
+      "final_validation_nll": 5.521644790950096,
+      "pretrain_seconds": 329.4942267499864,
+      "adapter_parameters": 1631616,
+      "before_lora_dev_f1": 0.8821878981595526,
+      "after_lora_dev_f1": 0.8542435614596716,
+      "after_lora_dev_em": 0.0,
+      "after_lora_train128_f1": 0.5715647499052672
+    }
+  ],
+  "contrasts": {
+    "rope": {
+      "delta_dev_f1_points": 0.5584754893580264,
+      "article_bootstrap_95_percentile_ci": [
+        0.1745234107537352,
+        1.0377110196630908
+      ],
+      "all_scores_zero_floor": false,
+      "n_articles": 40,
+      "n_questions": 128,
+      "replicates": 5000,
+      "interpretation": "Conditional on one training seed; excludes seed uncertainty and multiple-screen selection."
+    },
+    "swiglu": {
+      "delta_dev_f1_points": 0.8542435614596716,
+      "article_bootstrap_95_percentile_ci": [
+        0.24311230587983038,
+        1.675239176897735
+      ],
+      "all_scores_zero_floor": false,
+      "n_articles": 40,
+      "n_questions": 128,
+      "replicates": 5000,
+      "interpretation": "Conditional on one training seed; excludes seed uncertainty and multiple-screen selection."
+    }
+  },
+  "existing_checkpoint_control": {
+    "before_lora_dev": {
+      "em": 0.0,
+      "f1": 1.6519079694380905,
+      "n": 128,
+      "eos_count": 0
+    },
+    "after_lora_dev": {
+      "em": 1.5625,
+      "f1": 4.08374451754386,
+      "n": 128,
+      "eos_count": 125
+    },
+    "after_lora_train128": {
+      "em": 2.34375,
+      "f1": 5.496866414835165,
+      "n": 128,
+      "eos_count": 127
+    },
+    "frozen_base_unchanged": true,
+    "data_order_sha256": "5e7abfe25fdadc7e95efb9b9d2ff32ef966b187911e5733de539e4b8e5ce1435",
+    "steps": 256,
+    "supervised_tokens": 28648,
+    "seconds": 207.2307055001147,
+    "adapter_parameters": 1548288
+  },
+  "existing_checkpoint_language_validation": {
+    "nll": 3.7829556543992413,
+    "tokens": 32326,
+    "rows": 128
+  },
+  "shared_pretrain_stream_verified": true,
+  "shared_lora_order_verified": true,
+  "data_manifest": {
+    "qa_train": 2048,
+    "qa_dev": 128,
+    "train_articles": 207,
+    "dev_articles": 40,
+    "article_disjoint": true,
+    "sealed_test_scored": false,
+    "train_articles_disjoint_from_sealed": true,
+    "qa_sha256": "9b31eb80784219b594bbbbcf5a2561d703c60068a90abb8cc2b9902ad1d6f891",
+    "corpus_sha256": "e2aab84021abb8966dcb67757a447b10d3a5d1d215c758f4a3d2847a0c93cac3",
+    "tokenizer_sha256": "de48250e6fab80d4bbb97e50747ea3b1c2ecbc7eb12a368b78718579dd51915c",
+    "pretrain_order_sha256": "685301081ec5d9040c1cffbec2e2eaf8019592b94a7a8baefa10926d893893ef",
+    "source_sha256": "3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955",
+    "differences_from_team": [
+      "Same SQuAD1.1 task but our fixed 2048 short-context train / 128 historical dev split.",
+      "Native Tiny tokenizer and plain Context/Question/Answer prompt, no Qwen chat template.",
+      "All data fit 256 input positions; max length 768 is not exercised.",
+      "FP32 MPS instead of CUDA mixed precision. PEFT adapter implementation reused.",
+      "c_proj/c_fc names mapped to corresponding attention/MLP linear layers.",
+      "No Qwen official or team trained weights loaded; new adapters for each run."
+    ]
+  },
+  "protocol": {
+    "variants": [
+      "baseline",
+      "rope",
+      "swiglu"
+    ],
+    "pretrain_target_tokens_each": 2000000,
+    "init_seed": 261126,
+    "lora_seed": 17,
+    "script_sha256": "42cfc19bd9834f9d3c1456bbf65887432941374078b460a1221f77d793d3bc3c",
+    "torch": "2.13.0",
+    "scope": "Exploratory scratch-pretraining architecture screen; one initialization seed, historical dev only.",
+    "rope_theta": 10000,
+    "swiglu_intermediate": 1360,
+    "model": "21 layers, width512, heads8, vocab4000, context256",
+    "limitations": [
+      "Short budget may leave QA at a floor; does not test converged architecture quality.",
+      "LoRA rank matches but SwiGLU has a different adapter parameter count; attribution needs follow-up.",
+      "Same token budget does not mean identical walltime/FLOPs.",
+      "Same initializer families and common tensor values; different nonlinearities imply different initial activation statistics.",
+      "Our fixed short-context data and tokenizer differ from team Qwen benchmark."
+    ]
+  },
+  "cautions": [
+    "Single seed and short 2M-token scratch training; not evidence of converged model quality.",
+    "Historical development set; not a new untouched final test.",
+    "SwiGLU changes both the FFN and the count of rank-8 LoRA parameters.",
+    "Compare architectures inside this screen. Team Qwen scores use different data, tokenization and official weights."
+  ]
+}

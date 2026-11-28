@@ -6,7 +6,7 @@ This component contains completed experiments and a four-question presentation (
 
 1. A 13.68M TinyStories Transformer produces a recorded readable story continuation.
 2. Matched 135M bases receive the same rank-8 LoRA recipe: self/official validation F1 is **30.25/64.49** (three paired LoRA seeds).
-3. A six-checkpoint trajectory shows post-LoRA validation F1 increasing **0.00 to 15.69** as processed pretraining tokens increase **67.1M to 1,073.7M**.
+3. Pretraining-factor comparisons cover token budget, corpus reuse/coverage/domain, learning rate, architecture, capacity and formatting. The main six-checkpoint trajectory increases post-LoRA validation F1 **0.00 to 15.69** across **67.1M to 1,073.7M** processed tokens; earlier screens are shown with their separate protocols.
 4. **Approximation, optimization, or generalization?** Both models nearly fit the training set (**99.87/99.95** full-training F1), but validation differs (**34.97/67.03**): the remaining gap is in generalization.
 
 ## Presentation

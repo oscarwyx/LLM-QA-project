@@ -4,11 +4,14 @@
   "errors": 0,
   "teammate_result_cells_unchanged": true,
   "tiny_result_source_lines": [
-    6,
-    6,
-    6,
-    7
+    8,
+    7,
+    11,
+    8
   ],
+  "semantic_model_labels": true,
+  "pandas_row_indices_hidden": true,
+  "pretraining_factor_figures": 3,
   "mode": "Recorded results; CPU only; no model training or inference",
   "base_commit": "167cb51ca120b03d4ac4441465c7a870610b7dc5"
 }

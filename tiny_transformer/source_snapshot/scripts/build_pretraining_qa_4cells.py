@@ -72,6 +72,28 @@ for name, label, lr in [
     branches.append(dict(label=label, peak_lr=lr, validation_f1=vals,
                          total_tokens=1342177280, added_tokens=268435456))
 
+# Earlier completed screens are kept separate because their protocols differ.
+architecture = read(ROOT / 'output/colab/architecture_screen_20261126/summary.json')
+assert architecture['status'] == 'complete'
+capacity = read(EX / 'pretrain_5x_pilot_20261116/summary.json')
+study = ROOT / 'output/colab/pretrain_factor_study'
+corpus = read(study / 'corpus_replication_analysis.json')
+duration = read(study / 'duration_diversity_analysis.json')
+packing = read(study / 'bos_wiki2m_contrasts.json')
+old_lr = read(study / 'v4_screening_protocol.json')
+factor_screens = dict(
+    architecture=architecture['rows'],
+    capacity=capacity['results'],
+    corpus=corpus['pairs'],
+    duration=[dict(label=r['label'], tokens=r['tokens'],
+                   validation_f1=r['snapshot']['dev']['f1']) for r in duration['runs']],
+    formatting=[
+        dict(label='Packed text windows', validation_f1=packing['packed2M']['candidate']['dev']['f1']-packing['packed2M']['f1_delta']),
+        dict(label='Preserved document boundaries', validation_f1=packing['packed2M']['candidate']['dev']['f1']),
+    ],
+    old_learning_rates=[r['lr'] for r in old_lr['arms']],
+)
+
 full_plan = read(EX / 'smol135_fullsft_diagnostic_20261128/plan.json')
 full = []
 for model in ['scratch', 'official']:
@@ -100,6 +122,7 @@ code_files = [
     'scripts/qa_prepare_natural_diversity.py',
     'scripts/qa_story_language_iteration.py', 'scripts/qa_story_depth16_iteration.py',
     'scripts/qa_story_consolidation.py',
+    'scripts/qa_architecture_screen.py', 'scripts/qa_architecture_screen_report.py',
     'output/colab/teammate_repo_review_20261126/LLM-generalization/training/src/genqa/engine.py',
     'output/colab/teammate_repo_review_20261126/LLM-generalization/training/src/genqa/budget.py',
     'output/colab/teammate_repo_review_20261126/LLM-generalization/training/src/genqa/__init__.py',
@@ -123,6 +146,7 @@ data = dict(
     story_parameters=story_manifest['config']['parameters'],
     story_unique_tokens=story_manifest['unique_training_target_tokens'],
     lora=lora, lora_config=lora_config, budget=budget, branches=branches, full=full,
+    factor_screens=factor_screens,
     self_pretraining_tokens=2617245696,
     budget_corpus_tokens=budget_plan['pretraining']['unique_corpus_tokens'],
     protocol=dict(train_questions=2048, validation_questions=128,
@@ -173,7 +197,7 @@ def code_details(title, code, explanation=''):
     details(title, '<p>'+html.escape(explanation)+'</p><pre style="overflow:auto;background:#f2f5f7;padding:14px;">'+html.escape(code)+'</pre>')
 
 text('# From Pretraining to QA\n**How does pretraining affect post-training QA performance?**')
-heading(1, 'Can our tiny Transformer learn to continue a story?', 40)
+heading(1, 'Does the pretrained Transformer have basic language ability?', 40)
 text('**Experiment.** Next-token pretraining on TinyStories: **13.68M parameters**, '
      '**16 layers**, hidden width **256**, and a **4,000-token vocabulary**.')
 story=DATA['story']
@@ -195,7 +219,7 @@ text('**Next:** use a separate **135M model matched to SmolLM2 in architecture a
 
 add(r'''
 # Cell 2 — compute the comparison directly from all paired LoRA-seed results.
-heading(2, 'Does the same LoRA recipe produce the same QA performance?', 55)
+heading(2, 'How well do different pretrained models adapt to the same post-training?', 55)
 text('**Experiment.** Our pretrained 135M base versus **SmolLM2-135M Base**; '
      'same architecture/tokenizer, **2,048 SQuAD 1.1 training questions**, **128 validation questions**, '
      '**rank-8 LoRA**, **2 epochs**, and **3 paired LoRA seeds**.')
@@ -232,7 +256,7 @@ details('Experimental scope', '<p>Bars show the mean; dots are the three LoRA se
 
 add(r'''
 # Cell 3 — all six completed budgets, without selecting favorable checkpoints.
-heading(3, 'How does the pretraining token budget affect later QA?', 75)
+heading(3, 'Which pretraining factors affect post-training performance?', 75)
 text('**Experiment.** Hold the 135M architecture, corpus pool, data order and training recipe fixed. '
      'Compare **six checkpoints on one pretraining trajectory**, each followed by the same three-seed LoRA protocol.')
 rows=sorted(DATA['budget'],key=lambda r:r['tokens'])
@@ -252,6 +276,85 @@ answer(f'From <b>{tokens[0]:.1f}M to {tokens[-1]:.1f}M processed tokens</b>, '
        f'while post-LoRA validation F1 rises from <b>{rows[0]["f1"]:.2f} to {rows[-1]["f1"]:.2f}</b>.')
 text('**Course connection:** more pretraining can provide a better starting point for downstream learning.\n\n'
      '*Budget means processed tokens: this run reuses a fixed 300M-token corpus. It does not isolate the effect of adding unique data.*')
+text('**Other completed QA comparisons.** Each panel is a separate controlled comparison; '
+     'compare settings within a panel, not absolute scores across different models and protocols.')
+fig,axes=plt.subplots(2,2,figsize=(11.5,8),layout='constrained')
+def score_bars(ax, labels, groups, title, ylim):
+    for i, values in enumerate(groups):
+        values=np.array(values,dtype=float)
+        ax.bar(i,values.mean(),color=[COLORS['self'],COLORS['official'],'#b9c9ce'][i],width=.55)
+        if len(values)>1:
+            ax.errorbar(i,values.mean(),yerr=values.std(ddof=1),fmt='none',color='#222',capsize=4)
+            ax.scatter(i+np.linspace(-.07,.07,len(values)),values,color='#222',s=18,zorder=3)
+        top=max(values.max(),values.mean()+(values.std(ddof=1) if len(values)>1 else 0))
+        ax.text(i,top+ylim*.035,f'{values.mean():.2f}',ha='center',fontsize=11)
+    ax.set(xticks=range(len(labels)),xticklabels=labels,title=title,
+           ylabel='Post-LoRA validation F1',ylim=(0,ylim))
+    ax.tick_params(axis='x',labelsize=10)
+    ax.grid(axis='y',alpha=.18);ax.set_axisbelow(True)
+br=DATA['branches']; fs=DATA['factor_screens']
+score_bars(axes[0,0],['Reuse existing\ncorpus','Use fresh\ncorpus'],
+           [br[0]['validation_f1'],br[1]['validation_f1']],
+           'Corpus reuse: 135M, +268M tokens',27)
+score_bars(axes[0,1],['Learning rate\n0.0006','Learning rate\n0.003'],
+           [br[1]['validation_f1'],br[2]['validation_f1']],
+           'Learning rate: same fresh corpus',27)
+score_bars(axes[1,0],['Original\nTransformer','Rotary positions\n(RoPE)','Gated MLP\n(SwiGLU)'],
+           [[r['after_lora_dev_f1']] for r in fs['architecture']],
+           'Architecture: ~68M, 2M tokens',1.3)
+score_bars(axes[1,1],['Story\ncontinuation','Wikipedia\ncontinuation'],
+           [[r['stories']['f1'] for r in fs['corpus']],[r['wiki']['f1'] for r in fs['corpus']]],
+           'Corpus domain: 68M, +2M tokens',9)
+plt.show()
+text('**Readout.** For 135M, fresh versus reused text gives **15.11 vs 17.32 F1**; '
+     'raising the learning rate on fresh text gives **18.14 vs 15.11 F1** '
+     '(three LoRA seeds each). The architecture screen remains below **1 F1** after only 2M '
+     'pretraining tokens, so it cannot establish an architecture ranking for trained models. '
+     'Wikipedia continuation outperforms story continuation in all three early paired runs '
+     '(mean **5.11 vs 2.41 F1**).')
+text('*Upper panels: same 135M parent and 2,048-question, two-epoch LoRA. '
+     'Architecture: randomly initialized ~68M models, same 2,048-question LoRA; '
+     'SwiGLU also changes the number of adapter parameters. Domain: the same early 68M parent, '
+     '320-question, 500-step LoRA. Dots are completed repeats; error bars are sample SD.*')
+
+text('**Earlier capacity and data-processing screens.** These complete the factor overview; '
+     'the capacity panel measures language loss only, while the other panels measure QA transfer.')
+fig,axes=plt.subplots(2,2,figsize=(11.5,8),layout='constrained')
+cap=fs['capacity']; xx=np.arange(2)
+for j,(unique,label,color) in enumerate([(874050,'0.87M unique tokens',COLORS['self']),
+                                       (4372116,'4.37M unique tokens',COLORS['official'])]):
+    rs=sorted([r for r in cap if r['unique_target_tokens']==unique],key=lambda r:r['parameters'])
+    vals=[r['same_source_dev_nll'] for r in rs]
+    axes[0,0].bar(xx+(j-.5)*.34,vals,.34,label=label,color=color)
+    for x,v in zip(xx+(j-.5)*.34,vals): axes[0,0].text(x,v+.04,f'{v:.2f}',ha='center',fontsize=10)
+axes[0,0].set(xticks=xx,xticklabels=['13.7M parameters','68.3M parameters'],ylim=(0,3.1),
+              title='Capacity × unique data: 4.37M processed tokens',ylabel='Language cross-entropy (lower is better)')
+axes[0,0].legend(fontsize=9)
+duration=fs['duration']
+score_bars(axes[0,1],['Smaller corpus\n7,875 windows','Broader corpus\n125,453 windows'],
+           [[r['validation_f1']] for label in ['new_small','new_large']
+            for r in duration if r['label']==label and r['tokens']==20000000],
+           'Corpus coverage: 68M, +20M tokens',6)
+score_bars(axes[1,0],['Packed text\nwindows','Preserved document\nboundaries'],
+           [[r['validation_f1']] for r in fs['formatting']],
+           'Formatting: 68M, +2M Wikipedia tokens',7)
+for name,label,color in [('lr_high','Learning rate 0.0001',COLORS['self']),
+                         ('lr_low','Learning rate 0.00002',COLORS['official'])]:
+    rs=sorted([r for r in duration if r['label']==name],key=lambda r:r['tokens'])
+    axes[1,1].plot([r['tokens']/1e6 for r in rs],[r['validation_f1'] for r in rs],
+                   'o-',label=label,color=color,linewidth=2)
+axes[1,1].set(title='Earlier learning-rate check: 68M',xlabel='Additional pretraining tokens (millions)',
+              ylabel='Post-LoRA validation F1',ylim=(0,7),xticks=[2,10,20])
+axes[1,1].legend(fontsize=9)
+for ax in axes.flat:
+    ax.grid(axis='y',alpha=.18);ax.set_axisbelow(True)
+plt.show()
+text('*Capacity: one scratch-pretraining seed, matched processed-token budget, no QA evaluation. '
+     'Remaining panels: early 68M base with fixed 320-question, 500-step LoRA, one paired run per setting. '
+     'Formatting changes both boundaries and sampling. Corpus coverage differs in pool size and repetition.*')
+answer('Pretraining token budget gives the clearest downstream trend in our main 135M study. '
+       'Corpus domain also changes early QA transfer; the other short screens give smaller, mixed, '
+       'or near-zero QA changes. They do not show that these factors are universally unimportant.')
 details('Secondary screens: data freshness and learning rate',
     table(['Same parent + 268M processed tokens','Peak LR','Validation F1 (3-seed mean)'],[
         [r['label'],f'{r["peak_lr"]:.0e}',f'{np.mean(r["validation_f1"]):.2f}'] for r in DATA['branches']])+
@@ -286,7 +389,7 @@ assert len({tuple(s['step'] for s in r['snapshots']) for r in matched})==1
 fig,axes=plt.subplots(1,2,figsize=(12,4.4),layout='constrained')
 for r in matched:
     own=r['model']=='scratch'
-    label='Self (2.62B tokens)' if own else 'Official SmolLM2'
+    label='Our pretrained model' if own else 'Official SmolLM2'
     color=COLORS['self'] if own else COLORS['official']
     ss=r['snapshots'];steps=[s['step'] for s in ss]
     for split,style,marker in [('train','--','s'),('validation','-','o')]:

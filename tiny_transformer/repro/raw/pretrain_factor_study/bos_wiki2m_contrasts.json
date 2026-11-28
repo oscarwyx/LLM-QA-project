@@ -1,0 +1,80 @@
+{
+  "parent": {
+    "f1_delta": 2.5144240810359233,
+    "cluster_bootstrap_95_ci": [
+      -0.07230205363099415,
+      5.446101128527534
+    ],
+    "articles": 40,
+    "questions": 128,
+    "interpretation": "Exploratory paired CI conditional on these model runs. Does not measure training-seed variation or correct adaptive selection. Confirm selected contrast on sealed test with replicated training.",
+    "candidate": {
+      "dev": {
+        "em": 2.34375,
+        "f1": 4.988382414369257,
+        "n": 128,
+        "eos_count": 128
+      },
+      "train64": {
+        "em": 50.0,
+        "f1": 68.30193171653927,
+        "n": 64,
+        "eos_count": 63
+      },
+      "no_context": {
+        "em": 0.0,
+        "f1": 0.914832242957243,
+        "n": 128,
+        "eos_count": 99
+      },
+      "synthetic": {
+        "em": 6.25,
+        "f1": 10.416666666666666,
+        "n": 16,
+        "eos_count": 16
+      },
+      "data_order_sha256": "256aad496c65a551220fac3a214304a8bb38399b3213bd91094f572bfe837e2b"
+    },
+    "frozen_base_unchanged": true,
+    "matched_training_order": true
+  },
+  "packed2M": {
+    "f1_delta": 1.2120068801812223,
+    "cluster_bootstrap_95_ci": [
+      -1.425227951439726,
+      4.066504396280608
+    ],
+    "articles": 40,
+    "questions": 128,
+    "interpretation": "Exploratory paired CI conditional on these model runs. Does not measure training-seed variation or correct adaptive selection. Confirm selected contrast on sealed test with replicated training.",
+    "candidate": {
+      "dev": {
+        "em": 2.34375,
+        "f1": 4.988382414369257,
+        "n": 128,
+        "eos_count": 128
+      },
+      "train64": {
+        "em": 50.0,
+        "f1": 68.30193171653927,
+        "n": 64,
+        "eos_count": 63
+      },
+      "no_context": {
+        "em": 0.0,
+        "f1": 0.914832242957243,
+        "n": 128,
+        "eos_count": 99
+      },
+      "synthetic": {
+        "em": 6.25,
+        "f1": 10.416666666666666,
+        "n": 16,
+        "eos_count": 16
+      },
+      "data_order_sha256": "256aad496c65a551220fac3a214304a8bb38399b3213bd91094f572bfe837e2b"
+    },
+    "frozen_base_unchanged": true,
+    "matched_training_order": true
+  }
+}

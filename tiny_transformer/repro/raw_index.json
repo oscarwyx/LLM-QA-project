@@ -125,6 +125,36 @@
     "sha256": "d9f4c0df3dbcbf8864cdb5cd1dcddd5a897c7d7ce0b36abcdae5e86af9935bdb"
   },
   {
+    "original_workspace_path": "output/colab/architecture_screen_20261126/summary.json",
+    "packaged_path": "repro/raw/architecture_screen_20261126/summary.json",
+    "sha256": "20fba4c97624e9dd697502e6cf3f994e7cdcf759edfd190cafb21bebc4b19953"
+  },
+  {
+    "original_workspace_path": "output/experiments/pretrain_5x_pilot_20261116/summary.json",
+    "packaged_path": "repro/raw/pretrain_5x_pilot_20261116/summary.json",
+    "sha256": "2b37b6d87bb315c3a46bbdafa0a902a77621b9f6b56d8a1d3c1ef3b6f6a73357"
+  },
+  {
+    "original_workspace_path": "output/colab/pretrain_factor_study/corpus_replication_analysis.json",
+    "packaged_path": "repro/raw/pretrain_factor_study/corpus_replication_analysis.json",
+    "sha256": "dabdc835f8c7f8becda977bcf3b4e7ea328d21af033c6b92cec2af4c267b5559"
+  },
+  {
+    "original_workspace_path": "output/colab/pretrain_factor_study/duration_diversity_analysis.json",
+    "packaged_path": "repro/raw/pretrain_factor_study/duration_diversity_analysis.json",
+    "sha256": "2c0a1ae9929d72371837ab36d63ab6ac7d288867b708e59799e5aeb6fbd6127a"
+  },
+  {
+    "original_workspace_path": "output/colab/pretrain_factor_study/bos_wiki2m_contrasts.json",
+    "packaged_path": "repro/raw/pretrain_factor_study/bos_wiki2m_contrasts.json",
+    "sha256": "92ce5ebe3f16e2522fffc15cb2f25eac645f6ea5bdb0d26bc8c0240b332bc061"
+  },
+  {
+    "original_workspace_path": "output/colab/pretrain_factor_study/v4_screening_protocol.json",
+    "packaged_path": "repro/raw/pretrain_factor_study/v4_screening_protocol.json",
+    "sha256": "f91f54ff04e78d924f688d9f006327f85ef62fc71a001c2e7c0905005ea4c21f"
+  },
+  {
     "original_workspace_path": "output/experiments/smol135_fullsft_diagnostic_20261128/plan.json",
     "packaged_path": "repro/raw/smol135_fullsft_diagnostic_20261128/plan.json",
     "sha256": "0035ebacc5440117b5d8c172fe5ec6b1ed93fd23d05f60c307f04a792cb72c57"

@@ -24,21 +24,24 @@ our next question: which pretraining factor gives us a clear downstream trend?
 
 中文提示：黑点是后训练种子，不是三个独立预训练模型。不要把官方差距全部归因于 token 数。
 
-Cell 3 · 75 seconds
-We focused on the pretraining token budget. We took six checkpoints from one
-training trajectory, keeping the architecture, data pool and training recipe
-fixed. We then applied exactly the same LoRA protocol to every checkpoint.
-The left plot shows that language cross-entropy falls as pretraining proceeds.
-The right plot shows that downstream validation F1 improves overall, from
-approximately zero to sixteen. This is consistent with the course idea that
-a better pretrained starting point can support downstream learning.
-There is an important distinction here: these are processed training tokens,
-not the number of unique tokens. Our fixed corpus is reused. We also tried
-short data-freshness and learning-rate changes, but those did not close the
-large reference gap. This does not mean those factors are universally unimportant.
-Next, we asked whether more optimization on the QA training set could close the gap.
+Cell 3 · 75–100 seconds; extra factor panels are available for discussion
+Our third question asks which pretraining factors affect later QA.
+In the main 135M study, increasing processed tokens lowers language loss and
+raises post-LoRA validation F1 from about zero to sixteen. This uses the same
+architecture, data pool and downstream recipe throughout.
+We also tested corpus reuse, learning rate, architecture, corpus domain,
+capacity and document formatting. The displayed panels retain those results.
+Fresh text and higher learning rate gave smaller changes in the 135M short
+continuations. The early architecture screen was undertrained: every QA F1
+was below one, so that screen does not establish that architecture is unimportant.
+Wikipedia continuation gave better early QA than stories across three pairs.
+The capacity pilot measured language loss only; it is not a QA comparison.
+The main message is that pretraining matters, with our clearest 135M trend
+coming from token budget. Different panels have different protocols, so we
+compare settings inside each panel, not absolute scores across panels.
 
-中文提示：主图只讲预算趋势。其他因素的小表默认折叠，被问到再展开。
+中文提示：所有因素图都保留；讲主趋势，其他图用于回答提问。
+不要再统称“其他因素无效”。语料领域也有差异；容量图只有语言 loss。
 
 Cell 4 · 110 seconds
 Our last question follows Lecture 1: is the gap due to approximation,

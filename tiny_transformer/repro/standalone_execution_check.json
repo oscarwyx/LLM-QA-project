@@ -10,6 +10,8 @@
   "figures": [
     "cell_2_figure.png",
     "cell_3_figure.png",
+    "cell_3_figure_2.png",
+    "cell_3_figure_3.png",
     "cell_4_figure.png"
   ],
   "execution": "All four cells executed with the local Python kernel",
