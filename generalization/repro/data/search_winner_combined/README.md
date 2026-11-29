@@ -1,6 +1,6 @@
 # Search-winner aggregate evidence for figures
 
-These four CSV files were copied from the completed Google Drive runs without numerical edits. They contain only aggregate scores and paired bootstrap effects; individual predictions and manifests remain in the linked Drive folders.
+These four CSV files were copied from the completed Google Drive runs without numerical edits. They contain aggregate scores and paired bootstrap effects. Compressed individual predictions and manifests are archived in the sibling `search_winner_squad_900/` and `search_winner_ood_pilot/` directories; the Drive originals are linked below.
 
 | Local file | Drive source |
 | --- | --- |

@@ -1,5 +1,18 @@
 # Generalization experiment: reproducible results bundle
 
+## New search-winner checkpoint (completed)
+
+The [900-question SQuAD run](data/search_winner_squad_900/README.md) and [exploratory MRQA OOD pilot](data/search_winner_ood_pilot/README.md) are archived separately from the original seed-17 epoch-2 checkpoint analyzed below. Both use adapter SHA-256 `73096602099a143c4890e6e8ed2a3a483feb916974255c3726baaf4d98cf3e4b` with the same frozen Qwen3-0.6B base revision and baseline prompt. The archives contain manifests, compressed per-question predictions, condition summaries, paired effects, and run reports. To check the saved results without a GPU, run:
+
+```bash
+python generalization/repro/scripts/verify_search_winner_results.py
+python generalization/repro/scripts/plot_search_winner_combined.py
+```
+
+The original training-era 90/810 results below remain valid **for the original adapter only**. The new checkpoint's SQuAD interaction is +3.11 EM points (95% article-cluster CI −0.33 to +6.33); DuoRC is −0.75 (−6.75 to +5.25) and DROP is −7.75 (−14.25 to −1.25), with 200 passages per exploratory OOD dataset. The new results are summarized in [the component README](../README.md).
+
+## Original seed-17 epoch-2 checkpoint (archived)
+
 This bundle covers the Qwen3-0.6B base model and published seed-17, epoch-2 LoRA adapter on SQuAD 1.1 with irrelevant text **prepended** to the answer-bearing passage. It preserves the initial 90-question study and the later validation on the remaining 810 questions as separate analyses. The postposed-distractor control was not run and is not included as a result.
 
 ## What is fixed
