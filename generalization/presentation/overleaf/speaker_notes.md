@@ -1,31 +1,35 @@
-# Generalization speaker notes — search-winner adapter (about 4–5 minutes)
+# Generalization speaker notes — about 4–5 minutes
 
-## Opening — where the question came from (about 65 seconds)
+Read this while pointing at the two figures and the two saved examples. **Speaking text: about 560 words.** Set up the live model before the talk; the saved figures and examples need no generation.
 
-“In training, LoRA improved SQuAD accuracy a lot. That made me wonder: does the gain survive when the input gets harder? I test one simple change: put about 1,024 tokens of irrelevant text *before* the passage that contains the answer. The answer is still there. I ask two things: who gets more answers right, and who loses fewer points because of that extra text?
+## 1. Question and setup (about 45 seconds)
 
-Both Base and LoRA get the same question, the same zero-shot prompt, and the same passage. Only LoRA has the `search_winner` adapter. I try two fixed versions of the added text. I use all 900 fixed SQuAD questions from 45 held-out articles, plus exploratory sets of 200 questions from distinct passages in each of DuoRC and DROP. I chose those other datasets after looking at SQuAD, so I treat them as exploratory.”
+“Training gave LoRA a large gain on SQuAD. I wanted to know whether that gain holds up when the input changes, and whether it appears on other QA datasets. I ask two things: who answers more questions correctly, and who loses fewer points when I add irrelevant text?
 
-## Figure 1 — what each accuracy number means (about 80 seconds)
+The original input has a question and a passage containing the answer. For the stressed input, I add about 1,024 unrelated tokens *before* that same passage. Base and LoRA use the same Qwen3-0.6B base, zero-shot prompt, and greedy 64-token generation; only LoRA has the `search_winner` adapter. These figures use this new adapter, not the older epoch-2 checkpoint. I average two fixed distractor versions. We test 900 SQuAD questions from 45 held-out articles, plus exploratory sets of 200 distinct passages each from DuoRC and DROP.”
 
-“This chart shows exact-match accuracy. A score of 78% means roughly 78 out of 100 answers match an accepted answer after normalization. Each dataset has an original score and a score after the extra text; that second score averages the two distractor versions.
+## 2. Figure 1 — point left to right (about 70 seconds)
 
-On SQuAD, LoRA goes from 78.44% to 72.67%. Base goes from 22.67% to 13.78%. Both lose accuracy, but LoRA still answers many more questions correctly. On DuoRC, LoRA goes from 47.50% to 40.50%, while Base goes from 7.00% to 0.75%. On DROP, LoRA goes from 38.00% to 27.75%, while Base goes from 10.00% to 7.50%. So the absolute accuracy lead appears in all three samples. Notice how low Base starts on the two other datasets; that matters for the next plot.
+“Look at the red LoRA line and the blue Base line. The y-axis is exact-match accuracy: 78% means about 78 correct answers out of 100. The left point is the original passage; the right point adds irrelevant text.
 
-This chart tells me *who is more accurate*. It does not settle *who is more robust*.”
+On SQuAD, LoRA goes from **78.44% to 72.67%**, while Base goes from **22.67% to 13.78%**. In the middle, DuoRC shows **47.50% to 40.50%** for LoRA and **7.00% to 0.75%** for Base. On the right, DROP shows **38.00% to 27.75%** for LoRA and **10.00% to 7.50%** for Base. So LoRA gets more answers right in every panel, even after the extra text. Notice that Base starts very low on the other datasets; it has little room to fall.
 
-## Figure 2 — what the drops and intervals mean (about 75 seconds)
+This graph shows who is *more accurate*. The next one compares who *loses fewer points*.”
 
-“Now I compare the changes for the same questions. A percentage point is just the difference between percentages. On SQuAD, LoRA drops about 5.78 points and Base drops about 8.89 points. That gives LoRA a 3.11-point smaller drop in this sample, shown as a positive point in the figure. The line around it runs from minus 0.33 to plus 6.33. It crosses zero, so the data do not clearly establish a smaller LoRA drop.
+## 3. Figure 2 — start at zero (about 75 seconds)
 
-DuoRC is minus 0.75 points with a wide interval that also crosses zero. On exploratory DROP, the difference is minus 7.75 points, with an interval from minus 14.25 to minus 1.25. That means LoRA loses *more* points there, though its final accuracy is still higher. The intervals come from resampling articles for SQuAD and passages for DuoRC and DROP. Also, Base starts at only 7% or 10% on those other datasets, so it cannot fall very far.”
+“Here I compare the drops on the same questions. Right of zero means LoRA loses fewer exact-match points; left means it loses more. The horizontal line around each dot is a 95% interval from resampling articles on SQuAD or passages on the other datasets.
 
-## One success, one failure, and the takeaway (about 60 seconds)
+On SQuAD, LoRA drops **5.78 points** and Base drops **8.89**, so the dot is **+3.11**. But its interval runs from **−0.33 to +6.33** and crosses zero. I cannot confidently claim a smaller LoRA drop. DuoRC is **−0.75 [−6.75, +5.25]**, also uncertain. DROP is **−7.75 [−14.25, −1.25]**, to the left of zero: LoRA loses more points there, though its final accuracy is still higher. These OOD datasets were chosen after SQuAD, so I treat them as exploratory.”
 
-“Let me show one success and one failure from the saved predictions. In the typhoid question, the accepted answer is ‘1,000’ or ‘over 1,000.’ LoRA says ‘1,000’ both times, even with the extra text. Base finds the same number, but adds ‘The answer is:’. Strict exact match marks that longer version wrong. This shows an *answer-format* failure: the number is there, but the scoring rule rejects the extra words.
+## 4. Two examples and the count (about 70 seconds)
 
-In the rainfall question, LoRA first gives the correct ‘3.55 inches,’ then changes to ‘9.54 inches’ after the added text. That is a *content* failure. So LoRA can still be pulled toward a wrong answer. I also checked how often these *text patterns* appear among cases that went from exact to non-exact. For Base, 129 of 218 losses, or 59%, still contain an accepted answer phrase; for LoRA, 36 of 160, or 23%, do. The remaining 89 Base and 124 LoRA losses lack a complete accepted phrase. These are two distractor-seed records per question and a word-matching audit, not a full semantic diagnosis.
+“For the typhoid question, the accepted answer is **1,000** or **over 1,000**. LoRA says **1,000** before and after the extra text. Base finds the number too, but adds ‘The answer is:’, so strict exact match marks it wrong. That is an answer-present, overlong response.
 
-My conclusion is that LoRA has higher answer accuracy on all three samples, but I do not see a consistently smaller drop across datasets. The two plots support that conclusion; the examples help explain what individual score changes can mean.”
+For the Fresno rainfall question, LoRA starts with the correct **3.55 inches**, then changes to **9.54 inches**. That is a wrong-number example.
 
-For the live demo, load the model before the talk. Run the four-answer typhoid example live if time allows. The rainfall example displays its saved predictions without any new generation.
+I checked these patterns across all SQuAD losses. For Base, **129 of 218**, or **59%**, still contain an accepted answer phrase. For LoRA, **36 of 160**, or **23%**, do. The remaining **89 Base** and **124 LoRA** losses lack a complete accepted phrase. Each question has two distractor versions, and this is word matching, not a full semantic review. So the examples explain possible score changes; the figures support the overall conclusion.”
+
+## 5. Close (about 15 seconds)
+
+“LoRA has higher accuracy on all three samples. A smaller drop under irrelevant text, however, does not consistently carry over. That is why I show both the final scores and how much they change.”

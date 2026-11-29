@@ -8133,27 +8133,9 @@ Assistant: [generate the target answer]
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Part-2-%E2%80%94-Generalization:-does-the-answer-hold-up-when-the-context-changes?">Part 2 — Generalization: does the answer hold up when the context changes?<a class="anchor-link" href="#Part-2-%E2%80%94-Generalization:-does-the-answer-hold-up-when-the-context-changes?">¶</a></h2><p><strong>Why I asked this question.</strong> The training results showed a large gain for LoRA on SQuAD. That raised a follow-up: is the gain still there when the model has to read past irrelevant text, and does it appear on questions from other datasets? I am checking two related but different things: <strong>accuracy</strong> (how often each model answers correctly) and <strong>robustness</strong> (how much its accuracy falls when the input changes).</p>
-<table>
-<thead>
-<tr>
-<th>Version</th>
-<th>What the model sees</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Original</td>
-<td>Question + passage containing the answer</td>
-</tr>
-<tr>
-<td>Stressed</td>
-<td>Question + about 1,024 tokens of unrelated text + <strong>the same passage containing the answer</strong></td>
-</tr>
-</tbody>
-</table>
-<p>The answer-bearing passage stays in the input. Both models get the same question, zero-shot prompt, and greedy generation settings. The only model difference is the validation-selected <code>search_winner</code> LoRA adapter. I used two fixed distractor versions and averaged their results.</p>
-<p>The SQuAD rerun covers <strong>900 questions from 45 articles held out from fine-tuning</strong>. The exploratory tests cover <strong>200 questions from distinct passages in each of DuoRC and DROP</strong>. I selected these OOD datasets after seeing the SQuAD result, so I do not treat them as a prespecified confirmation. <strong>Exact match (EM)</strong> counts a prediction as correct when its normalized text matches an accepted answer. F1 gives partial credit for overlapping answer words. All numbers below use the new adapter, not the earlier epoch-2 checkpoint.</p>
+<h2 id="Part-2-%E2%80%94-Generalization:-does-the-training-gain-hold-up?">Part 2 — Generalization: does the training gain hold up?<a class="anchor-link" href="#Part-2-%E2%80%94-Generalization:-does-the-training-gain-hold-up?">¶</a></h2><p><strong>Why this question?</strong> Training gave LoRA a large gain on SQuAD. I wanted to know whether that gain survives irrelevant text before the answer passage, and whether it appears on other QA datasets.</p>
+<p><strong>What changed?</strong> Original input = question + answer passage. Stressed input = the same question + about <strong>1,024 unrelated tokens</strong> + the <strong>same answer passage</strong>. Base and <code>search_winner</code> LoRA use the same Qwen3-0.6B base, zero-shot prompt, and greedy 64-token generation; only LoRA has the adapter. We average two fixed distractor seeds.</p>
+<p>We test <strong>900 SQuAD questions from 45 held-out articles</strong>, plus exploratory sets of <strong>200 distinct passages each</strong> from DuoRC and DROP. The OOD datasets were chosen after the SQuAD result. These figures use the new adapter, not the older epoch-2 checkpoint. <strong>EM</strong> is the percentage of answers that exactly match an accepted answer after normalization; F1 gives partial word-overlap credit. The figures ask two different questions: <strong>Who is more accurate? Who loses fewer points?</strong></p>
 </div>
 </div>
 </div>
@@ -8198,38 +8180,13 @@ Assistant: [generate the target answer]
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Figure 1 — How often does each model answer correctly?</strong> The values are EM percentages; for example, <strong>78.44%</strong> means about <strong>78 out of every 100</strong> SQuAD questions are answered exactly. The “+1,024” bar means we added irrelevant text <em>before</em> the useful passage; it averages two distractor versions of each question.</p>
-<table>
-<thead>
-<tr>
-<th>Dataset</th>
-<th style="text-align:right">LoRA: original → +1,024</th>
-<th style="text-align:right">Base: original → +1,024</th>
-<th>What those numbers say</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>SQuAD</td>
-<td style="text-align:right"><strong>78.44 → 72.67%</strong></td>
-<td style="text-align:right"><strong>22.67 → 13.78%</strong></td>
-<td>LoRA remains much more accurate; both scores fall.</td>
-</tr>
-<tr>
-<td>DuoRC (exploratory)</td>
-<td style="text-align:right"><strong>47.50 → 40.50%</strong></td>
-<td style="text-align:right"><strong>7.00 → 0.75%</strong></td>
-<td>LoRA still leads; Base is near zero after the added text.</td>
-</tr>
-<tr>
-<td>DROP (exploratory)</td>
-<td style="text-align:right"><strong>38.00 → 27.75%</strong></td>
-<td style="text-align:right"><strong>10.00 → 7.50%</strong></td>
-<td>LoRA still leads, but its bar falls noticeably.</td>
-</tr>
-</tbody>
-</table>
-<p><strong>What I would say aloud:</strong> “The main pattern in this chart is that LoRA gets more answers right in every sample, even after I add the extra text. But a higher final score does not tell me which model <em>lost fewer points</em>. That is the next chart.” The common y-axis makes Base's low OOD starting scores visible.</p>
+<p><strong>Figure 1 — Point to each panel from left to right.</strong> The y-axis is exact-match accuracy. A value of 78% means about 78 correct answers per 100 questions. Each line goes from the original passage to the average score after two versions of added text.</p>
+<ul>
+<li><strong>SQuAD:</strong> LoRA <strong>78.44 → 72.67%</strong>; Base <strong>22.67 → 13.78%</strong>. Both fall, but LoRA remains far ahead.</li>
+<li><strong>DuoRC:</strong> LoRA <strong>47.50 → 40.50%</strong>; Base <strong>7.00 → 0.75%</strong>.</li>
+<li><strong>DROP:</strong> LoRA <strong>38.00 → 27.75%</strong>; Base <strong>10.00 → 7.50%</strong>.</li>
+</ul>
+<p><strong>Say:</strong> “The red LoRA line stays above the blue Base line in all three panels. That shows an accuracy advantage, even with extra text. Notice how close Base starts to zero on DuoRC and DROP; it has little room to fall. To compare the <em>drops</em>, look at the next figure.”</p>
 </div>
 </div>
 </div>
@@ -8261,42 +8218,13 @@ Assistant: [generate the target answer]
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Figure 2 — Which model loses fewer points?</strong> A <em>percentage point</em> is the difference between two percentages. On SQuAD, LoRA goes from 78.44% to 72.67%, a drop of <strong>5.78 points</strong>; Base goes from 22.67% to 13.78%, a drop of <strong>8.89 points</strong>. Their paired difference is about <strong>+3.11 points</strong>: LoRA lost fewer points in this sample. The figure compares the models on the <strong>same questions</strong>, then resamples the 45 articles for SQuAD or 200 distinct passages for each OOD dataset to show a 95% interval. <strong>Positive</strong> values favor LoRA; <strong>negative</strong> values mean LoRA lost more points.</p>
-<table>
-<thead>
-<tr>
-<th>Dataset</th>
-<th style="text-align:right">LoRA drop</th>
-<th style="text-align:right">Base drop</th>
-<th style="text-align:right">LoRA minus Base change (95% interval)</th>
-<th>What it means</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>SQuAD</td>
-<td style="text-align:right">5.78 pp</td>
-<td style="text-align:right">8.89 pp</td>
-<td style="text-align:right"><strong>+3.11 [−0.33, +6.33] pp</strong></td>
-<td>Points toward LoRA, but the interval crosses zero.</td>
-</tr>
-<tr>
-<td>DuoRC (exploratory)</td>
-<td style="text-align:right">7.00 pp</td>
-<td style="text-align:right">6.25 pp</td>
-<td style="text-align:right"><strong>−0.75 [−6.75, +5.25] pp</strong></td>
-<td>The observed drops are similar; interval crosses zero.</td>
-</tr>
-<tr>
-<td>DROP (exploratory)</td>
-<td style="text-align:right">10.25 pp</td>
-<td style="text-align:right">2.50 pp</td>
-<td style="text-align:right"><strong>−7.75 [−14.25, −1.25] pp</strong></td>
-<td>LoRA loses more points in this sample.</td>
-</tr>
-</tbody>
-</table>
-<p><strong>What I would say aloud:</strong> “The SQuAD result suggests a smaller LoRA drop, but the uncertainty line crosses zero, so I would not claim that difference is established. DuoRC is also inconclusive. DROP actually goes the other way: LoRA loses more points, even though it still gets more answers right after the change.” Base begins at just <strong>7% EM on DuoRC</strong> and <strong>10% on DROP</strong>, leaving little room to fall; always read this plot alongside Figure 1. This uses one LoRA training seed and two distractor seeds. The OOD results are exploratory and do not establish a rule for all domains.</p>
+<p><strong>Figure 2 — Read from the zero line.</strong> Each dot is <strong>LoRA's EM change minus Base's EM change on the same questions</strong>, in percentage points. Right of zero means LoRA lost fewer points; left means it lost more. The horizontal lines are 95% intervals from resampling SQuAD articles or OOD passages.</p>
+<ul>
+<li><strong>SQuAD:</strong> LoRA drops <strong>5.78 points</strong>, Base <strong>8.89</strong>; difference <strong>+3.11 [−0.33, +6.33]</strong>. The interval crosses zero, so the smaller LoRA drop is uncertain.</li>
+<li><strong>DuoRC:</strong> <strong>−0.75 [−6.75, +5.25]</strong>; also crosses zero.</li>
+<li><strong>DROP:</strong> <strong>−7.75 [−14.25, −1.25]</strong>; LoRA loses more points here, though its final accuracy is still higher.</li>
+</ul>
+<p><strong>Say:</strong> “Higher accuracy does not automatically mean a smaller drop.” Base starts at only <strong>7%</strong> on DuoRC and <strong>10%</strong> on DROP, which limits its possible decline. These are exploratory OOD samples, with one LoRA training seed and two distractor seeds.</p>
 </div>
 </div>
 </div>
@@ -8307,8 +8235,8 @@ Assistant: [generate the target answer]
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="One-success-and-one-failure-%E2%80%94-what-do-they-represent?">One success and one failure — what do they represent?<a class="anchor-link" href="#One-success-and-one-failure-%E2%80%94-what-do-they-represent?">¶</a></h3><p>The table below shows two <strong>fixed examples from the saved predictions</strong>. The first is a <strong>LoRA success under added context</strong>: on the 1854 typhoid question, the accepted short answer is “1,000” or “over 1,000.” LoRA says “1,000” both times. Base still gives the right number after distraction, but wraps it in “The answer is: 1,000.” Strict EM marks that longer prediction wrong. This example shows that some measured losses can come from <strong>answer formatting</strong>, not a failure to find the number.</p>
-<p>The second is a <strong>LoRA failure under added context</strong>: on the Fresno rainfall question, LoRA's original “3.55 inches” matches the answer, but after distraction it says “9.54 inches.” Here the model changes the <strong>content</strong> of the answer, so the extra text can genuinely pull it off target. Both examples affect the EM score, but in different ways. Neither example tells us how common that behavior is; the figures summarize all questions.</p>
+<h3 id="Two-saved-answers-%E2%80%94-one-success,-one-failure">Two saved answers — one success, one failure<a class="anchor-link" href="#Two-saved-answers-%E2%80%94-one-success,-one-failure">¶</a></h3><p><strong>First, the typhoid question:</strong> The accepted answer is “1,000” or “over 1,000.” LoRA says <strong>“1,000” both times</strong>. After the added text, Base says “The answer is: 1,000.” It found the number, but the extra words make strict EM count it wrong. This illustrates an <strong>answer-present, overlong response</strong>.</p>
+<p><strong>Next, the Fresno rainfall question:</strong> LoRA changes from the correct <strong>“3.55 inches”</strong> to <strong>“9.54 inches.”</strong> This is a wrong number, showing that LoRA can still be pulled off target. These two chosen answers illustrate failure patterns; the full dataset determines their frequency.</p>
 </div>
 </div>
 </div>
@@ -8341,32 +8269,32 @@ Assistant: [generate the target answer]
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>How common are these two observable patterns?</strong> I checked every saved SQuAD +1,024 prediction from the new checkpoint. I count an <em>EM loss</em> when the same model answered the original question exactly but missed exact match after the added text. The table counts <strong>question × distractor seed</strong> records; each question can appear twice.</p>
+<p><strong>How common are those text patterns?</strong> Among SQuAD predictions that changed from EM-correct to EM-wrong after +1,024 tokens:</p>
 <table>
 <thead>
 <tr>
 <th>Model</th>
-<th style="text-align:right">EM losses after +1,024 tokens</th>
-<th style="text-align:right">Accepted answer still present, with extra text</th>
-<th style="text-align:right">No complete accepted answer span</th>
+<th style="text-align:right">Loss records</th>
+<th style="text-align:right">Accepted answer still appears inside the response</th>
+<th style="text-align:right">No complete accepted answer appears</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Base</td>
 <td style="text-align:right">218</td>
-<td style="text-align:right">129 / 218 (<strong>59.2%</strong>)</td>
-<td style="text-align:right">89 / 218 (<strong>40.8%</strong>)</td>
+<td style="text-align:right"><strong>129 (59.2%)</strong></td>
+<td style="text-align:right">89 (40.8%)</td>
 </tr>
 <tr>
 <td>LoRA</td>
 <td style="text-align:right">160</td>
-<td style="text-align:right">36 / 160 (<strong>22.5%</strong>)</td>
-<td style="text-align:right">124 / 160 (<strong>77.5%</strong>)</td>
+<td style="text-align:right"><strong>36 (22.5%)</strong></td>
+<td style="text-align:right">124 (77.5%)</td>
 </tr>
 </tbody>
 </table>
-<p>The first column of patterns includes the typhoid example: the accepted answer remains as a full normalized word sequence inside a longer EM-wrong prediction. The second includes the rainfall example: no complete accepted answer is present. These are <strong>text-based indicators</strong>, not a human judgment that every first-row case is harmless formatting or every second-row case is a factual error. An answer can contain a correct phrase and also add wrong information; paraphrases can lack the exact answer phrase. The full <a href="https://github.com/oscarwyx/LLM-generalization/blob/main/generalization/repro/scripts/analyze_search_winner_em_losses.py">audit script</a> and <a href="https://github.com/oscarwyx/LLM-generalization/blob/main/generalization/repro/data/search_winner_squad_900/em_loss_classification.csv.gz">record-level classifications</a> make this check reproducible.</p>
+<p><strong>Say:</strong> “The Base example belongs to the first text pattern; the LoRA wrong-number example belongs to the second.” Each question has two distractor seeds, so these are <strong>question × seed records</strong>. This word-matching audit is not a full semantic diagnosis: extra text may itself be wrong, and an absent exact phrase may be a paraphrase. <a href="https://github.com/oscarwyx/LLM-generalization/blob/main/generalization/repro/scripts/analyze_search_winner_em_losses.py">Audit code</a> and <a href="https://github.com/oscarwyx/LLM-generalization/blob/main/generalization/repro/data/search_winner_squad_900/em_loss_classification.csv.gz">record-level data</a> are available.</p>
 </div>
 </div>
 </div>
@@ -8377,7 +8305,7 @@ Assistant: [generate the target answer]
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>My closing line:</strong> “Fine-tuning clearly improves answer accuracy in these samples. It does not make the model immune to distracting context: one example stays correct, another changes its answer, and the paired results do not show a consistently smaller drop across datasets. That is why I report the absolute scores, the change in scores, and the examples together.”</p>
+<p><strong>Close:</strong> “LoRA gets more answers right across all three samples, but the smaller-drop pattern is not consistent. The paired plot gives that conclusion; these two examples show what an individual EM loss can mean.”</p>
 </div>
 </div>
 </div>
