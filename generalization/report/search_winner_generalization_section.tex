@@ -1,0 +1,24 @@
+\section{Generalization: Accuracy and Context Robustness Under Domain Shift}
+
+We ask whether SQuAD fine-tuning with LoRA improves short-answer accuracy and resistance to irrelevant preceding context, and whether either effect persists on other extractive QA sources. We compare the validation-selected \texttt{search\_winner} Qwen3-0.6B LoRA adapter with its frozen base model. Both use the same zero-shot prompt and greedy generation with a 64-token cap. The base revision and prompt are unchanged from the original epoch-2 release; the earlier 90/810-question results are kept separate.
+
+The in-domain rerun contains all 900 fixed SQuAD questions from 45 held-out articles. An exploratory MRQA OOD pilot samples one question from each of 200 distinct passages in DuoRC ParaphraseRC and DROP. For each dataset, we evaluate original context and approximately 1,024 irrelevant tokens prepended to the answer-bearing passage with fixed seeds 101 and 202. OOD distractors come from other passages in the same dataset, excluding obvious answer-string matches. No input was truncated and no further training occurred. The OOD data were selected after inspecting SQuAD results.
+
+The paired robustness contrast is LoRA's EM change minus Base's EM change, averaging the two stressed seeds within each question. We use 2,000 percentile bootstrap draws over 45 SQuAD articles or 200 OOD passages. Positive values indicate a smaller LoRA EM decline.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Dataset & Base EM: original $\rightarrow$ stressed & LoRA EM: original $\rightarrow$ stressed & Paired contrast (95\% CI) \\
+\midrule
+SQuAD (900) & 22.67\% $\rightarrow$ 13.78\% & 78.44\% $\rightarrow$ 72.67\% & +3.11 pp [--0.33, +6.33] \\
+DuoRC (200) & 7.00\% $\rightarrow$ 0.75\% & 47.50\% $\rightarrow$ 40.50\% & --0.75 pp [--6.75, +5.25] \\
+DROP (200) & 10.00\% $\rightarrow$ 7.50\% & 38.00\% $\rightarrow$ 27.75\% & --7.75 pp [--14.25, --1.25] \\
+\bottomrule
+\end{tabular}
+\caption{Exact match before and after 1,024 irrelevant preceding tokens. Stressed values average two distractor seeds; OOD findings are exploratory.}
+\end{table}
+
+LoRA has higher absolute EM in every condition. Its observed decline is smaller on SQuAD, but the paired interval includes zero. DuoRC shows no clear difference in declines; the exploratory DROP estimate points in the opposite direction even though LoRA retains substantially higher stressed EM. The Base model begins at only 7\% and 10\% EM on the OOD samples, producing a floor effect in comparisons of point losses. Thus, the tested LoRA adapter transfers an absolute accuracy advantage to these OOD samples, but a smaller decline under irrelevant preceding context does not consistently transfer. The evidence is limited to one adapter training seed, two fixed distractor seeds, 200 passages per OOD dataset, and a retrospective OOD choice. Context length and distractor content change together. Prediction-level archives, manifests, figures, and a CPU verification script are supplied in the repository.
