@@ -8133,9 +8133,28 @@ Assistant: [generate the target answer]
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Part-2-%E2%80%94-Generalization:-accuracy-and-context-robustness-under-domain-shift">Part 2 — Generalization: accuracy and context robustness under domain shift<a class="anchor-link" href="#Part-2-%E2%80%94-Generalization:-accuracy-and-context-robustness-under-domain-shift">¶</a></h2><p><strong>Research question.</strong> Does SQuAD fine-tuning improve answer accuracy and resistance to irrelevant preceding context, and do these effects persist on other extractive QA datasets?</p>
-<p><strong>Design.</strong> We compare the same frozen Qwen3-0.6B base with and without the validation-selected <code>search_winner</code> LoRA adapter. Both receive the same zero-shot prompt, questions, original answer-bearing passage, and greedy 64-token generation. We add approximately 1,024 irrelevant tokens before the passage using distractor seeds 101 and 202. The new-checkpoint SQuAD rerun uses all 900 fixed questions from 45 held-out articles. An exploratory MRQA OOD pilot uses 200 questions from distinct passages in each of DuoRC and DROP. The OOD test was designed after seeing the SQuAD results; datasets are reported separately. The main robustness contrast is <strong>LoRA EM change − Baseline EM change</strong>, paired by question, with article/passage bootstrap intervals. Higher absolute accuracy and smaller decline are different claims.</p>
-<p>The original checkpoint's 90/810 study remains archived separately and does not supply results for this adapter.</p>
+<h2 id="Part-2-%E2%80%94-Generalization:-does-the-answer-hold-up-when-the-context-changes?">Part 2 — Generalization: does the answer hold up when the context changes?<a class="anchor-link" href="#Part-2-%E2%80%94-Generalization:-does-the-answer-hold-up-when-the-context-changes?">¶</a></h2><p><strong>The question I wanted to ask:</strong> After fine-tuning Qwen3-0.6B on SQuAD, does the LoRA model answer more questions correctly? And if I put unrelated text <em>before</em> the useful passage, does its answer hold up better than the base model's? Finally, does the same pattern appear on other QA datasets?</p>
+<p>Here is the experiment in one picture:</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>What the model sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original</td>
+<td>Question + passage containing the answer</td>
+</tr>
+<tr>
+<td>Stressed</td>
+<td>Question + about 1,024 tokens of unrelated text + <strong>the same passage containing the answer</strong></td>
+</tr>
+</tbody>
+</table>
+<p>I kept the question, answer, zero-shot prompt, Qwen3 base model, and greedy generation settings fixed. The only model difference is the validation-selected <code>search_winner</code> LoRA adapter; the only input change is the added text. I used two fixed versions of that text and averaged their results. The answer-bearing passage stays in the input.</p>
+<p><strong>What is in the comparison?</strong> The SQuAD rerun has all 900 fixed questions from 45 articles that were held out from fine-tuning. I also tried 200 questions from distinct passages in <strong>each</strong> of DuoRC and DROP. Those other datasets were chosen after I saw the SQuAD results, so I treat them as exploratory. Exact match (EM) counts an answer as correct only when its normalized wording matches an accepted answer; F1 gives partial credit for overlapping words. The two figures below separate <strong>how often each model is correct</strong> from <strong>how much each model's score changes</strong>. The old epoch-2 checkpoint is a separate study; these figures use the new adapter.</p>
 </div>
 </div>
 </div>
@@ -8180,7 +8199,9 @@ Assistant: [generate the target answer]
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Figure 1 — Absolute answer accuracy.</strong> On SQuAD, LoRA reaches <strong>78.44% EM</strong> without added text and <strong>72.67%</strong> after the two +1,024-token conditions are averaged; Baseline reaches <strong>22.67%</strong> and <strong>13.78%</strong>. On the two exploratory OOD samples, LoRA is also more accurate in absolute terms both before and after the perturbation: DuoRC <strong>47.50 → 40.50%</strong> versus Base <strong>7.00 → 0.75%</strong>; DROP <strong>38.00 → 27.75%</strong> versus Base <strong>10.00 → 7.50%</strong>. The common y-axis preserves the visible low Base starting scores on OOD data.</p>
+<p><strong>Figure 1 — First, look at the height of the bars.</strong> This is answer accuracy, before and after the extra text. On SQuAD, LoRA goes from <strong>78.44% to 72.67% EM</strong>; Base goes from <strong>22.67% to 13.78%</strong>. So LoRA is far ahead in both versions of the question.</p>
+<p>The same <em>absolute accuracy</em> pattern appears in the two exploratory datasets: on DuoRC, LoRA goes <strong>47.50 → 40.50%</strong> while Base goes <strong>7.00 → 0.75%</strong>; on DROP, LoRA goes <strong>38.00 → 27.75%</strong> while Base goes <strong>10.00 → 7.50%</strong>. Each stressed score averages the two distractor versions. I kept one y-axis across datasets so the low Base scores remain visible.</p>
+<p><strong>What I would say aloud:</strong> “LoRA still gets more answers right, even after I add irrelevant text. But this chart alone does not tell us which model is <em>more robust</em>. For that, we need to compare how much each one drops.”</p>
 </div>
 </div>
 </div>
@@ -8212,8 +8233,9 @@ Assistant: [generate the target answer]
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Figure 2 — Difference in EM declines.</strong> Positive values mean LoRA lost fewer EM points than Baseline. SQuAD's <strong>+3.11 pp</strong> paired difference has a 95% article-cluster interval <strong>[−0.33, +6.33]</strong>, which includes zero. DuoRC's exploratory difference is <strong>−0.75 pp [−6.75, +5.25]</strong>. DROP's exploratory difference is <strong>−7.75 pp [−14.25, −1.25]</strong>, in the opposite direction. SQuAD intervals resample 45 articles; OOD intervals resample 200 distinct passages per dataset.</p>
-<p><strong>Takeaway and limit.</strong> LoRA's accuracy advantage persists on these OOD samples, including after added context, but a smaller EM decline does <strong>not</strong> consistently transfer. The Base model begins at only 7% and 10% EM on DuoRC and DROP, leaving limited room for further decline; interpret changes with absolute scores. All three evaluations use one LoRA training seed and two fixed distractor seeds. The OOD datasets were selected after the SQuAD result, so the OOD analysis is exploratory. The new SQuAD rerun is retrospective with respect to the original checkpoint's study.</p>
+<p><strong>Figure 2 — Now compare the drops.</strong> For each question, I measure the EM change after adding text for LoRA and for Base, then subtract: <strong>LoRA change − Base change</strong>. A positive value means LoRA lost fewer percentage points. The vertical lines are 95% bootstrap intervals: I resampled the <strong>45 SQuAD articles</strong> or <strong>200 distinct passages</strong> per OOD dataset, keeping the two models paired on the same questions.</p>
+<p>On SQuAD the difference is <strong>+3.11 points</strong>, with an interval from <strong>−0.33 to +6.33</strong>. That interval crosses zero, so I cannot confidently claim LoRA has a smaller drop there. DuoRC is <strong>−0.75 [−6.75, +5.25]</strong>, also inconclusive. Exploratory DROP is <strong>−7.75 [−14.25, −1.25]</strong>, meaning LoRA loses <em>more</em> EM points in this sample, even though its final score remains much higher.</p>
+<p><strong>What I would say aloud:</strong> “The accuracy advantage is clear in these samples. The robustness story is less simple: SQuAD points toward a smaller LoRA drop, but its interval includes zero, and DROP points the other way.” Base starts at only <strong>7% EM on DuoRC</strong> and <strong>10% on DROP</strong>, so it has little room to fall further. This is one LoRA training seed and two fixed distractor seeds, and the OOD pilot is exploratory. These results do not establish a rule for every dataset or every kind of distraction.</p>
 </div>
 </div>
 </div>
@@ -8224,7 +8246,12 @@ Assistant: [generate the target answer]
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Diagnostic-examples-%E2%80%94-what-changed-in-individual-answers?">Diagnostic examples — what changed in individual answers?<a class="anchor-link" href="#Diagnostic-examples-%E2%80%94-what-changed-in-individual-answers?">¶</a></h3><p>The aggregate intervals above answer the research question. These two fixed SQuAD examples illustrate different failures: under seed 101, Baseline adds an unnecessary prefix to an otherwise correct number, while LoRA preserves the short answer; in a second question, LoRA changes from a correct rainfall amount to a different amount after extra context. The examples were chosen from the completed predictions and do not estimate how often either behavior occurs.</p>
+<h3 id="Two-answers-worth-showing-on-screen">Two answers worth showing on screen<a class="anchor-link" href="#Two-answers-worth-showing-on-screen">¶</a></h3><p>The charts give the overall result. These two <strong>fixed examples</strong> show why an answer can change under our exact-match metric:</p>
+<ol>
+<li>In the first question, Base still gives the right number after the extra text, but adds “The answer is:”. That extra wording makes strict EM mark it wrong. LoRA keeps the short answer.</li>
+<li>In the second question, LoRA starts with the right rainfall amount but switches to a different amount after the extra text. That is a content error, not just formatting.</li>
+</ol>
+<p>I picked these examples from the saved predictions to explain possible failure modes. Two examples cannot tell us how common either failure is.</p>
 </div>
 </div>
 </div>
@@ -8247,6 +8274,17 @@ Assistant: [generate the target answer]
     <span class="n">display</span><span class="p">(</span><span class="n">case</span><span class="p">[[</span><span class="s1">'method'</span><span class="p">,</span> <span class="s1">'condition'</span><span class="p">,</span> <span class="s1">'prediction'</span><span class="p">,</span> <span class="s1">'em'</span><span class="p">]]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s1">'method'</span><span class="p">,</span> <span class="s1">'condition'</span><span class="p">]))</span>
 </pre></div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=genqa-spoken-wrapup">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>My one-sentence takeaway:</strong> “This LoRA checkpoint answers more questions correctly across all three samples, but I cannot say it consistently loses fewer points when irrelevant text is added. The two plots and the examples show why those are different claims.”</p>
 </div>
 </div>
 </div>
