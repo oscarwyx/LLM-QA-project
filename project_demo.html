@@ -8297,6 +8297,22 @@ Assistant: [generate the target answer]
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=kv-cache-memory-estimate">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="KV-cache-memory-estimate">KV-cache memory estimate<a class="anchor-link" href="#KV-cache-memory-estimate">¶</a></h3><p>For a batch of 4 prompts padded to approximately 800 tokens, Qwen3-0.6B stores keys and values for 28 layers, 8 KV heads, and 128 elements per head. With 2 bytes per FP16 element, the estimated cache size is</p>
+$$
+M_{\mathrm{KV}}
+= \frac{2 \times 4 \times 800 \times 28 \times 8 \times 128 \times 2}{2^{20}}
+= 350\ \mathrm{MiB}.
+$$<p>This estimate is close to the measured peak increase of <strong>350.45 MiB</strong> in the KV cache experiments.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=919314c7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
