@@ -6,7 +6,7 @@ Read this while pointing at the two figures and the two saved examples. **Speaki
 
 “Training gave LoRA a large gain on SQuAD. I wanted to know whether that gain holds up when the input changes, and whether it appears on other QA datasets. I ask two things: who answers more questions correctly, and who loses fewer points when I add irrelevant text?
 
-The original input has a question and a passage containing the answer. For the stressed input, I add about 1,024 unrelated tokens *before* that same passage. Base and LoRA use the same Qwen3-0.6B base, zero-shot prompt, and greedy 64-token generation; only LoRA has the `search_winner` adapter. These figures use this new adapter, not the older epoch-2 checkpoint. I average two fixed distractor versions. We test 900 SQuAD questions from 45 held-out articles, plus exploratory sets of 200 distinct passages each from DuoRC and DROP.”
+The original input has a question and a passage containing the answer. For the stressed input, I add about 1,024 unrelated tokens *before* that same passage. Base and LoRA use the same Qwen3-0.6B base, zero-shot prompt, and greedy 64-token generation; only LoRA has the `search_winner` adapter. All figures use the selected `search_winner` adapter. I average two fixed distractor versions. We test 900 SQuAD questions from 45 held-out articles, plus exploratory sets of 200 distinct passages each from DuoRC and DROP.”
 
 ## 2. Figure 1 — point left to right (about 70 seconds)
 

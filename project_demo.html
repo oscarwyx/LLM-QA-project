@@ -7562,7 +7562,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Data-and-evaluation-setup-%E2%80%94-presenter-script">Data and evaluation setup — presenter script<a class="anchor-link" href="#Data-and-evaluation-setup-%E2%80%94-presenter-script">¶</a></h2><p>“We used existing SQuAD 1.1 question-answering data through the MRQA release. We did not collect new training data. The Qwen3 training run used 2,048 training questions, 256 validation questions, and a fixed evaluation set of 900 questions from 45 articles, with evaluation articles held out from fine-tuning. The new generalization experiments use the training-selected <code>search_winner</code> adapter on those 900 SQuAD questions and on exploratory DuoRC and DROP samples. The inference teammate's saved benchmarks used the <strong>original</strong> epoch-2 adapter, so their quality and speed numbers retain that checkpoint's provenance.”</p>
+<h2 id="Data-and-evaluation-setup-%E2%80%94-presenter-script">Data and evaluation setup — presenter script<a class="anchor-link" href="#Data-and-evaluation-setup-%E2%80%94-presenter-script">¶</a></h2><p>“We used existing SQuAD 1.1 question-answering data through the MRQA release. We did not collect new training data. The Qwen3 training run used 2,048 training questions, 256 validation questions, and a fixed evaluation set of 900 questions from 45 articles, with evaluation articles held out from fine-tuning. The new generalization experiments use the training-selected <code>search_winner</code> adapter on those 900 SQuAD questions and on exploratory DuoRC and DROP samples. The updated inference benchmarks use the <strong>same <code>search_winner</code> adapter</strong> on those 900 questions.”</p>
 <p>This is approximately 30 seconds of narration. The 900-question set comes from the public SQuAD development data, not a hidden test set. The 200-question DuoRC and DROP pilots use the official MRQA out-of-domain development sets. They were selected after inspecting the SQuAD results.</p>
 <p>The tiny-Transformer/pretraining component uses a separate local SQuAD 1.1 subset: 2,048 training and 128 historical validation questions. It compares self-pretrained and official SmolLM2-135M bases. Keep its protocol and scores separate from the 900-question Qwen3 evaluation.</p>
 </div>
@@ -8105,7 +8105,7 @@ Assistant: [generate the target answer]
 </pre></div>
 <hr/>
 <p>Adapter SHA256: <code>73096602099a143c4890e6e8ed2a3a483feb916974255c3726baaf4d98cf3e4b</code>.</p>
-<p>Part 1 reports the search winner. Part 2 evaluates this same adapter. Part 3 presents the inference teammate's historical benchmarks on the original epoch-2 adapter; Part 4 has a separate small-model protocol. Keep their checkpoint identities and score denominators separate.</p>
+<p>Parts 1–3 use this same adapter and Qwen3 base revision. Part 4 has a separate small-model protocol and score denominator.</p>
 </div>
 </div>
 </div>
@@ -8135,7 +8135,7 @@ Assistant: [generate the target answer]
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Part-2-%E2%80%94-Generalization:-does-the-training-gain-hold-up?">Part 2 — Generalization: does the training gain hold up?<a class="anchor-link" href="#Part-2-%E2%80%94-Generalization:-does-the-training-gain-hold-up?">¶</a></h2><p><strong>Why this question?</strong> Training gave LoRA a large gain on SQuAD. I wanted to know whether that gain survives irrelevant text before the answer passage, and whether it appears on other QA datasets.</p>
 <p><strong>What changed?</strong> Original input = question + answer passage. Stressed input = the same question + about <strong>1,024 unrelated tokens</strong> + the <strong>same answer passage</strong>. Base and <code>search_winner</code> LoRA use the same Qwen3-0.6B base, zero-shot prompt, and greedy 64-token generation; only LoRA has the adapter. We average two fixed distractor seeds.</p>
-<p>We test <strong>900 SQuAD questions from 45 held-out articles</strong>, plus exploratory sets of <strong>200 distinct passages each</strong> from DuoRC and DROP. The OOD datasets were chosen after the SQuAD result. These figures use the new adapter, not the older epoch-2 checkpoint. <strong>EM</strong> is the percentage of answers that exactly match an accepted answer after normalization; F1 gives partial word-overlap credit. The figures ask two different questions: <strong>Who is more accurate? Who loses fewer points?</strong></p>
+<p>We test <strong>900 SQuAD questions from 45 held-out articles</strong>, plus exploratory sets of <strong>200 distinct passages each</strong> from DuoRC and DROP. The OOD datasets were chosen after the SQuAD result. All figures here use the validation-selected <code>search_winner</code> adapter. <strong>EM</strong> is the percentage of answers that exactly match an accepted answer after normalization; F1 gives partial word-overlap credit. The figures ask two different questions: <strong>Who is more accurate? Who loses fewer points?</strong></p>
 </div>
 </div>
 </div>
@@ -8316,7 +8316,7 @@ Assistant: [generate the target answer]
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Part-3-%E2%80%94-Inference-efficiency">Part 3 — Inference efficiency<a class="anchor-link" href="#Part-3-%E2%80%94-Inference-efficiency">¶</a></h2><p>The teammate benchmarked KV caching, batch size, and decoding strategy on the same published 900-question test set using the <strong>original seed-17 epoch-2 adapter</strong>. These historical performance numbers are not measurements of the new search-winner adapter. These are saved measurements from an NVIDIA T4 in FP16. The figures and CSVs are shown here; the full benchmark is not rerun during the talk.</p>
+<h2 id="Part-3-%E2%80%94-Inference-efficiency">Part 3 — Inference efficiency<a class="anchor-link" href="#Part-3-%E2%80%94-Inference-efficiency">¶</a></h2><p>The teammate reran KV caching, batch size, and decoding experiments on the <strong>same <code>search_winner</code> adapter</strong> and fixed 900-question SQuAD set. Saved measurements come from an NVIDIA T4 in FP16. We display the new figures and CSVs; the full benchmark is not rerun during the talk.</p>
 </div>
 </div>
 </div>
@@ -8328,19 +8328,21 @@ Assistant: [generate the target answer]
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 4. Show the teammate's measured efficiency and quality tradeoffs.</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Display code — verify the updated adapter provenance and show saved results.</span>
 <span class="kn">import</span> <span class="nn">json</span>
 <span class="n">I</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'inference'</span>
-<span class="c1"># Inference measurements belong to the original published adapter, not the new generalization adapter.</span>
-<span class="n">original_inference_verification</span> <span class="o">=</span> <span class="n">verify_published</span><span class="p">(</span><span class="n">TRAINING</span><span class="p">,</span> <span class="n">published_dir</span><span class="o">=</span><span class="s1">'published/seed17_epoch2'</span><span class="p">)</span>
-<span class="n">source_manifest</span> <span class="o">=</span> <span class="n">original_inference_verification</span><span class="p">[</span><span class="s1">'manifest_sha256'</span><span class="p">]</span>
+<span class="k">assert</span> <span class="n">verification</span><span class="p">[</span><span class="s1">'adapter_sha256'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'73096602099a143c4890e6e8ed2a3a483feb916974255c3726baaf4d98cf3e4b'</span>
+<span class="c1"># The source handoff_manifest.json hash was verified against the training release ZIP.</span>
+<span class="n">handoff_manifest_sha</span> <span class="o">=</span> <span class="s1">'87adc7e3a77be81a46152f0fe6c3c4b12f6795e74987cb4b5066bf6cfc9c3880'</span>
 <span class="k">for</span> <span class="n">folder</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'results-KV cache'</span><span class="p">,</span> <span class="s1">'results-batch size'</span><span class="p">,</span> <span class="s1">'results-decoding strategy'</span><span class="p">]:</span>
     <span class="n">config</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">I</span> <span class="o">/</span> <span class="n">folder</span> <span class="o">/</span> <span class="s1">'run_config.json'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
-    <span class="k">assert</span> <span class="n">config</span><span class="p">[</span><span class="s1">'publication_manifest_sha256'</span><span class="p">]</span> <span class="o">==</span> <span class="n">source_manifest</span><span class="p">,</span> <span class="n">folder</span>
+    <span class="k">assert</span> <span class="n">config</span><span class="p">[</span><span class="s1">'publication_manifest_sha256'</span><span class="p">]</span> <span class="o">==</span> <span class="n">handoff_manifest_sha</span><span class="p">,</span> <span class="n">folder</span>
+    <span class="k">assert</span> <span class="n">config</span><span class="p">[</span><span class="s1">'model_revision'</span><span class="p">]</span> <span class="o">==</span> <span class="n">verification</span><span class="p">[</span><span class="s1">'model_revision'</span><span class="p">],</span> <span class="n">folder</span>
 
 <span class="n">cache</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">I</span> <span class="o">/</span> <span class="s1">'results-KV cache/summary.csv'</span><span class="p">)</span>
 <span class="n">batch</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">I</span> <span class="o">/</span> <span class="s1">'results-batch size/summary.csv'</span><span class="p">)</span>
 <span class="n">decoding</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">I</span> <span class="o">/</span> <span class="s1">'results-decoding strategy/summary.csv'</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">cache</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'kv_cache'</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s1">'on'</span><span class="p">,</span> <span class="s1">'em_pct'</span><span class="p">]</span> <span class="o">-</span> <span class="mf">78.44444444444444</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-8</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'KV cache: generation throughput and memory'</span><span class="p">)</span>
 <span class="n">display</span><span class="p">(</span><span class="n">cache</span><span class="p">[[</span><span class="s1">'kv_cache'</span><span class="p">,</span> <span class="s1">'questions_per_s'</span><span class="p">,</span> <span class="s1">'peak_extra_allocated_mib'</span><span class="p">,</span> <span class="s1">'em_pct'</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
 <span class="n">display</span><span class="p">(</span><span class="n">Image</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">I</span> <span class="o">/</span> <span class="s1">'results-KV cache/benchmark.png'</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">820</span><span class="p">))</span>
@@ -8367,7 +8369,7 @@ $$
 M_{\mathrm{KV}}
 = \frac{2 \times 4 \times 800 \times 28 \times 8 \times 128 \times 2}{2^{20}}
 = 350\ \mathrm{MiB}.
-$$<p>This estimate is close to the measured peak increase of <strong>350.45 MiB</strong> in the KV cache experiments.</p>
+$$<p>This estimate is close to the measured peak increase of <strong>350.17 MiB</strong> in the KV cache experiments.</p>
 </div>
 </div>
 </div>
@@ -8528,7 +8530,7 @@ $$<p>This estimate is close to the measured peak increase of <strong>350.45 MiB<
 <h2 id="Presentation-takeaway">Presentation takeaway<a class="anchor-link" href="#Presentation-takeaway">¶</a></h2><ul>
 <li><strong>Training:</strong> the validation-selected <code>search_winner</code> LoRA checkpoint reached 78.44% EM on the fixed 900-question SQuAD test set, compared with 22.11% for the published zero-shot Baseline training run.</li>
 <li><strong>Generalization:</strong> the new-checkpoint SQuAD rerun shows a +3.11 pp LoRA-minus-Base difference in EM declines, but its paired 95% interval [−0.33, +6.33] includes zero. Exploratory OOD tests retain a large absolute LoRA accuracy advantage, while smaller declines do not consistently transfer. The Base model's low OOD starting scores create a floor effect.</li>
-<li><strong>Inference:</strong> KV caching improved throughput at a memory cost; larger batches improved throughput; greedy decoding gave the strongest QA scores among the tested strategies.</li>
+<li><strong>Inference:</strong> with the same <code>search_winner</code> adapter, KV caching raised throughput 2.08 → 2.64 questions/s at a 350.17 MiB peak-memory cost; larger batches raised throughput, while greedy gave the best QA scores among tested decoders.</li>
 <li><strong>Tiny Transformer:</strong> more processed pretraining tokens improved later QA on the controlled trajectory. Matched full SFT brought both bases close to perfect training fit, but did not close the validation gap in the tested setting. Pretraining affects more than fitting speed.</li>
 </ul>
 </div>
