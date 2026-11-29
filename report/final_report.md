@@ -6,11 +6,55 @@ We studied a compact generative question-answering (QA) system through training,
 
 ## Task, data, and evaluation
 
-The input is a question plus a passage containing an answer; the output is a short generated answer. We use existing SQuAD 1.1 data through MRQA rather than collecting new data. The Qwen3 study uses 2,048 training questions, 256 validation questions, and 900 fixed evaluation questions from 45 articles held out from LoRA fine-tuning. Those 900 questions originate from public development data, not the hidden SQuAD test set. We measure normalized EM and token F1. The zero-shot Base and LoRA use the same Qwen3-0.6B base revision and answer prompt; the prompting condition changes the instruction and adds three fixed examples, so its two prompt changes are not separately isolated. The current LoRA adapter is `search_winner`, with weight SHA-256 `73096602099a143c4890e6e8ed2a3a483feb916974255c3726baaf4d98cf3e4b`.
+We generated short answers from passages and questions using the answerable SQuAD 1.1 portion of MRQA 2019. After article-level separation and duplicate filtering, we used 2,048 training, 256 validation, and 900 test questions. The test subset came from public development data, not the hidden SQuAD test set. All methods used Qwen3-0.6B with thinking disabled and greedy decoding. Normalized exact match (EM) measures exact reference agreement; token F1 gives partial credit for word overlap.
+
+![A SQuAD example and the article-separated data split](figures/p1-data-card.png)
+
+*Figure 1. Passage, question, reference answer, and the fixed data split.*
 
 ## Training: can a small model be adapted effectively?
 
-The team compared zero-shot Base, three-shot prompting, and LoRA fine-tuning. The LoRA search trained 12 learning-rate/batch trajectories and evaluated four token-budget checkpoints per trajectory, selecting among 48 candidates by validation F1 before using the test set. The selected run used seed 17, learning rate 4e-4, effective batch size 8, and 939,880 non-padding input tokens. On the fixed 900 questions, Base achieved **22.11% EM / 44.53% F1**, prompting **24.44% / 49.17%**, and selected LoRA **78.44% / 87.08%**. LoRA also produced shorter answers and fewer zero-overlap predictions in the archived test audit. This is one adapter-training seed and one validation-selected checkpoint; the test set was not used to choose the winner. The archived training plan does not document a contemporaneous numeric improvement threshold, so we do not present one as preregistered. [Training evidence](../training/README.md) includes the search configuration, records, predictions, and adapter.
+### Baseline
+
+Baseline used the unchanged model with a short-answer instruction and no demonstrations. Its predictions provide the reference for both adaptation methods.
+
+### Prompting
+
+Prompting explicitly requested the minimal answer span copied from the passage, prohibited explanations and prefixes, and required immediate stopping. It also added three fixed training examples. We supplied their answers, but withheld the target answer. Weights remained unchanged; this comparison measures the combined effect of instructions and examples.
+
+### LoRA training
+
+LoRA froze the base model and trained low-rank updates in attention and feed-forward projections: 5.05 million parameters, approximately 0.85% of the base parameter count. Rank 8 kept adaptation compact, alpha 16 scaled updates by alpha/rank = 2, and dropout 0.05 provided regularization; these settings were fixed, not searched. Loss covered reference-answer and end tokens only. Inference retained the Baseline prompt.
+
+We jointly searched training exposure, update scale, and update frequency through the following grid:
+
+| Search axis | Values |
+|---|---|
+| Budget (million tokens) | 0.12, 0.24, 0.47, 0.94 |
+| Learning rate | 5e-5, 1e-4, 2e-4, 4e-4 |
+| Batch size | 8, 16, 32 |
+
+Budgets are checkpoint limits rounded up to 0.01 million tokens; 0.94 million corresponds to two epochs of non-padding input tokens, including prompts and answers. Four learning rates × three effective batch sizes produced 12 training trajectories, each evaluated at four budgets: **48 candidates**. The full search used **11.28 million training tokens**. At seed 17, validation F1 selected the checkpoint before final test evaluation.
+
+![Answer loss and validation scores along the selected training trajectory](figures/p1-loss-figure.png)
+
+*Figure 2. Answer negative log-likelihood and validation scores along the selected learning-rate/batch-size trajectory.*
+
+![Validation F1 across budgets, learning rates, and batch sizes](figures/p1-budget-curves.png)
+
+*Figure 3. Eight of twelve trajectories lost validation F1 from 0.47 to 0.94 million tokens: more training was not consistently better.*
+
+![Validation F1 for all 48 search candidates](figures/p1-tensor-heatmap.png)
+
+*Figure 4. The selected configuration used 0.94 million tokens, learning rate 4e-4, and batch size 8, reaching validation F1 86.22. A half-budget candidate reached 85.16, only 1.06 points lower.*
+
+![Test EM and F1 for Baseline, Prompting, and LoRA](figures/p1-final-results.png)
+
+*Figure 5. Final test results using the fixed 900-question subset.*
+
+Prompting increased test F1 from **44.53 to 49.17**; LoRA reached **87.08 F1 and 78.44 EM**. LoRA's large gain is relative to the fixed model, not the isolated benefit of search. Compared with Baseline, mean generated length fell from 16.85 to 6.07 tokens, and zero-overlap predictions fell from 24.00% to 7.67%, showing shorter outputs and greater lexical agreement with the references. One seed and a finite grid do not establish a global optimum.
+
+The selected checkpoint was published as `search_winner` for subsequent generalization and inference experiments. [Training records](../training/README.md) contain the reproducible workflow and predictions; subsequent sections report their own reruns.
 
 ## Generalization: does the gain survive changed context and datasets?
 
