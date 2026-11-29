@@ -1,0 +1,3 @@
+method,original_correct_questions,stressed_records_at_risk,em_loss_records,distinct_em_loss_questions,em_loss_rate_at_risk_pct,answer_span_retained_records,answer_span_retained_share_of_losses_pct,no_complete_answer_span_records,no_complete_answer_span_share_of_losses_pct
+Baseline,204,408,218,138,53.431373,129,59.174312,89,40.825688
+LoRA,706,1412,160,104,11.331445,36,22.500000,124,77.500000

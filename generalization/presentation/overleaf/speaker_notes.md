@@ -24,7 +24,7 @@ DuoRC is minus 0.75 points with a wide interval that also crosses zero. On explo
 
 “Let me show one success and one failure from the saved predictions. In the typhoid question, the accepted answer is ‘1,000’ or ‘over 1,000.’ LoRA says ‘1,000’ both times, even with the extra text. Base finds the same number, but adds ‘The answer is:’. Strict exact match marks that longer version wrong. This shows an *answer-format* failure: the number is there, but the scoring rule rejects the extra words.
 
-In the rainfall question, LoRA first gives the correct ‘3.55 inches,’ then changes to ‘9.54 inches’ after the added text. That is a *content* failure. So LoRA can still be pulled toward a wrong answer. These are examples of two mechanisms, not a count of how often they happen.
+In the rainfall question, LoRA first gives the correct ‘3.55 inches,’ then changes to ‘9.54 inches’ after the added text. That is a *content* failure. So LoRA can still be pulled toward a wrong answer. I also checked how often these *text patterns* appear among cases that went from exact to non-exact. For Base, 129 of 218 losses, or 59%, still contain an accepted answer phrase; for LoRA, 36 of 160, or 23%, do. The remaining 89 Base and 124 LoRA losses lack a complete accepted phrase. These are two distractor-seed records per question and a word-matching audit, not a full semantic diagnosis.
 
 My conclusion is that LoRA has higher answer accuracy on all three samples, but I do not see a consistently smaller drop across datasets. The two plots support that conclusion; the examples help explain what individual score changes can mean.”
 

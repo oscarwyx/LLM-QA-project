@@ -8335,6 +8335,42 @@ Assistant: [generate the target answer]
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=genqa-em-loss-audit">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>How common are these two observable patterns?</strong> I checked every saved SQuAD +1,024 prediction from the new checkpoint. I count an <em>EM loss</em> when the same model answered the original question exactly but missed exact match after the added text. The table counts <strong>question × distractor seed</strong> records; each question can appear twice.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align:right">EM losses after +1,024 tokens</th>
+<th style="text-align:right">Accepted answer still present, with extra text</th>
+<th style="text-align:right">No complete accepted answer span</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td style="text-align:right">218</td>
+<td style="text-align:right">129 / 218 (<strong>59.2%</strong>)</td>
+<td style="text-align:right">89 / 218 (<strong>40.8%</strong>)</td>
+</tr>
+<tr>
+<td>LoRA</td>
+<td style="text-align:right">160</td>
+<td style="text-align:right">36 / 160 (<strong>22.5%</strong>)</td>
+<td style="text-align:right">124 / 160 (<strong>77.5%</strong>)</td>
+</tr>
+</tbody>
+</table>
+<p>The first column of patterns includes the typhoid example: the accepted answer remains as a full normalized word sequence inside a longer EM-wrong prediction. The second includes the rainfall example: no complete accepted answer is present. These are <strong>text-based indicators</strong>, not a human judgment that every first-row case is harmless formatting or every second-row case is a factual error. An answer can contain a correct phrase and also add wrong information; paraphrases can lack the exact answer phrase. The full <a href="https://github.com/oscarwyx/LLM-generalization/blob/main/generalization/repro/scripts/analyze_search_winner_em_losses.py">audit script</a> and <a href="https://github.com/oscarwyx/LLM-generalization/blob/main/generalization/repro/data/search_winner_squad_900/em_loss_classification.csv.gz">record-level classifications</a> make this check reproducible.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=genqa-spoken-wrapup">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
