@@ -80,7 +80,43 @@ The SQuAD point estimate suggests a smaller LoRA EM drop, but its interval cross
 
 ## Inference: can generation become faster without losing answer quality?
 
-The inference teammate reran the **same `search_winner` adapter** on the fixed 900 SQuAD questions using an NVIDIA T4 in FP16. The inference notebook states a prediction of at least a 20% cache-throughput improvement with less than a one-point EM/F1 change. This prediction was already present in the earlier benchmark notebook, so the updated run is not an independent preregistered test. With batch size 4 and three timing repeats, cache-off to cache-on throughput rose **2.08 → 2.64 questions/s (+26.6%)**. EM was **78.44%** in both conditions; 899/900 first-pass answers matched. Peak extra allocated memory rose **160.57 → 510.73 MiB**, a **350.17 MiB** increase. An FP16 KV estimate, using batch 4, 800 padded tokens, 28 layers, 8 KV heads, and head dimension 128, is approximately **350 MiB**, close to the observed increment. With caching, batch size 1 → 16 increased throughput **1.22 → 5.45 questions/s (4.46×)** as peak allocated memory rose **1,315.18 → 2,510.31 MiB**. Greedy decoding achieved **78.44% EM / 87.19% F1**; beams 2 and 4 were **2.44×** and **5.77×** slower and reached **75.11%** and **74.22% EM**. Thus, caching and batching offered speed gains in this run, whereas wider beams did not improve QA quality. [Benchmark CSVs and provenance](../inference/README.md) are included.
+We benchmarked the validation-selected Qwen3-0.6B LoRA adapter (`search_winner`) on the same 900 SQuAD 1.1 test questions using an NVIDIA T4 in FP16. We timed three passes per cache or batch-size setting and one pass per decoding strategy.
+
+### KV caching
+
+With greedy decoding and batch size 4, KV caching raised throughput from **2.08 to 2.64 questions/s (+26.6%)**. Peak extra GPU memory increased from **160.57 to 510.73 MiB**, a rise of **350.17 MiB**. Both settings achieved **78.44% EM**, and **899 of 900** first-pass answers matched.
+
+For four inputs padded to 800 tokens each, the FP16 KV cache estimate is
+
+$$
+M_{\mathrm{KV}} =
+\frac{2 \times 4 \times 800 \times 28 \times 8 \times 128 \times 2}{2^{20}}
+= 350\,\mathrm{MiB}.
+$$
+
+The factors count keys and values, batch size, padded tokens per input, layers, KV heads, head dimension, and bytes per FP16 value, respectively. The estimate is close to the measured increase.
+
+![KV cache benchmark](../inference/results-KV%20cache/benchmark.png)
+
+*Figure 8. Generation time, throughput, and memory with and without KV caching.*
+
+### Batch size
+
+With caching and greedy decoding, increasing batch size from 1 to 16 raised throughput from **1.22 to 5.45 questions/s (4.46×)**. Peak allocated GPU memory rose from **1,315 to 2,510 MiB**, and 95th-percentile batch latency rose from **1.88 to 4.90 s**. EM stayed at **78.44%** across all four batch sizes.
+
+![Batch-size benchmark](../inference/results-batch%20size/batch_size_benchmark.png)
+
+*Figure 9. Throughput and peak allocated GPU memory at batch sizes 1, 4, 8, and 16.*
+
+### Decoding strategy
+
+With caching and batch size 4, greedy decoding reached **78.44% EM / 87.19% F1**. Beam widths 2 and 4 took **2.44×** and **5.77×** as long and scored **75.11% EM / 85.70% F1** and **74.22% EM / 84.85% F1**, respectively. Beam search ranks candidates by length-adjusted model likelihood, which can favor longer answers that lose credit under EM and F1. Mean answer length rose from **5.03 tokens** with greedy decoding to **6.49** and **7.84** with beam widths 2 and 4, suggesting that extra text may partly explain the score drop.
+
+![Decoding strategy benchmark](../inference/results-decoding%20strategy/decoding_strategy_benchmark.png)
+
+*Figure 10. Total generation time, EM, and F1 for greedy decoding and beam search.*
+
+[Benchmark CSVs and run settings](../inference/README.md) document the results.
 
 ## Tiny Transformer: what does pretraining contribute?
 
