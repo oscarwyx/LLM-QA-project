@@ -1,4 +1,4 @@
-"""数据单元测试：使用小型合成记录，不联网、不加载模型。"""
+"""Data tests with small synthetic records; no network or models."""
 from pathlib import Path
 import gzip
 import hashlib
@@ -70,7 +70,7 @@ class DataTests(unittest.TestCase):
         self.assertGreater(sum(audit['context_rows_removed_by_split'].values()),0)
 
     def test_runtime_id_and_original_id_are_not_confused(self):
-        # 临时文件放在测试目录内，避免受限环境的系统临时目录权限差异。
+        # Use a test-local temporary directory for restricted environments.
         test_root = Path(__file__).resolve().parent
         with tempfile.TemporaryDirectory(dir=test_root,prefix='data-unit-') as directory:
             self.assertIn(test_root,Path(directory).resolve().parents)

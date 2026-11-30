@@ -1,7 +1,7 @@
-"""发布模型接口的 CPU/mock 测试：哈希、来源一致性和真正调用评测的参数。
+"""CPU/mock tests for publication hashes, provenance, and evaluation arguments.
 
-测试不下载权重，不导入 CUDA 库，不训练；小型假权重仅用于文件校验测试，
-不能冒充对真实模型推理的验证。真实发布权重另由 verify_published 校验。
+Synthetic weights test file checks only, not real inference. Published weights
+are checked separately with verify_published.
 """
 from copy import deepcopy
 import builtins
@@ -140,7 +140,7 @@ class PretrainedTests(unittest.TestCase):
         path.write_bytes(before)
         del self.fx.manifest['files']['adapter/adapter_model.safetensors']
         self.fx.write_manifest()
-        with self.assertRaisesRegex(ValueError, '没有列入'):
+        with self.assertRaisesRegex(ValueError, 'not listed'):
             pretrained.verify_published(self.root)
 
     def test_cross_platform_path_escape_is_rejected(self):
@@ -151,7 +151,7 @@ class PretrainedTests(unittest.TestCase):
     def test_config_and_data_cannot_silently_drift(self):
         self.fx.manifest['evaluation'] = {**self.fx.manifest['evaluation'], 'max_new_tokens': 128}
         self.fx.write_manifest()
-        with self.assertRaisesRegex(ValueError, '配置与原始运行'):
+        with self.assertRaisesRegex(ValueError, 'config differs from the source run'):
             pretrained.verify_published(self.root)
         self.fx.manifest['evaluation'] = deepcopy(self.fx.config['evaluation'])
         selected = self.fx.rows['test']
@@ -159,21 +159,21 @@ class PretrainedTests(unittest.TestCase):
         engine.save_jsonl(self.fx.folder / 'data/squad_test.jsonl', selected)
         self.fx.manifest['data']['test']['rows_sha256'] = engine.object_sha256(selected)
         self.fx.refresh()
-        with self.assertRaisesRegex(ValueError, '数据内容/顺序与原运行'):
+        with self.assertRaisesRegex(ValueError, 'data content/order differs from the source run'):
             pretrained.verify_published(self.root)
 
     def test_unfinished_training_and_wrong_adapter_are_rejected(self):
         self.fx.summary['formal_training_complete'] = False
         write_json(self.fx.folder / 'reference/training_summary.json', self.fx.summary)
         self.fx.refresh()
-        with self.assertRaisesRegex(ValueError, '尚未完整完成'):
+        with self.assertRaisesRegex(ValueError, 'incomplete'):
             pretrained.verify_published(self.root)
         self.fx.summary['formal_training_complete'] = True
         write_json(self.fx.folder / 'reference/training_summary.json', self.fx.summary)
         self.fx.adapter['r'] = 16
         write_json(self.fx.folder / 'adapter/adapter_config.json', self.fx.adapter)
         self.fx.refresh()
-        with self.assertRaisesRegex(ValueError, 'adapter 身份'):
+        with self.assertRaisesRegex(ValueError, 'Adapter identity'):
             pretrained.verify_published(self.root)
 
     def test_adapter_must_pin_public_base_id_and_revision(self):
@@ -183,7 +183,7 @@ class PretrainedTests(unittest.TestCase):
                 adapter = {**self.fx.adapter, field: wrong_value}
                 write_json(self.fx.folder / 'adapter/adapter_config.json', adapter)
                 self.fx.refresh()
-                with self.assertRaisesRegex(ValueError, '固定的模型 ID 和 revision'):
+                with self.assertRaisesRegex(ValueError, 'pinned model ID and revision'):
                     pretrained.verify_published(self.root)
 
     def test_loading_passes_verified_local_base_and_adapter(self):
@@ -221,7 +221,7 @@ class PretrainedTests(unittest.TestCase):
             resource_refs.append(weakref.ref(cuda_model))
             raise original_error
         def checked_cleanup():
-            # 即使原异常仍被 Notebook/测试持有，已退出的加载帧也不应继续持有模型。
+            # Exited loading frames must release models even when the traceback is retained.
             self.assertEqual(len(resource_refs), 1)
             self.assertIsNone(resource_refs[0]())
         with patch.object(workflow, 'setup_reproducibility', return_value={}), \

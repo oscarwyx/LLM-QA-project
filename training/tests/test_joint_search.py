@@ -1,4 +1,4 @@
-"""联合搜索的 CPU 协议检查；不训练、不下载、不加载任何模型。"""
+"""CPU protocol checks for joint search; no training, downloads, or models."""
 import builtins
 from pathlib import Path
 import sys
@@ -10,7 +10,7 @@ from genqa import hpo
 
 
 def token_rows():
-    """使用长度不等的合成序列，才能发现按样本数冒充 token 数的问题。"""
+    """Use unequal sequence lengths to distinguish sample counts from token counts."""
     rows = []
     for i in range(256):
         length, targets = 5 + i % 20, 1 + i % 3
@@ -69,13 +69,13 @@ class JointSearchProtocolTests(unittest.TestCase):
 
         def guarded_import(name, *args, **kwargs):
             if name.split(".")[0] in {"torch", "transformers", "peft"}:
-                self.fail("拒绝测试集之前不应导入 GPU 模型库")
+                self.fail("GPU libraries must not load before test rows are rejected")
             return original_import(name, *args, **kwargs)
 
         with patch("builtins.__import__", side_effect=guarded_import), \
              patch.object(hpo.engine, "load_json") as read, \
              patch.object(hpo.engine, "load_model") as load:
-            with self.assertRaisesRegex(ValueError, "禁止test"):
+            with self.assertRaisesRegex(ValueError, "test is forbidden"):
                 hpo.evaluate_trajectory("missing", [{"id": "x", "split": "squad_test"}],
                                         model_path="unused")
             read.assert_not_called()

@@ -1,4 +1,4 @@
-"""纯 CPU 测试：预算拒绝、token 口径、固定 ID 排名与 padding 计算。"""
+"""CPU tests for budget limits, token counts, fixed-ID ranking, and padding."""
 from unittest.mock import patch
 
 import unittest
@@ -14,7 +14,7 @@ PROMPT = {'instruction': 'Answer.', 'target_template': '{context} {question}',
 
 
 class TinyTokenizer:
-    """每个空白分隔词一个 token，另有一个 chat 前缀 token；不下载任何模型。"""
+    """One token per word plus a chat-prefix token; no model downloads."""
     eos_token_id = 2
     pad_token_id = 0
 
@@ -45,7 +45,7 @@ class BudgetTests(unittest.TestCase):
         assert plan['planned_supervised_target_tokens'] == 10
         assert plan['planned_examples_presented'] == 4
         assert plan['padding_counted_in_budget'] is False
-        # 监督 target 已经包含在 input 中，不是 30+10，也不是只数答案的 10。
+        # Targets are included in inputs: count 30, not 30+10 or only 10.
         with self.assertRaises(TokenBudgetExceeded):
             plan_training_budget(rows, epochs=2, max_train_tokens=29)
 
@@ -94,8 +94,8 @@ class BudgetTests(unittest.TestCase):
         ranked = sorted(pool, key=lambda r: (selection_rank(r['id']), r['id']))
         for row in ranked[:2]:
             row['context'] = 'long ' * 10
-        # 前2条各14 tokens，2轮需56；后面的短题可以预算内，但不准偷偷替换。
-        with self.assertRaisesRegex(TokenBudgetExceeded, '不会换更短题'):
+        # First two rows need 56 tokens over two epochs; do not substitute shorter rows.
+        with self.assertRaisesRegex(TokenBudgetExceeded, 'will not replace samples'):
             select_training_rows(pool, TinyTokenizer(), PROMPT, n=2, maxseq=20,
                                  max_train_tokens=30, epochs=2)
 
@@ -112,16 +112,16 @@ class BudgetTests(unittest.TestCase):
 
 
     def test_retry_consumption_cannot_exceed_cap(self):
-        # 完整计划已预检通过，但重试仍可能耗尽实际上限，下一次前向必须拒绝。
+        # Retries can exhaust a prechecked budget; reject the next forward pass.
         check_token_budget(30, 30)
         with self.assertRaises(TokenBudgetExceeded):
-            check_token_budget(30 + 6, 30, stage='下一次训练前向（含重试）')
+            check_token_budget(30 + 6, 30, stage='next training forward pass (including retries)')
 
 
     def test_input_includes_chat_prompt_first_answer_and_eos(self):
         rows = engine.tokenize_training_rows([raw('a')], TinyTokenizer(), PROMPT)
         item = rows[0]
-        assert len(item['input_ids']) == 6  # chat前缀 + 3个prompt词 + 答案 + EOS
+        assert len(item['input_ids']) == 6  # chat prefix + three prompt words + answer + EOS
         assert item['labels'] == [-100] * 4 + [10, TinyTokenizer.eos_token_id]
         assert item['prompt_tokens'] == 4 and item['target_tokens'] == 2
 

@@ -1,4 +1,4 @@
-"""只用假模型检查新入口顺序和权重保护，不运行训练或推理。"""
+"""Mock tests for workflow ordering and published-weight protection."""
 from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -11,7 +11,7 @@ from genqa import engine, hpo, workflow
 
 class LatestWorkflowTests(unittest.TestCase):
     def setUp(self):
-        # CI 不装绘图库；这里仅检查控制流程，表格写出/展示由轻量替身代替。
+        # Mock optional plotting/table dependencies; test control flow only.
         fake_pandas = SimpleNamespace(DataFrame=lambda *args, **kwargs:
                                       SimpleNamespace(to_csv=lambda *a, **k: None))
         fake_report = SimpleNamespace(metric_rows=lambda metrics, method, phase:
@@ -46,7 +46,7 @@ class LatestWorkflowTests(unittest.TestCase):
         engine.save_json(self.run/'search/selection_frozen_before_test.json', self.selection)
 
     def test_search_only_receives_train_and_validation_and_freezes_selection(self):
-        # 搜索必须在新目录运行；已有输出不能被悄悄复用。
+        # Search requires a fresh directory; existing outputs cannot be reused.
         fresh_run = self.root/'runs/new'
         fresh_run.mkdir()
         record = {'fraction':1.0}
@@ -69,7 +69,7 @@ class LatestWorkflowTests(unittest.TestCase):
         changed = deepcopy(self.selection)
         changed['winner']['checkpoints'][0]['f1'] = 100.
         with patch.object(engine, 'load_model') as load:
-            with self.assertRaisesRegex(ValueError, '冻结'):
+            with self.assertRaisesRegex(ValueError, 'Frozen'):
                 workflow.evaluate_winner(self.prepared, self.run, changed)
         load.assert_not_called()
 
@@ -97,7 +97,7 @@ class LatestWorkflowTests(unittest.TestCase):
         changed = deepcopy(self.selection)
         changed['winner']['checkpoints'][0]['adapter_dir'] = str(sentinel.parent)
         engine.save_json(self.run/'search/selection_frozen_before_test.json', changed)
-        with self.assertRaisesRegex(ValueError, '其他运行'):
+        with self.assertRaisesRegex(ValueError, 'another run'):
             workflow.export_winner(self.prepared, self.run, changed, self.search)
         self.assertEqual(sentinel.read_bytes(), b'keep teammates weights')
 
