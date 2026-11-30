@@ -1,0 +1,36 @@
+arm,base,lr,gpu,step,train_ce,validation_ce,train128_f1,validation_f1,validation_em,train2048_f1,train2048_em
+random_lr1e-05,random init,1e-05,L4,0,11.2764,11.2488,0.0,0.0401,0,,
+random_lr1e-05,random init,1e-05,L4,128,7.1653,7.5323,0.142,0.0,0,,
+random_lr1e-05,random init,1e-05,L4,256,5.1754,7.6089,2.3438,0.512,0,,
+random_lr1e-05,random init,1e-05,L4,512,1.684,8.4458,67.6179,0.3214,0,,
+random_lr1e-05,random init,1e-05,L4,1024,0.2114,9.0122,90.7282,0.1953,0,92.8831,90.5273
+random_lr5e-05,random init,5e-05,L4,0,11.2764,11.2488,0.0,0.0401,0,,
+random_lr5e-05,random init,5e-05,L4,128,6.3012,6.7429,0.0,0.0,0,,
+random_lr5e-05,random init,5e-05,L4,256,4.3099,6.7959,0.673,0.3968,0,,
+random_lr5e-05,random init,5e-05,L4,512,1.251,7.4878,30.5538,1.6248,0,,
+random_lr5e-05,random init,5e-05,L4,1024,0.2773,8.0204,85.7878,0.5008,0,86.5658,82.2754
+random_lr3e-04,random init,0.0003,L4,0,11.2764,11.2488,0.0,0.0401,0,,
+random_lr3e-04,random init,0.0003,L4,128,5.9637,6.69,0.0,0.3906,0,,
+random_lr3e-04,random init,0.0003,L4,256,5.4519,6.7818,0.0,0.0,0,,
+random_lr3e-04,random init,0.0003,L4,512,4.7184,6.9638,0.9157,0.4403,0,,
+random_lr3e-04,random init,0.0003,L4,1024,2.1659,7.583,25.6402,0.4174,0,25.1477,18.2129
+random_lr1e-03,random init,0.001,L4,0,11.2764,11.2488,0.0,0.0401,0,,
+random_lr1e-03,random init,0.001,L4,128,6.1196,6.8434,0.0,0.0,0,,
+random_lr1e-03,random init,0.001,L4,256,5.6774,6.996,0.0,0.0,0,,
+random_lr1e-03,random init,0.001,L4,512,5.0624,7.1449,0.0,0.0,0,,
+random_lr1e-03,random init,0.001,L4,1024,4.2042,7.8095,1.2274,0.3463,0,0.7161,0.1465
+squadpre134M_lr5e-05,"SQuAD self-pretrained, 134M tokens",5e-05,G4,0,8.5316,8.3707,0.7044,1.3229,0,,
+squadpre134M_lr5e-05,"SQuAD self-pretrained, 134M tokens",5e-05,G4,128,5.1417,5.5122,0.0,0.5208,0,,
+squadpre134M_lr5e-05,"SQuAD self-pretrained, 134M tokens",5e-05,G4,256,4.7392,5.5057,0.3906,0.3125,0,,
+squadpre134M_lr5e-05,"SQuAD self-pretrained, 134M tokens",5e-05,G4,512,4.1905,5.6573,1.2212,0.1645,0,,
+squadpre134M_lr5e-05,"SQuAD self-pretrained, 134M tokens",5e-05,G4,1024,3.2127,6.1485,7.2044,0.2841,0,4.9685,2.6367
+squadpre134M_lr3e-04,"SQuAD self-pretrained, 134M tokens",0.0003,L4,0,8.5316,8.3707,0.7064,1.3229,0,,
+squadpre134M_lr3e-04,"SQuAD self-pretrained, 134M tokens",0.0003,L4,128,4.6992,5.6876,0.0446,0.2504,0,,
+squadpre134M_lr3e-04,"SQuAD self-pretrained, 134M tokens",0.0003,L4,256,3.9964,5.8785,2.8753,0.3523,0,,
+squadpre134M_lr3e-04,"SQuAD self-pretrained, 134M tokens",0.0003,L4,512,2.8371,6.3197,10.0283,1.1037,0,,
+squadpre134M_lr3e-04,"SQuAD self-pretrained, 134M tokens",0.0003,L4,1024,0.8145,7.2249,69.0352,0.6255,0,71.1663,61.6211
+official_lr5e-05,official SmolLM2-135M,5e-05,L4,0,2.9583,2.7237,6.525,7.3436,0,,
+official_lr5e-05,official SmolLM2-135M,5e-05,L4,128,0.235,0.4796,85.9446,63.709,50.7813,,
+official_lr5e-05,official SmolLM2-135M,5e-05,L4,256,0.0641,0.5,96.8102,71.966,57.0313,,
+official_lr5e-05,official SmolLM2-135M,5e-05,L4,512,0.0085,0.7492,100.0,68.9525,53.9063,,
+official_lr5e-05,official SmolLM2-135M,5e-05,L4,1024,0.0007,0.8351,100.0,69.065,55.4688,100.0,100.0

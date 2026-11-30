@@ -1,0 +1,50 @@
+{
+  "pre": {
+    "seq": 2048,
+    "global_batch": 512,
+    "lr": 0.003,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "warmup_steps": 32,
+    "schedule": "warmup then constant",
+    "data_order_seed": 8,
+    "init_seed": 101
+  },
+  "steps": 128,
+  "micro": 16,
+  "accumulation": 32,
+  "windows": 1872,
+  "init_parameter_sha256": "41a4cf1737a6a3e6054f860bc158138c1d8f8ea041e6383f7ec80c291fa32cc1",
+  "corpus": {
+    "source": "rajpurkar/squad train split",
+    "include_questions": true,
+    "answers_included": false,
+    "excluded_validation_articles": 40,
+    "train_articles": 394,
+    "train_paragraphs": 16880,
+    "train_tokens": 3836142,
+    "held_out_articles": [
+      "Biodiversity",
+      "CBC_Television",
+      "Cardinal_(Catholicism)",
+      "Communication",
+      "Heian_period",
+      "Materialism",
+      "Matter",
+      "Web_browser"
+    ],
+    "held_out_tokens": 35585,
+    "sft_articles_in_corpus": 384,
+    "sft_articles": 384,
+    "processed_tokens": 134217728,
+    "passes_over_corpus": 34.98768502313001
+  },
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "precision": "FP32 weights/moments + BF16 autocast",
+  "smoke": false
+}

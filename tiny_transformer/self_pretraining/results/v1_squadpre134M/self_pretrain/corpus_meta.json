@@ -1,0 +1,24 @@
+{
+  "source": "rajpurkar/squad train split",
+  "include_questions": true,
+  "answers_included": false,
+  "excluded_validation_articles": 40,
+  "train_articles": 394,
+  "train_paragraphs": 16880,
+  "train_tokens": 3836142,
+  "held_out_articles": [
+    "Biodiversity",
+    "CBC_Television",
+    "Cardinal_(Catholicism)",
+    "Communication",
+    "Heian_period",
+    "Materialism",
+    "Matter",
+    "Web_browser"
+  ],
+  "held_out_tokens": 35585,
+  "sft_articles_in_corpus": 384,
+  "sft_articles": 384,
+  "processed_tokens": 134217728,
+  "passes_over_corpus": 34.98768502313001
+}

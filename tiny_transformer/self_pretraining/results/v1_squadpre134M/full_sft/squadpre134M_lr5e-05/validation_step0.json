@@ -1,0 +1,1674 @@
+{
+  "metrics": {
+    "em": 0.0,
+    "f1": 1.3229442508109153,
+    "n": 128,
+    "eos_count": 0
+  },
+  "predictions": [
+    {
+      "qid": "56f8e1499e9bad19000a0674",
+      "title": "Gene",
+      "prediction": " the first of the 19th century?\nWhat is the name of the first of the United States, the first of the world, the most of the world, and the first of the world.\nWhat is the name of the first of the world?\nWhat is the most of the 19",
+      "answers": [
+        "common model"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57296618af94a219006aa385",
+      "title": "Renewable_energy_commercialization",
+      "prediction": " the most of the most of the 19th century?\nWhat is the most of the 19th century, the 19th century, the 19th century, and the 190000000000000000000",
+      "answers": [
+        "to create a more responsive market"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56df526396943c1400a5d3b1",
+      "title": "Russian_Soviet_Federative_Socialist_Republic",
+      "prediction": " the first of the first of the 1919?\nWhat is the 19190s?\nWhat is the first of the 1919000110s?\n\nIn the first year was the first of the 19th century, the first",
+      "answers": [
+        "the Great Northern War"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56de2b36cffd8e1900b4b606",
+      "title": "Canadian_Armed_Forces",
+      "prediction": " what is the first of the 19th century?\nWhat is the 1919, what is the first of the world?\nWhat is the name of the 19190s?\n\nWhat is the 19190s?\n\nWhat is the ",
+      "answers": [
+        "peacekeeping"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57260cd689a1e219009ac198",
+      "title": "Clothing",
+      "prediction": " the 19th century?\nWhat is the  of the 1000, what year was the 2000?\nWhat is the name of the first of the 2010s?\n\nWhat is the 2010, the 2010",
+      "answers": [
+        "protection"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "573423e9d058e614000b69db",
+      "title": "Tucson,_Arizona",
+      "prediction": " the first of the 1th century?\nWhat is the 101010000100, the 1010.S.S.SC.S.S.S.S901, the 19101, the 10",
+      "answers": [
+        "half of the 3.5 miles (5.6 km) to the Rillito River Park"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 10.0,
+      "precision": 10.0,
+      "recall": 10.0
+    },
+    {
+      "qid": "56dc78b114d3a41400c268bd",
+      "title": "Comprehensive_school",
+      "prediction": " the first of the 19th century?\nWhat is the 191000000000000000000000001–1011) is a 2001–1000) is the first",
+      "answers": [
+        "Helmut Fend"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572bf16ef182dd1900d7c799",
+      "title": "Tennessee",
+      "prediction": " what is the first of the 19th century?\nWhat is the 19190s?\nWhat is the first of the 19190000000000000000000000000000",
+      "answers": [
+        "113 °F (45 °C)"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726d0f1dd62a815002e9124",
+      "title": "Queen_(band)",
+      "prediction": " the 20000000000000000000000000000000000000000000000000000000000000",
+      "answers": [
+        "Lambert"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f96f4f9b226e1400dd1443",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " The first of the 100100000010?\nWhat is the 2010s?\nWhat is the city's first of the city?\n\nWhat is the city's first of the city?\n\nIn the 1000001",
+      "answers": [
+        "Commissioner's Plan of 1811"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 8.333333333333332,
+      "precision": 5.0,
+      "recall": 25.0
+    },
+    {
+      "qid": "56f8ad589e9bad19000a02d4",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " the 2010s in the 2001?\nWhat is the first of the city in the 2019?\nWhat is the first of the 2001900000000000000000000",
+      "answers": [
+        "Avenue D"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572658de708984140094c342",
+      "title": "Napoleon",
+      "prediction": " the 19th century, what year was the first of the 1th century?\nWhat is the name of the first of the United States?\nWhat is the first of the first of the 1th century?\nWhat is the first of the first year?\n\nWhat is the first of",
+      "answers": [
+        "the Thermidorian Reaction"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570e8afb0dc6ce19002050e7",
+      "title": "Melbourne",
+      "prediction": " the name of the United9th century?\nWhat is the 1910s?\nWhat is the name of the largest of 1910s?\n\nWhat is the name of the torch's first of the city?\n\n\n\n\n\n\n\n\nIn the city is",
+      "answers": [
+        "metropolitan area (particularly in areas of urban sprawl)"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 12.121212121212121,
+      "precision": 8.0,
+      "recall": 25.0
+    },
+    {
+      "qid": "5730376e04bcaa1900d77397",
+      "title": "British_Isles",
+      "prediction": " what is the first of the 19th century?\nWhat is the name of the United States, what is the first of the city?\nWhat is the name of the first of the world?\n\nWhat is the 19th century?\n\nWhat is the name of the first of the",
+      "answers": [
+        "European Union (EU)"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56e035be7aa994140058e386",
+      "title": "Comics",
+      "prediction": " what is the the the the 19th century?\nWhat is the 1919 what is the 1919?\nWhat is the 1919, what is the first of the 19th century, and the 1900s, and 1",
+      "answers": [
+        "manga"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56e0a6c4231d4119001ac336",
+      "title": "Russian_Soviet_Federative_Socialist_Republic",
+      "prediction": " the first of the 1919?\nWhat is the name of the New York City?\nWhat is the name of the 1919, what year was the first of the United States, the city's first of the United States, and the city. The city is the first of the",
+      "answers": [
+        "Yeltsin"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56dde22166d3e219004dad92",
+      "title": "Canadian_Armed_Forces",
+      "prediction": " the 1910s in the 19th century?\nWhat is the 1910s?\nWhat is the name of the first of the 19th century?\n\n\nWhat is the name of the 19190s?\nWhat is the ",
+      "answers": [
+        "the security of Europe"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 8.0,
+      "precision": 4.545454545454546,
+      "recall": 33.33333333333333
+    },
+    {
+      "qid": "56f9551e9e9bad19000a0831",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " the 1999, what year was the first of the 1910?\nWhat is the 19190, the 1970, the first of the 20000000000193, the 1919",
+      "answers": [
+        "three"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57262af9ec44d21400f3db85",
+      "title": "Korean_War",
+      "prediction": " the 20000000000019333?\nWhat is the 2019, what year was the first of the 2001 century, the 200193, the 200193. The ",
+      "answers": [
+        "North Korea"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56deea68c65bf219000b3e25",
+      "title": "Canadian_Armed_Forces",
+      "prediction": " the first of the first of the first of the city?\nWhat is the name of the city's first of the world?\nWhat is the most the 1001, the 1010s, the 1000000000000000",
+      "answers": [
+        "NATO exercises"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572c84d4dfb02c14005c6b91",
+      "title": "Tennessee",
+      "prediction": " the 1910s of the 1910s?\nWhat is the most of the 1900s?\nWhat is the 1th.S.S.S.S.S.S.S.S.S.S.S.S.S.",
+      "answers": [
+        "National Baptist Convention"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726801fdd62a815002e875c",
+      "title": "Queen_(band)",
+      "prediction": " The first of the United States, what is the most of the 19th century?\nWhat is the 19th century, what is the 19th century?\nWhat is the name of the first of the United States, the first of the 19th century, the 1",
+      "answers": [
+        "Trident Studios"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57303660947a6a140053d2ab",
+      "title": "Iran",
+      "prediction": " the most of the 19th century?\nWhat is the name of the 19th century, what was the first of the 1th century BC?\nWhat is the first of the first of the 19th century?\nWhat is the 19th century, the 1",
+      "answers": [
+        "since the 19th century"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 12.121212121212121,
+      "precision": 6.666666666666667,
+      "recall": 66.66666666666666
+    },
+    {
+      "qid": "56e0a1517aa994140058e66b",
+      "title": "Russian_Soviet_Federative_Socialist_Republic",
+      "prediction": " the 1919?\nWhat is the 1919, what year was the 19190s?\nWhat is the first of the population of the 19th century?\n\nIn the 19th century, the 1970s, the",
+      "answers": [
+        "the Second Congress of Soviets of the USSR"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 15.384615384615385,
+      "precision": 10.0,
+      "recall": 33.33333333333333
+    },
+    {
+      "qid": "570b4b85ec8fbc190045b96a",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " the first of the United States, what is the first of the 19th century?\nWhat is the most of the 19th century?\nWhat is the name of the 19th century, which was the 19th century, and the first of the 19th century",
+      "answers": [
+        "100 hours"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f85140a6d7ea1400e17556",
+      "title": "Szlachta",
+      "prediction": " the most of the 19th century?\nWhat is the most of the 10th century, what is the 19th century.\nWhat is the name of the first of the 1th century?\nWhat is the first of the 19th century, the 19",
+      "answers": [
+        "not hereditary"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f73b54aef2371900625a26",
+      "title": "Slavs",
+      "prediction": " the 2010s in the 1919?\nWhat is the 19190s?\nWhat is the 2001, 2001,0000000000000000193, ",
+      "answers": [
+        "2003–2006"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57320e760fdd8d15006c6723",
+      "title": "Bird",
+      "prediction": " Whitehead is a 10th century?\nWhat is the name of the first of the first of the first of the 1th century?\nWhat is the first of the first of the first of the first of the first of the first of the first of the first of the world. The 1th",
+      "answers": [
+        "camouflaged eggs"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f7488caef2371900625ab1",
+      "title": "Slavs",
+      "prediction": " Kany, what is the first of the city?\nWhat is the name of the first of the 10th century?\nWhat is the name of the New\nWhat is the New Haven's first the first of the city is the city in the city, and the city's \"The first of the",
+      "answers": [
+        "Romania"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572803c04b864d190016422e",
+      "title": "Royal_assent",
+      "prediction": " the most of the United States, what is the most of the 19th century?\nWhat is the most of the 1900s?\nWhat is the 19th century?\nWhat is the most of the 1900s?\nWhat is the name of the",
+      "answers": [
+        "House of Lords"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 6.451612903225806,
+      "precision": 3.571428571428571,
+      "recall": 33.33333333333333
+    },
+    {
+      "qid": "5726eeeddd62a815002e9594",
+      "title": "Napoleon",
+      "prediction": " the first of the first of the 19th century?\nWhat is the name of the 19th century, what is the first of the United States?\nWhat is the name of the first of the first of the world?\n\nWhat is the name of the 1990s",
+      "answers": [
+        "Napoleon"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726b67f708984140094cea4",
+      "title": "Raleigh,_North_Carolina",
+      "prediction": " the 20190s?\nWhat is the 20190000000000000000000000000000019333, 200193.S.S",
+      "answers": [
+        "married couples living together"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56dde8e466d3e219004dade1",
+      "title": "Canadian_Armed_Forces",
+      "prediction": " the most the 19th century?\nWhat is the name of the first of the 19th century?\nWhat is the name of the United States, what year was the 19190s in the United States.S.S.S.S.S.S.S",
+      "answers": [
+        "the strategic bombing of German cities"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 6.896551724137931,
+      "precision": 4.166666666666666,
+      "recall": 20.0
+    },
+    {
+      "qid": "5730396404bcaa1900d773bd",
+      "title": "Tucson,_Arizona",
+      "prediction": " the 1th century is the 1th century?\nWhat is the first of the 1th century?\nWhat is the 1000s?\nWhat is the 2010000001, the 10000000000",
+      "answers": [
+        "Alice Springs"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726c9c0f1498d1400e8eb38",
+      "title": "Botany",
+      "prediction": " the 19th century?\nWhat is the most of the 1000s?\nWhat is the 1900s?\nWhat is the 2001, what year is the 2001?\nWhat is the 1900s in the",
+      "answers": [
+        "edaphic (soil) and climatic factors"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f9429c9b226e1400dd12dc",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " what is the first of the 19th century?\nWhat is the 1900, what is the 1900s?\nWhat is the 2001, the 1900.S.S.S.S.S.S.S.S",
+      "answers": [
+        "35th Street"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f7e518aef2371900625c4f",
+      "title": "Szlachta",
+      "prediction": " what is the first of the 19th century?\nWhat is the first of the 19th century, the first of the 19th century, the 19th century, and the first of the 19th century, and the 19th century, and 1",
+      "answers": [
+        "grόd"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570b5c156b8089140040f8c2",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " the first of the 19th century?\nWhat is the first of the 19th century?\nWhat is the name of the 19190s?\nWhat is the 19th century, what year was the 19th century. The 1919",
+      "answers": [
+        "doughboys"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572ee375dfa6aa1500f8d499",
+      "title": "Modern_history",
+      "prediction": " the 19th century, the 19th century?\nWhat is the 19th century, what year was the first of the 19th century, the 19th century,000000013333, the 19th century,",
+      "answers": [
+        "Chinese dynasties and Japanese shogunates"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570d3a4ab3d812140066d588",
+      "title": "General_Electric",
+      "prediction": " what year did the 19th century?\nWhat is the 1900s?\nWhat is the 19th century, what year was the first of the 1900s?\n\nWhat is the 19190s of the 19th century",
+      "answers": [
+        "Lexington Avenue"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572f8493a23a5019007fc6c9",
+      "title": "Modern_history",
+      "prediction": " the first of the United States, what is the most of the 19th century?\nWhat is the 19th century, what is the 19th century?\n\nWhat is the first of the first of the 19th century?\nWhat is the first of the 1",
+      "answers": [
+        "virtually every country"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570d2a80b3d812140066d4d3",
+      "title": "General_Electric",
+      "prediction": " the most of the 1910s?\nWhat is the 1919, what is the 1919?\nWhat is the 1919, what is the 1919?\n\nWhat is the 1919, the 19",
+      "answers": [
+        "Schenectady"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572f21aea23a5019007fc4ac",
+      "title": "Modern_history",
+      "prediction": " what is the name of the United States?\nWhat is the name of the first of the United States?\nWhat is the name of the city?\nWhat is the name of the 19th century?\n\n\nWhat is the name of the first of the world?\n\nIn the 1",
+      "answers": [
+        "Spring of Nations or the Year of Revolution"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 9.75609756097561,
+      "precision": 5.88235294117647,
+      "recall": 28.57142857142857
+    },
+    {
+      "qid": "570fd09a80d9841400ab36a7",
+      "title": "Dell",
+      "prediction": " the first of the 19th century?\nWhat is the first of the 19th century, what is the first of the first of the 1970s in the 19th century. The 1970s, the 19th century, the 1",
+      "answers": [
+        "2003"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f977969e9bad19000a0976",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " the Marshall's 19191?\nWhat is the name of the 19191?\nWhat is the New York City of the 19190s?\nWhat is the name of the city's first of the 1910s of the 19",
+      "answers": [
+        "Hudson Heights"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572786705951b619008f8c5a",
+      "title": "Alsace",
+      "prediction": " The first of the city's first of the United States?\nWhat is the name of the city?\nWhat is the name of the first year?\nWhat is the name of the 1999, the city's first of the 1990s, the first of the first time,",
+      "answers": [
+        "Martin Bucer"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572ff0a2947a6a140053ce37",
+      "title": "Iran",
+      "prediction": " the first of the 19th century?\nWhat is the name of the 19th century?\nWhat is the first of the 1910s?\nWhat is the name of the first of the world?\n\n\n\n\n\n\n\n\nIn the 19th",
+      "answers": [
+        "natural gas"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5731e92f0fdd8d15006c6641",
+      "title": "Economy_of_Greece",
+      "prediction": " what is the first of the 19th century?\nWhat is the 19th century?\nWhat is the 19th century?\nWhat is the 20190s in the 19th century, the 2000s of the 19th",
+      "answers": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57264781f1498d1400e8daf9",
+      "title": "Poultry",
+      "prediction": " the first of the first of the world?\nWhat is the most of the 19th century?\nWhat is the first of the first of the first of the first of the first of the first of the 19th century?\nWhat is the first of the first of the 19th",
+      "answers": [
+        "Despite their early domestication, geese have never gained the commercial importance of chickens and ducks."
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 4.166666666666666,
+      "precision": 2.941176470588235,
+      "recall": 7.142857142857142
+    },
+    {
+      "qid": "572bd14c34ae481900deaf17",
+      "title": "Tennessee",
+      "prediction": " the city is the city's first of the city?\nWhat is the name of the 19th century, what was the 1910s?\nWhat is the 19th century, what year was the first of the United States?\n\nIn 1919, the",
+      "answers": [
+        "June 1, 1796"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f73b54aef2371900625a23",
+      "title": "Slavs",
+      "prediction": " the first of the 19100s?\nWhat is the 20190s?\nWhat is the 19190000000000000000000000000193319",
+      "answers": [
+        "1939–1945"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56e7960900c9c71400d7730f",
+      "title": "University_of_Kansas",
+      "prediction": " the 1919, what year was the 19th century?\nWhat is the 19th century?\nWhat is the 19th century?\nWhat is the 1919, what first of the 19th century, the first of the 19",
+      "answers": [
+        "1965"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f8ba5a9b226e1400dd0ebb",
+      "title": "Gene",
+      "prediction": " what is the 2001, what is a 2001?\nWhat is the 2010s?\nWhat is the first of the first of 2010s?\nWhat is the 2010s in the 2010s,",
+      "answers": [
+        "two steps are required"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f7f437aef2371900625cd0",
+      "title": "Szlachta",
+      "prediction": " what is the first of the 1th century?\nWhat is the name of the first of the 19th century?\nWhat is the first of the 19th century?\nWhat is the first of the 19th century, the 19th century, the 1th",
+      "answers": [
+        "możni"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726ac12708984140094cd77",
+      "title": "Somerset",
+      "prediction": "010,0001, what is the 19th century?\nWhat is the most of the 19th century?\nWhat is the name of the city's first of the city?\nWhat is the name of the United9th century?\n\nWhat is the first of",
+      "answers": [
+        "The ceremonial county of Somerset consists of a two-tier non-metropolitan county"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 10.526315789473683,
+      "precision": 6.896551724137931,
+      "recall": 22.22222222222222
+    },
+    {
+      "qid": "573416fcd058e614000b691a",
+      "title": "Richmond,_Virginia",
+      "prediction": " the first of the 1th century?\nWhat is the first the 1th century?\nWhat is the 1010s?\nWhat is the 1010s?\n\nWhat is the 1010s?\n\nWhat is the 1010",
+      "answers": [
+        "west"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57345714acc1501500babe18",
+      "title": "Richmond,_Virginia",
+      "prediction": " the city is the torch's first?\nWhat is the most of the city?\nWhat is the name of the 19190000000, the city was the largest of the city. The 1900, the city was the city in the city, which was",
+      "answers": [
+        "120,000"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57343917d058e614000b6b4c",
+      "title": "Tucson,_Arizona",
+      "prediction": " the name of the United9th century, what is the 19th century?\nWhat is the first of the 1000s?\nWhat is the name of the 19th century, the 19th century, the 19th century, and the 19",
+      "answers": [
+        "Edward Abbey, Erskine Caldwell, Barbara Kingsolver and David Foster Wallace"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 5.714285714285714,
+      "precision": 4.0,
+      "recall": 10.0
+    },
+    {
+      "qid": "570c329dec8fbc190045bd82",
+      "title": "Federal_Bureau_of_Investigation",
+      "prediction": " the city is the city's first of the 19190?\nWhat is the name of the 191900001000000193, the first of the city, and the first of the city. The city is the city's first of",
+      "answers": [
+        "Pedro Albizu Campos"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572f3211b2c2fd1400567f6e",
+      "title": "Modern_history",
+      "prediction": " the first of the 19th century?\nWhat is the 1919, what year was the 1900s?\nWhat is the name of the 19th century?\nWhat is the name of the city's first of the 1900s?\n",
+      "answers": [
+        "Allies restored the Bourbon Dynasty to the French throne."
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "573243d40fdd8d15006c68a7",
+      "title": "Armenians",
+      "prediction": " the 19191, what is the first of the 19190s?\nWhat is the first of the 1919 what is the 1979?\nWhat is the 1919 of the 1919?\nWhat is the",
+      "answers": [
+        "Seljuk"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56de8542cffd8e1900b4b9da",
+      "title": "Warsaw_Pact",
+      "prediction": " the Sjing's first the 19th century?\nWhat is the most of the 1919 what year?\nWhat is the most of the 19190s?\nWhat is the 1919, what year was the first of the 19th century",
+      "answers": [
+        "Western Europe"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5728230b4b864d1900164542",
+      "title": "John_von_Neumann",
+      "prediction": " the 1919000191919193?\nWhat is the 19th century?\nWhat is the first of the first of the 1919?\n\nWhat is the 19th century, the 19th century, the",
+      "answers": [
+        "Hilbert's fifth problem in the case of compact groups"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 7.6923076923076925,
+      "precision": 5.555555555555555,
+      "recall": 12.5
+    },
+    {
+      "qid": "56e02a437aa994140058e2dd",
+      "title": "Comics",
+      "prediction": " the first of the 19th century?\nWhat is the 1910s?\nWhat is the first of 19190s?\nWhat is the first of the first of the United States, what year was the 19th century. The 19th century",
+      "answers": [
+        "1980s"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726f6845951b619008f837f",
+      "title": "Napoleon",
+      "prediction": " the most of the first of the United States, what is the first of the United States?\nWhat is the name of the United States, what is the first of the United States?\n\nWhat is the name of the first of the world?\n\n\nWhat is the name of the first of the world",
+      "answers": [
+        "the Bourbon regime"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56ddf73e4396321400ee2523",
+      "title": "Institute_of_technology",
+      "prediction": " the first of the 19th century?\nWhat is the New York City of the 1919?\nWhat is the name of the city's first of the United States?\nWhat is the first of the 19th century, what was the first of the 1910",
+      "answers": [
+        "Saxony"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56ddfe9d4396321400ee2539",
+      "title": "Institute_of_technology",
+      "prediction": " what is the first of the 1th century?\nWhat is the name of the 1910s?\nWhat is the 1910s?\n\nWhat is the first of the first of the United States, which was the first of the United States, and the first of the",
+      "answers": [
+        "three"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f8b9549e9bad19000a03b7",
+      "title": "Gene",
+      "prediction": " Whitehead is the first of the 19th century?\nWhat is the most of the 19th century?\nWhat is the 19th century?\nWhat is the first of the 1910s?\nWhat is the 19th century?\n\nWhat is the",
+      "answers": [
+        "their specific DNA loci"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5734596aacc1501500babe2d",
+      "title": "Richmond,_Virginia",
+      "prediction": " the 2010s of the 20190s?\nWhat is the 2019, what year was the 20190s of the city's population. The population is the first of the 1900s of the city. The population is",
+      "answers": [
+        "Maggie L. Walker"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57278e565951b619008f8d76",
+      "title": "Botany",
+      "prediction": " The first of the 19th century?\nWhat is the most of the 19th century, what is the first of the 19th century?\nWhat is the first of the first of the 19th century?\nWhat is the first of the first of the 19",
+      "answers": [
+        "pad-like structures"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f8d9269e9bad19000a05f4",
+      "title": "Gene",
+      "prediction": " what is the first of the 19th century?\nWhat is the most of the 19th century, what is the first of the 19th century. The first of the first of the first of the first of the 19th century, and the 19th century,",
+      "answers": [
+        "paralogs"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57269a18dd62a815002e8aca",
+      "title": "Napoleon",
+      "prediction": " what year did the first of the 19th century?\nWhat is the 19th century?\nWhat is the 1900s?\nWhat is the name of the 19th century, the first of the 1910s, the first of the United9",
+      "answers": [
+        "Queen Louise"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57269fa7708984140094cc09",
+      "title": "Napoleon",
+      "prediction": " the 1900s?\nWhat is the most of the 1000s?\nWhat is the 1000s?\nWhat is the 1900s?\n\nWhat is the 2001, the 1900000",
+      "answers": [
+        "Tilsit"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572f87ec947a6a140053ca2d",
+      "title": "Modern_history",
+      "prediction": " the most of the 19th century?\nWhat is the name of the United States, what is the first of the 1000s?\nWhat is the name of the 19th century, what year was the first of the 19th century, and the 19",
+      "answers": [
+        "bellicosity of Nazi Germany, Imperial Japan, the Soviet Union, and Mussolini's Italy, and by the non-participation of the United States"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 21.27659574468085,
+      "precision": 16.666666666666664,
+      "recall": 29.411764705882355
+    },
+    {
+      "qid": "57345a6cacc1501500babe41",
+      "title": "Richmond,_Virginia",
+      "prediction": " the 20190s?\nWhat is the name of the population of the population?\nWhat is the first of the 1900s?\nWhat is the 20190s?\nWhat is the 2010s?\n\nWhat is the ",
+      "answers": [
+        "nine"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57320cb40fdd8d15006c671b",
+      "title": "Bird",
+      "prediction": " which was the most a \"the first?\nWhat is the name of the most of the United States, what is the first of the first of the United States, and the first of the most of the 19th century.\nWhat is the 1919 in the 1910",
+      "answers": [
+        "Females"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57262d6838643c19005ad2a7",
+      "title": "Korean_War",
+      "prediction": " the first of the United States, what is the first of the United States?\nWhat is the name of the first of the 19th century?\nWhat is the name of the first of the 19th century?\n\nWhat is the 1910s in the 19",
+      "answers": [
+        "North Korean government"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57281be43acd2414000df4b7",
+      "title": "St._John%27s,_Newfoundland_and_Labrador",
+      "prediction": " the 19th century, what year was the 1910s?\nWhat is the name of the 1910s?\nWhat is the name of the first of the city?\n\nIn the city is the 200000000000",
+      "answers": [
+        "heritage regulations"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570b53996b8089140040f882",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " The first of the 19th century?\nWhat is the first of the 19th century?\nWhat is the first of the first of the first of the 1919?\nWhat is the 19th century, what is the 19th century, the 1",
+      "answers": [
+        "to demonstrate the Navy's capability to extend to the global theater"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56df5ac48bc80c19004e4b0b",
+      "title": "Russian_Soviet_Federative_Socialist_Republic",
+      "prediction": " the first of the 1919?\nWhat is the the 1919, what was the 19th century?\nWhat is the name of the first of the first of the 19th century?\n\nWhat is the 1919, what was the first",
+      "answers": [
+        "Joseph Stalin"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570c30996b8089140040fbf0",
+      "title": "Federal_Bureau_of_Investigation",
+      "prediction": " the first of the 19th century?\nWhat is the 19th century?\nWhat is the 2010s?\nWhat is the 1910s?\n\nWhat is the 1000s in the 1000s in the ",
+      "answers": [
+        "RICO"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5728253a2ca10214002d9ef5",
+      "title": "Brigham_Young_University",
+      "prediction": " the city is the city in the city?\nWhat is the name of the city?\nWhat is the name of the 19th century?\nWhat is the 1990s?\n\nIn the city is the 19190s of the city, the 19",
+      "answers": [
+        "11"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f8dbb99e9bad19000a0607",
+      "title": "Gene",
+      "prediction": " Whitehead's first of the most of the first of the 19th century?\nWhat is the most important to the 1919, the 19th century, the first of the first of the first of the first of the same time. The first important of the first of the 1",
+      "answers": [
+        "prokaryotes"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572f6ea004bcaa1900d7694b",
+      "title": "Modern_history",
+      "prediction": " the first of the 1910?\nWhat is the name of the city?\nWhat is the name of the city?\nWhat is the name of the 19th century, the city was the city of the 1910s. The first of the 19th century",
+      "answers": [
+        "a red faction revolution"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572812962ca10214002d9d42",
+      "title": "St._John%27s,_Newfoundland_and_Labrador",
+      "prediction": " the first year is the first of the 19th century?\nWhat is the first of the 19th century?\nWhat is the 19th century?\nWhat is the 1970s?\n\nWhat is the 1919, the 197",
+      "answers": [
+        "replica Vickers Vimy"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56e79cf000c9c71400d773b6",
+      "title": "University_of_Kansas",
+      "prediction": " the 1999, what is the 1999?\nWhat is the 1999, what is the first of the 1999, the first of the 199000000000000000000",
+      "answers": [
+        "5"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56e0a5b6231d4119001ac323",
+      "title": "Russian_Soviet_Federative_Socialist_Republic",
+      "prediction": " The first of the 19th century?\nWhat is the name of the 19th century?\nWhat is the first of the United9th century, the 19th century, the 19th century. The city was the first of the 19th century, the ",
+      "answers": [
+        "June 12, 1990"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57281c093acd2414000df4bd",
+      "title": "John_von_Neumann",
+      "prediction": " The first of the first time in the 19th century?\nWhat is the 19th century?\nWhat is the first of the 1919, the 1970s, the 1970s, and the 19th century. The first of",
+      "answers": [
+        "Kurt Gödel"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f93cda9e9bad19000a0817",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " the 19th century is the 20000000000000001300019000001. The population is the first of the city's 2001, 20010s, the city",
+      "answers": [
+        "Madison Square Park"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570c26b0ec8fbc190045bca9",
+      "title": "Federal_Bureau_of_Investigation",
+      "prediction": " the 2001?\nWhat is the name of the 2019000019?\nWhat is the name of the first of the 20000000000000000000000193.",
+      "answers": [
+        "FBI is primarily a domestic agency"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 11.11111111111111,
+      "precision": 7.6923076923076925,
+      "recall": 20.0
+    },
+    {
+      "qid": "573445d3879d6814001ca45b",
+      "title": "Richmond,_Virginia",
+      "prediction": " the first the first the most of the United States?\nWhat is the name of the 1919000190s?\nWhat is the name of the 1919000190s of the 19190s, the 19",
+      "answers": [
+        "neoclassical"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f8aaba9b226e1400dd0dae",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " what is the 19190s?\nWhat is the name of the 19190s?\nWhat is the 1919, what year was the 1910s?\n\nWhat is the first of the first time of the world?\n\nIn",
+      "answers": [
+        "East Houston Street"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5728ab684b864d1900164bf3",
+      "title": "Brigham_Young_University",
+      "prediction": " The first of the 19th century, what is the first of the 1970s?\nWhat is the name of the first of the first?\nWhat is the name of the 1919, what year was the first of the 1910s, the ",
+      "answers": [
+        "BYU Television International"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f7fd1faef2371900625d3a",
+      "title": "Szlachta",
+      "prediction": " the 19th century?\nWhat is the most of the 19th century?\nWhat is the name of the 19th century, what is the first of the 19th century, and the first of the 1919, the 1910s,",
+      "answers": [
+        "szlachta clan"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56de15cd4396321400ee25bf",
+      "title": "Institute_of_technology",
+      "prediction": " what year did the Marshall Islands?\nWhat is the name of the New York City?\nWhat is the name of the 1999, what was the first of the city.\nWhat is the name of the first of the United States, which was the city's \"The 1997",
+      "answers": [
+        "three"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56de05334396321400ee2552",
+      "title": "Iranian_languages",
+      "prediction": " the most of the 19th century?\nWhat is the name of the 19th century, the 1000s of the 19th century, the 19th century, the first of the 19000000000000",
+      "answers": [
+        "Eastern"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f96f4f9b226e1400dd1444",
+      "title": "List_of_numbered_streets_in_Manhattan",
+      "prediction": " the city is the city's first of the 1000?\nWhat is the city's first of the city?\nWhat is the city's first of the city?\n\nWhat is the city's first of the city?\n\n\nIn the 1000s in the 1",
+      "answers": [
+        "Washington Heights"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5727a7132ca10214002d92f0",
+      "title": "Alsace",
+      "prediction": " the first of the 19th century?\nWhat is the name of the 1919?\nWhat is the 1910s?\nWhat is the 19th century?\nWhat is the name of the first of 1919, the first of the first",
+      "answers": [
+        "1927"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "573438bbd058e614000b6b44",
+      "title": "Tucson,_Arizona",
+      "prediction": " the most of the 1th century?\nWhat is the most of the 19th century?\nWhat is the most of the 19th century?\nWhat is the first of the 1th century,0000001, the 1010s, and",
+      "answers": [
+        "Many Mouths One Stomach"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f7302e711bf01900a44a49",
+      "title": "Slavs",
+      "prediction": " the first of the 19th century?\nWhat is the 19th century?\nWhat is the 19th century?\nWhat is the first of the first of the 1th century?\n\nIn the first of the 19th century, the 19th century",
+      "answers": [
+        "The Nazi Hunger Plan and Generalplan Ost"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f7626aaef2371900625b85",
+      "title": "Slavs",
+      "prediction": " The first of the city is the first of the 19th century?\nWhat is the name for the first of the United9th century, the first of the United States, the first of the 19th century. The 19th.S.S.S.S.S.",
+      "answers": [
+        "southern Poland and northern Slovakia"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572f96ce947a6a140053ca92",
+      "title": "Modern_history",
+      "prediction": " the name of the most of the United States, what is the most of the city?\nWhat is the name of the most of the 19th century?\nWhat is the name of the 1919, the 19th century, the 1970s, the ",
+      "answers": [
+        "the People's Republic of China."
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 6.451612903225806,
+      "precision": 3.7037037037037033,
+      "recall": 25.0
+    },
+    {
+      "qid": "56df13b6c65bf219000b3f3c",
+      "title": "Warsaw_Pact",
+      "prediction": " the first of the first of the United9th century, the first of the 19th century, and the 19th century.\nWhat is the first of the 19th century, what year was the 19th century?\nWhat is the 19190s",
+      "answers": [
+        "Europe"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570b421bec8fbc190045b928",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " the 19th century, what year was the 2019?\nWhat is the first of the 2019, what year was the first of the 2001, the first of the 19th century, the city's first of the world. The 2",
+      "answers": [
+        "April 12, 1861"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726715df1498d1400e8dfd2",
+      "title": "Napoleon",
+      "prediction": " what is the first of the 19th century?\nWhat is the 19th century?\nWhat is the 1919, what is the first of the 1900s?\nWhat is the 20019, the 19th century, the",
+      "answers": [
+        "1,500"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726ec2bdd62a815002e955a",
+      "title": "Korean_War",
+      "prediction": " what is the first of the United States?\nWhat is the name of the United States?\nWhat is the name of the first of the United States?\nWhat is the name of the first of the United States?\n\nWhat is the name of the 19th century, the first of the ",
+      "answers": [
+        "Chinese troops"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "573423e9d058e614000b69de",
+      "title": "Tucson,_Arizona",
+      "prediction": " the 1th century?\nWhat is the first of the 10th century?\nWhat is the name of the 10001, what is the 10th century. The 1910, the 1910.S.S.S.S.",
+      "answers": [
+        "Fourth Avenue Shopping District"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572f78e104bcaa1900d769c9",
+      "title": "Modern_history",
+      "prediction": " what is the first of the 19th century?\nWhat is the name of the 19th century?\nWhat is the 19th century?\n\nWhat is the 1919, what year was the 19th century. The 1970s of",
+      "answers": [
+        "aid"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570b38466b8089140040f812",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " the most of the 1919?\nWhat is the 1919 in the 1919?\nWhat is the most of the 1900s?\nWhat is the 1919, what year was the 1910s in the ",
+      "answers": [
+        "Acadia"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726b0ca708984140094cdf4",
+      "title": "Napoleon",
+      "prediction": " The first of the 19th century?\nWhat is the the 1910s?\nWhat is the 1919, the 19th century, the 1919, the 1919000000000000",
+      "answers": [
+        "January 1810"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56de4d9ecffd8e1900b4b7e2",
+      "title": "Institute_of_technology",
+      "prediction": " the first of the 19th century?\nWhat is the first of the 19th century, what year was the first of the 19th century, and the 19th century, and 1970s, and 1970s, and 19",
+      "answers": [
+        "1735"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726884cf1498d1400e8e2f6",
+      "title": "Korean_War",
+      "prediction": " the 1919?\nWhat is the name of the first of the United States?\nWhat is the name of the first of the city?\nWhat is the name of the first of the city?\n\nIn the city is the 19th century, the 19190",
+      "answers": [
+        "Syngman Rhee"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570d35c7b3d812140066d55b",
+      "title": "General_Electric",
+      "prediction": " The 201919193?\nWhat is the 20192, what is the 2019?\nWhat is the 2019, the 20000000000000000000",
+      "answers": [
+        "biogas"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "573420364776f419006618df",
+      "title": "Tucson,_Arizona",
+      "prediction": " the 2019?\nWhat is the 2000000000001?\nWhat is the 2001, what year was the 20192?\nWhat is the first of the 2000s?\nWhat is",
+      "answers": [
+        "32nd largest"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f6e8fb3d8e2e1400e372b5",
+      "title": "Slavs",
+      "prediction": " what is the first of the 19th century?\nWhat is the name of the 19th century, the first of the 1900s of the United States, the 19th century. The 19th century, the 1900s, the first",
+      "answers": [
+        "They inhabit Central Europe, Eastern Europe, Southeast Europe, North Asia and Central Asia."
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f8b1989b226e1400dd0e28",
+      "title": "Gene",
+      "prediction": " Whitehead is the first of the 19th century?\nWhat is the 19190, the 19th century, and the 19th century, and the 19th century. The 1910, the 1910, the first of the",
+      "answers": [
+        "the DNA to loop"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572ca85f750c471900ed4cbe",
+      "title": "Tennessee",
+      "prediction": " what is the torch-to-pper?\nWhat is the name of the United\nWhat is the name of the United9th.S century is the first of the first of the United\nWhat is the name of the first of the United States, what is the 19th century, which was",
+      "answers": [
+        "Highway Patrol"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570b47b6ec8fbc190045b959",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " the 1919193?\nWhat is the 1919, what year was the first of the first of the 19th century. The 1970s of the first of the first of the 19th century. The 19191",
+      "answers": [
+        "the White House"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572678ca5951b619008f73ad",
+      "title": "Brigham_Young_University",
+      "prediction": " what is the 19th century?\nWhat is the 1010s?\nWhat is the 1010s?\nWhat is the 2010s?\n\nWhat is the 2000000000000000",
+      "answers": [
+        "29,672"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572971b83f37b319004783d9",
+      "title": "Renewable_energy_commercialization",
+      "prediction": " the first of the first of the 2000s?\nWhat is the 20000000000000000000001, the 2001–1930) to the 191900",
+      "answers": [
+        "Stern Review"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570e7c160b85d914000d7f41",
+      "title": "Melbourne",
+      "prediction": " the most of the 19th century?\nWhat is the name of the 19th century, what is the first of the 19100000000000000000000000000000, and",
+      "answers": [
+        "Melbourne"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572823673acd2414000df575",
+      "title": "Brigham_Young_University",
+      "prediction": " what is the first of the 1910s?\nWhat is the 1910s?\nWhat is the 2010s?\nWhat is the name of the 2000s?\nWhat is the 2000000000",
+      "answers": [
+        "the third largest"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "573115ade6313a140071cc12",
+      "title": "Bird",
+      "prediction": " the most of the 19th century?\nWhat is the name of the 199th century?\nWhat is the name of the 19th century, what is the first of the first of the 19th century. The first of the first of the first of the first of",
+      "answers": [
+        "enantiornithes"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f83269aef2371900625ef0",
+      "title": "Szlachta",
+      "prediction": " the most of the 19th century?\nWhat is the most of the 19th century?\nWhat is the 1919 what is the 19190?\n\n\nWhat is the 19190, the first of the 1919",
+      "answers": [
+        "often rivalled"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5728241e3acd2414000df58a",
+      "title": "John_von_Neumann",
+      "prediction": " The most of the 1th century?\nWhat is the most of the 19th century?\nWhat is the name of the 19th century?\nWhat is the name of the 19th century, the 1970s, the 19th century, the",
+      "answers": [
+        "study of rings of operators"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 13.333333333333334,
+      "precision": 8.0,
+      "recall": 40.0
+    },
+    {
+      "qid": "570b53996b8089140040f880",
+      "title": "Military_history_of_the_United_States",
+      "prediction": " did the first of the 19th century?\nWhat is the first of the 19th century?\nWhat is the first of the 19190s?\n\nWhat is the 19th century, what is the first of the 2000000",
+      "answers": [
+        "the Great White Fleet"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56de11834396321400ee25ae",
+      "title": "Institute_of_technology",
+      "prediction": " the most of the 19th century?\nWhat is the first of the 19th century, what is the first of the 1910s?\n\nWhat is the first of the 1910s?\n\nWhat is the 1000s?\n",
+      "answers": [
+        "1990s"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5730103fa23a5019007fcce3",
+      "title": "Tucson,_Arizona",
+      "prediction": " what is the first of the 1th century?\nWhat is the name of the 1000, what is the city's 1th century?\nWhat is the first 10th century?\nWhat is the name of the 1910, the 1000",
+      "answers": [
+        "Fourth Avenue Shopping District"
+      ],
+      "eos": false,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  ]
+}

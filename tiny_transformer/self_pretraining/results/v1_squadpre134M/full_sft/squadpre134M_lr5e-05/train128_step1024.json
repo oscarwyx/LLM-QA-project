@@ -1,0 +1,1674 @@
+{
+  "metrics": {
+    "em": 5.46875,
+    "f1": 7.20436030982906,
+    "n": 128,
+    "eos_count": 128
+  },
+  "predictions": [
+    {
+      "qid": "570e2f6e0b85d914000d7d1f",
+      "title": "Eritrea",
+      "prediction": " 1958",
+      "answers": [
+        "May 1936"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57278440708984140094dfce",
+      "title": "Textual_criticism",
+      "prediction": " 19th century",
+      "answers": [
+        "19th century"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "572808403acd2414000df2cf",
+      "title": "Pope_John_XXIII",
+      "prediction": " the 1th century",
+      "answers": [
+        "Pope Pius X"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5727692ef1498d1400e8f796",
+      "title": "Late_Middle_Ages",
+      "prediction": " 1919",
+      "answers": [
+        "ars antiqua"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572e877adfa6aa1500f8d0bc",
+      "title": "Steven_Spielberg",
+      "prediction": " more than 2000",
+      "answers": [
+        "dropped out of college"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57285ba53acd2414000df94a",
+      "title": "History_of_India",
+      "prediction": " the National Museum of the River",
+      "answers": [
+        "Persian Achaemenid Empire"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57280f04ff5b5019007d9c09",
+      "title": "London",
+      "prediction": " The National Archives",
+      "answers": [
+        "John Bright"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f8d6409e9bad19000a05be",
+      "title": "Southampton",
+      "prediction": " 2012",
+      "answers": [
+        "Hampshire County Council"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f902ac9e9bad19000a07c5",
+      "title": "Near_East",
+      "prediction": " 1110",
+      "answers": [
+        "U.S. Agency for International Development"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56d9e23ddc89441400fdb893",
+      "title": "Dog",
+      "prediction": " light",
+      "answers": [
+        "animal-assisted therapy"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572ca4e8dfb02c14005c6bd9",
+      "title": "Law_of_the_United_States",
+      "prediction": " the Constitution",
+      "answers": [
+        "the Constitution"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56e79a5837bdd419002c4205",
+      "title": "Nanjing",
+      "prediction": " the National Town",
+      "answers": [
+        "Anhui province"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "571b058d9499d21900609bd9",
+      "title": "Asphalt",
+      "prediction": " 1884",
+      "answers": [
+        "95%"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5727f9a14b864d190016410f",
+      "title": "Gramophone_record",
+      "prediction": " 1988",
+      "answers": [
+        "33 1⁄3 rpm"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56db290be7c41114004b4e61",
+      "title": "American_Idol",
+      "prediction": " the National Archives",
+      "answers": [
+        "Chris Medina"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572668e2708984140094c51a",
+      "title": "Madonna_(entertainer)",
+      "prediction": " not be able to be able to prevent the?",
+      "answers": [
+        "unable to sleep unless she was near him"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 12.5,
+      "precision": 12.5,
+      "recall": 12.5
+    },
+    {
+      "qid": "5726559af1498d1400e8dc4f",
+      "title": "Intellectual_property",
+      "prediction": " the original of the world's government",
+      "answers": [
+        "the printing press"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f8c6939e9bad19000a0490",
+      "title": "Brain",
+      "prediction": " neural organism",
+      "answers": [
+        "neural tube;"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 50.0,
+      "precision": 50.0,
+      "recall": 50.0
+    },
+    {
+      "qid": "570aa92c4103511400d598d6",
+      "title": "Federal_Aviation_Administration",
+      "prediction": " the 20th century",
+      "answers": [
+        "the flying public"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570c6526b3d812140066d1cf",
+      "title": "John,_King_of_England",
+      "prediction": " the National Party",
+      "answers": [
+        "King Philip II of France"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726e2c1dd62a815002e93e9",
+      "title": "Capacitor",
+      "prediction": " a second",
+      "answers": [
+        "stored on the glass"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57266b06dd62a815002e8441",
+      "title": "Marvel_Comics",
+      "prediction": " 1919",
+      "answers": [
+        "Marvel Mystery Comics"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726edf05951b619008f82a4",
+      "title": "Nigeria",
+      "prediction": " the 3th century",
+      "answers": [
+        "a tiny minority of adherents of Animism and other religions"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726243c89a1e219009ac2ea",
+      "title": "Mammal",
+      "prediction": " thei-rayed",
+      "answers": [
+        "therian mammals"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5727be66ff5b5019007d940d",
+      "title": "Cubism",
+      "prediction": " Tokugi",
+      "answers": [
+        "Gertrude Stein"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570cfa75fed7b91900d45b93",
+      "title": "Macintosh",
+      "prediction": " the system of the 1th century BC",
+      "answers": [
+        "iPhone and iPad"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57111370b654c5140001faf7",
+      "title": "Nintendo_Entertainment_System",
+      "prediction": " The top of the United States",
+      "answers": [
+        "It can't be beaten"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56e16796cd28a01900c67881",
+      "title": "Boston",
+      "prediction": " the 3th.7 million",
+      "answers": [
+        "third-best"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726dc09708984140094d3d6",
+      "title": "Predation",
+      "prediction": " a particular of the world",
+      "answers": [
+        "keystone species"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726806a5951b619008f74de",
+      "title": "East_India_Company",
+      "prediction": " 1888",
+      "answers": [
+        "East India Dock Company"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57325b800fdd8d15006c6a23",
+      "title": "The_Bronx",
+      "prediction": " 300–7300",
+      "answers": [
+        "35.4%"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56cebae8aab44d1400b8893e",
+      "title": "2008_Sichuan_earthquake",
+      "prediction": " 2009",
+      "answers": [
+        "seven"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56d525192593cc1400307ab5",
+      "title": "2008_Sichuan_earthquake",
+      "prediction": " the 19th century",
+      "answers": [
+        "tried to repair roads"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726c12a5951b619008f7d49",
+      "title": "Samoa",
+      "prediction": " in the world",
+      "answers": [
+        "noni"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57100e4da58dae1900cd682f",
+      "title": "Sexual_orientation",
+      "prediction": " a particular role in the 18th century",
+      "answers": [
+        "typically emerge between middle childhood and early adolescence"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5705f31875f01819005e77ba",
+      "title": "New_Delhi",
+      "prediction": " the National Party",
+      "answers": [
+        "compressed natural gas"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5727ec8b2ca10214002d99ca",
+      "title": "Tibet",
+      "prediction": " the National Museum of the 1th century",
+      "answers": [
+        "the Dalai Lama"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5728247c4b864d1900164574",
+      "title": "Annelid",
+      "prediction": " as a longer out of the filament",
+      "answers": [
+        "sexual reproduction"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56ccd9b562d2951400fa64d3",
+      "title": "Sino-Tibetan_relations_during_the_Ming_dynasty",
+      "prediction": " Duga",
+      "answers": [
+        "Tai Situ Changchub Gyaltsen"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57324b720fdd8d15006c6923",
+      "title": "Protestantism",
+      "prediction": " the original of the 19th century",
+      "answers": [
+        "Terry Virgo"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57061edc75f01819005e79b0",
+      "title": "MP3",
+      "prediction": " the same",
+      "answers": [
+        "Motorola 56000 DSP chips"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "571dea26b64a571400c71dfb",
+      "title": "Multiracial_American",
+      "prediction": " the original \"Preed\"",
+      "answers": [
+        "Congresswoman Diane Watson and Congressman Augustus Hawkins"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56d1ec45e7d4791d00902582",
+      "title": "Buddhism",
+      "prediction": " the Achaology",
+      "answers": [
+        "nirvana"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5733963c4776f41900660df8",
+      "title": "Genocide",
+      "prediction": " water",
+      "answers": [
+        "biological-physical"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f8ed819b226e1400dd11d0",
+      "title": "Near_East",
+      "prediction": " the 19th century",
+      "answers": [
+        "the 19th century"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "5728b5ba3acd2414000dfd29",
+      "title": "Estonia",
+      "prediction": " 2019",
+      "answers": [
+        "267 kilometers"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57270f6cf1498d1400e8f2e0",
+      "title": "Nutrition",
+      "prediction": " the Massic-th-g-",
+      "answers": [
+        "di-dèguè"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5706a32852bb891400689af8",
+      "title": "New_Delhi",
+      "prediction": " 1988",
+      "answers": [
+        "Vanu Bhuta"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56e78ed237bdd419002c4130",
+      "title": "Nanjing",
+      "prediction": " 1915",
+      "answers": [
+        "Jiangning"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5709867ced30961900e8427e",
+      "title": "England_national_football_team",
+      "prediction": " 1928",
+      "answers": [
+        "1923"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56d37e1f59d6e41400146532",
+      "title": "American_Idol",
+      "prediction": " 20, 2000",
+      "answers": [
+        "25"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56fae6fe8f12f31900630285",
+      "title": "Somalis",
+      "prediction": " 1988",
+      "answers": [
+        "1972"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56e7a08700c9c71400d77417",
+      "title": "Arena_Football_League",
+      "prediction": " 2000",
+      "answers": [
+        "2009"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57099bc1ed30961900e84370",
+      "title": "Race_and_ethnicity_in_the_United_States_Census",
+      "prediction": " 2000",
+      "answers": [
+        "2000"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "57341fc9d058e614000b6974",
+      "title": "Montana",
+      "prediction": " February 1,000",
+      "answers": [
+        "German"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56d2924159d6e414001460c2",
+      "title": "Buddhism",
+      "prediction": " the Massic",
+      "answers": [
+        "Theravadin"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572a67827a1753140016af12",
+      "title": "Diarrhea",
+      "prediction": " water",
+      "answers": [
+        "water contamination"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 66.66666666666666,
+      "precision": 100.0,
+      "recall": 50.0
+    },
+    {
+      "qid": "571de14eb64a571400c71dc7",
+      "title": "Multiracial_American",
+      "prediction": " the 20th century",
+      "answers": [
+        "less than 5%"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56d121d317492d1400aaba29",
+      "title": "To_Kill_a_Mockingbird",
+      "prediction": " the Supreme Court of the original century",
+      "answers": [
+        "Scout, Jem, and Dill"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56e06509231d4119001ac087",
+      "title": "Saint_Helena",
+      "prediction": " 1998",
+      "answers": [
+        "1989"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f9e5219e9bad19000a0b4c",
+      "title": "Wood",
+      "prediction": " 3, 2001",
+      "answers": [
+        "47%"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56d00c3f234ae51400d9c2d6",
+      "title": "New_York_City",
+      "prediction": " 2010",
+      "answers": [
+        "Catskill Mountains watershed"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5709fb5e4103511400d594cf",
+      "title": "Hanover",
+      "prediction": " 1933",
+      "answers": [
+        "1937"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f8f96c9e9bad19000a0795",
+      "title": "Near_East",
+      "prediction": " The United States",
+      "answers": [
+        "Bertram Lenox Simpson"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570a8f876d058f1900182fb0",
+      "title": "Everton_F.C.",
+      "prediction": " 1919",
+      "answers": [
+        "Everton de Viña del Mar"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570cba0cb3d812140066d25d",
+      "title": "Mary_(mother_of_Jesus)",
+      "prediction": " 1883",
+      "answers": [
+        "Byzantine Empire"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56cd73af62d2951400fa65c6",
+      "title": "IPod",
+      "prediction": " 2012",
+      "answers": [
+        "Mac computers"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f8c6e09b226e1400dd0fa6",
+      "title": "Southampton",
+      "prediction": " 11",
+      "answers": [
+        "11"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56de7ab54396321400ee294f",
+      "title": "Plymouth",
+      "prediction": " 1882",
+      "answers": [
+        "2"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56e758c700c9c71400d76fe6",
+      "title": "Paper",
+      "prediction": " specific energy",
+      "answers": [
+        "blotter sheet"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5725bc3d271a42140099d0de",
+      "title": "Dutch_language",
+      "prediction": " more much",
+      "answers": [
+        "subjunctive"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56d0bc8f234ae51400d9c430",
+      "title": "Buddhism",
+      "prediction": " the filament",
+      "answers": [
+        "the scheme of Twelve Nidānas"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57278a8b5951b619008f8cdb",
+      "title": "Crucifixion_of_Jesus",
+      "prediction": " a mum",
+      "answers": [
+        "a hypopodium"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5726859bf1498d1400e8e28f",
+      "title": "Greece",
+      "prediction": " la Lugi",
+      "answers": [
+        "laïkó"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57279206f1498d1400e8fc71",
+      "title": "On_the_Origin_of_Species",
+      "prediction": " to be able to be able to be able to prevent a particular spectrum of the infectious spectrum",
+      "answers": [
+        "\"species are only strongly marked and permanent varieties\""
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5727c20e2ca10214002d9586",
+      "title": "Detroit",
+      "prediction": " the 1th century",
+      "answers": [
+        "$600 million"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57324b00e99e3014001e6653",
+      "title": "Jehovah%27s_Witnesses",
+      "prediction": " the same \"archistic\"",
+      "answers": [
+        "ousted from heaven"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56e8ee3299e8941900975f0a",
+      "title": "Westminster_Abbey",
+      "prediction": " a second",
+      "answers": [
+        "master of the King's Works"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57096f48ed30961900e8411a",
+      "title": "Computer_security",
+      "prediction": " 1918",
+      "answers": [
+        "Computer security"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56e0ff55e3433e1400422a7c",
+      "title": "Space_Race",
+      "prediction": " 1910",
+      "answers": [
+        "October 11, 1968"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572c0039dfb02c14005c6b3d",
+      "title": "God",
+      "prediction": " al-Din",
+      "answers": [
+        "Deism"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572763db708984140094dce7",
+      "title": "Cotton",
+      "prediction": " a variety of the filament",
+      "answers": [
+        "more brilliant"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5731cf3d0fdd8d15006c6566",
+      "title": "Steven_Spielberg",
+      "prediction": " 1919",
+      "answers": [
+        "1938"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57109529a58dae1900cd6a71",
+      "title": "Age_of_Enlightenment",
+      "prediction": " the United States",
+      "answers": [
+        "labor"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "573215140fdd8d15006c6771",
+      "title": "Pacific_War",
+      "prediction": " New York City",
+      "answers": [
+        "South East Asia Command"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56f732a2711bf01900a44a5d",
+      "title": "Classical_music",
+      "prediction": " the Greek language",
+      "answers": [
+        "Brahms"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57335128d058e614000b584a",
+      "title": "Financial_crisis_of_2007%E2%80%9308",
+      "prediction": " 2000",
+      "answers": [
+        "AIG"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5725d375ec44d21400f3d645",
+      "title": "Montevideo",
+      "prediction": " 1839",
+      "answers": [
+        "1809"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5730b8f5396df919000962dc",
+      "title": "Sumer",
+      "prediction": " the MCC",
+      "answers": [
+        "expansive and sang with joy"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5728dc50ff5b5019007da864",
+      "title": "London",
+      "prediction": " a second",
+      "answers": [
+        "none"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5731b629b9d445190005e495",
+      "title": "YouTube",
+      "prediction": " 100–2000",
+      "answers": [
+        "Three"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5729353d3f37b31900478103",
+      "title": "States_of_Germany",
+      "prediction": " 15,000",
+      "answers": [
+        "12,141"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56dec7983277331400b4d72b",
+      "title": "Arnold_Schwarzenegger",
+      "prediction": " 1988",
+      "answers": [
+        "Los Angeles Times"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572621b6ec44d21400f3d94b",
+      "title": "Royal_Dutch_Shell",
+      "prediction": " Marvel",
+      "answers": [
+        "boycott Shell"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56fad3dc8f12f319006301cb",
+      "title": "Somalis",
+      "prediction": " 18th",
+      "answers": [
+        "literacy"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5733a4c54776f41900660f2f",
+      "title": "University_of_Notre_Dame",
+      "prediction": " 1883",
+      "answers": [
+        "six years"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572faff7b2c2fd1400568352",
+      "title": "Transistor",
+      "prediction": " to be able",
+      "answers": [
+        "to make the base conduct a specified current"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 22.22222222222222,
+      "precision": 33.33333333333333,
+      "recall": 16.666666666666664
+    },
+    {
+      "qid": "5707044d90286e26004fc7f6",
+      "title": "Letter_case",
+      "prediction": " 1,000",
+      "answers": [
+        "bicameral"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572b4999be1ee31400cb8302",
+      "title": "Zinc",
+      "prediction": " 30",
+      "answers": [
+        "30"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "57274c69f1498d1400e8f5ee",
+      "title": "Affirmative_action_in_the_United_States",
+      "prediction": " the Greek",
+      "answers": [
+        "white"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56de50ed4396321400ee27e5",
+      "title": "Southern_Europe",
+      "prediction": " New York",
+      "answers": [
+        "eastern Spain"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570c5532b3d812140066d129",
+      "title": "FC_Barcelona",
+      "prediction": " 50th",
+      "answers": [
+        "UEFA Super Cup"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56dff3097aa994140058e2af",
+      "title": "Pub",
+      "prediction": " New York",
+      "answers": [
+        "The Angel"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572756af708984140094dc68",
+      "title": "Cotton",
+      "prediction": " 1989",
+      "answers": [
+        "Boll Weevil Eradication Program"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57266a715951b619008f720f",
+      "title": "Florida",
+      "prediction": " 10",
+      "answers": [
+        "back to the original thirteen colonies."
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5730e860b54a4f140068ccda",
+      "title": "United_States_Air_Force",
+      "prediction": " 10",
+      "answers": [
+        "Department of Defense"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56bfafdba10cfb140055123d",
+      "title": "Beyoncé",
+      "prediction": " R. 2000",
+      "answers": [
+        "Vogue"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572aab9634ae481900deac10",
+      "title": "John_Kerry",
+      "prediction": " John Herzie",
+      "answers": [
+        "James Rassmann"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572903331d04691400778f6b",
+      "title": "Race_(human_categorization)",
+      "prediction": " the same",
+      "answers": [
+        "ethnographers"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56de73d0cffd8e1900b4b92f",
+      "title": "Heresy",
+      "prediction": " a particular-scale energy",
+      "answers": [
+        "active poses"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56cfedcd234ae51400d9c0e7",
+      "title": "New_York_City",
+      "prediction": " June 2012",
+      "answers": [
+        "June 24, 2011"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 40.0,
+      "precision": 50.0,
+      "recall": 33.33333333333333
+    },
+    {
+      "qid": "57257f9969ff041400e58e13",
+      "title": "Queen_Victoria",
+      "prediction": " not be as a series of the United States",
+      "answers": [
+        "not guilty by reason of insanity"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 30.76923076923077,
+      "precision": 28.57142857142857,
+      "recall": 33.33333333333333
+    },
+    {
+      "qid": "57313a81a5e9cc1400cdbd58",
+      "title": "Mosaic",
+      "prediction": " 1919",
+      "answers": [
+        "Pebble mosaics"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "571a72404faf5e1900b8a9ac",
+      "title": "Ashkenazi_Jews",
+      "prediction": " the original hemisphere",
+      "answers": [
+        "increased with every outbreak of antisemitism"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572688eadd62a815002e8874",
+      "title": "Dutch_language",
+      "prediction": " a maphyony of the 19th century BC",
+      "answers": [
+        "genitive"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57290af96aef0514001549e3",
+      "title": "Myanmar",
+      "prediction": " 181th century",
+      "answers": [
+        "A novitiation ceremony called shinbyu"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572f2d2ab2c2fd1400567f66",
+      "title": "Washington_University_in_St._Louis",
+      "prediction": " George Washington",
+      "answers": [
+        "George Washington"
+      ],
+      "eos": true,
+      "em": 100.0,
+      "f1": 100.0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    {
+      "qid": "56e43df08c00841900fbaf63",
+      "title": "Estonian_language",
+      "prediction": " Achaic",
+      "answers": [
+        "Aavikisms"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "570bf2846b8089140040faeb",
+      "title": "ASCII",
+      "prediction": " 15",
+      "answers": [
+        "Control-C"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "572eedffc246551400ce47bb",
+      "title": "51st_state",
+      "prediction": " the increase in the 19th century",
+      "answers": [
+        "their local or national culture has become too Americanized"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "571de257556973190063908a",
+      "title": "Multiracial_American",
+      "prediction": " a series of the world",
+      "answers": [
+        "in the city"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5732a189d6dcfa19001e8a47",
+      "title": "Geological_history_of_Earth",
+      "prediction": " the National Archives",
+      "answers": [
+        "raising eustatic sea levels"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "56d3733e59d6e41400146414",
+      "title": "American_Idol",
+      "prediction": " the Great Union",
+      "answers": [
+        "John Stevens"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57061a3352bb8914006898a6",
+      "title": "Immunology",
+      "prediction": " a particular role between incandescent organism",
+      "answers": [
+        "early physicians"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "57302da5b2c2fd1400568a0c",
+      "title": "Roman_Republic",
+      "prediction": " specific energy",
+      "answers": [
+        "light infantry"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5728e15c4b864d1900164ffc",
+      "title": "Apollo",
+      "prediction": " the National Sea",
+      "answers": [
+        "born in Lycia"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5733df4f4776f419006613db",
+      "title": "Anthropology",
+      "prediction": "",
+      "answers": [
+        "Cognitive"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "qid": "5725cd6a89a1e219009abef8",
+      "title": "Israel",
+      "prediction": " 1883",
+      "answers": [
+        "second"
+      ],
+      "eos": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  ]
+}
