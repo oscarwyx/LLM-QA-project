@@ -66,7 +66,17 @@ We compared original answer passages with the **same passages preceded by approx
 | DuoRC (200) | 7.00 → 0.75% | 47.50 → 40.50% | **−0.75 pp [−6.75, +5.25]** |
 | DROP (200) | 10.00 → 7.50% | 38.00 → 27.75% | **−7.75 pp [−14.25, −1.25]** |
 
-Stressed scores average the two distractor seeds. LoRA is more accurate in *every* shown condition. The SQuAD point estimate suggests a smaller LoRA EM drop, but its interval crosses zero; DuoRC is also inconclusive, and exploratory DROP points toward a larger LoRA drop. Base starts near the EM floor on OOD data, limiting how much it can decline. A fixed SQuAD example shows Base retaining the correct “1,000” within an overlong answer that fails strict EM, while another shows LoRA changing from the correct “3.55 inches” to “9.54 inches.” In a lexical audit of original-correct → stressed-wrong records, 129/218 Base and 36/160 LoRA losses retained a complete accepted-answer span; these are not manually verified semantic error categories. [Prediction-level data, analysis, and figures](../generalization/repro/README.md) support these results.
+![Exact match before and after irrelevant preceding context on three QA datasets](../generalization/repro/figures/search_winner_absolute_em.png)
+
+*Figure 6. Original and stressed EM. LoRA retains higher absolute accuracy in every dataset and condition; Base starts near the EM floor on DuoRC and DROP.*
+
+Stressed scores average the two distractor seeds. To compare robustness rather than final accuracy, we subtract each model's original EM from its stressed EM and then compare those paired changes.
+
+![Paired LoRA-minus-Base EM change with 95% cluster bootstrap intervals](../generalization/repro/figures/search_winner_paired_em_effects.png)
+
+*Figure 7. Difference in EM changes, with 95% article- or passage-cluster bootstrap intervals. Positive values favor LoRA. The SQuAD and DuoRC intervals cross zero; the exploratory DROP interval is below zero.*
+
+The SQuAD point estimate suggests a smaller LoRA EM drop, but its interval crosses zero; DuoRC is also inconclusive, and exploratory DROP points toward a larger LoRA drop. Base's low starting EM on the OOD samples limits how much it can decline. A fixed SQuAD example shows Base retaining the correct “1,000” within an overlong answer that fails strict EM, while another shows LoRA changing from the correct “3.55 inches” to “9.54 inches.” In a lexical audit of original-correct → stressed-wrong records, 129/218 Base and 36/160 LoRA losses retained a complete accepted-answer span; these are not manually verified semantic error categories. [Prediction-level data and analysis](../generalization/repro/README.md) support these results.
 
 ## Inference: can generation become faster without losing answer quality?
 
