@@ -2,8 +2,8 @@
   "schema_version": 1,
   "dataset": "MRQA 2019 SQuAD / SQuAD 1.1",
   "notes_zh": [
-    "MRQA URL 中的 release/v2 是 MRQA 发布版本，不是 SQuAD 2.0。",
-    "官方 SQuAD JSON 用于文章映射；实际问题、正文和参考答案使用 MRQA 原料。"
+    "release/v2 is the MRQA release version, not SQuAD 2.0.",
+    "Official SQuAD JSON maps articles; questions, passages, and references come from MRQA."
   ],
   "sources": {
     "squad_train": {

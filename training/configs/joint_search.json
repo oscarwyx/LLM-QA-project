@@ -45,5 +45,5 @@
     "optimizer_steps": 512,
     "adapter_sha256": "73096602099a143c4890e6e8ed2a3a483feb916974255c3726baaf4d98cf3e4b"
   },
-  "note_zh": "历史最优只用于说明来源。重新搜索以本次验证集结果选优，不强制选回历史参数。"
+  "note_zh": "The saved winner is a reference. Each new search selects by its own validation scores."
 }
