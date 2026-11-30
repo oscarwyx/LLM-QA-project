@@ -11,7 +11,8 @@ This course project studies a compact generative QA system under a compute budge
 
 ## Final submission
 
-- [Short research report](report/final_report.md) and [contribution statement](report/contribution_statement.md) (names left blank for the team).
+- [Start-here guide for the single ZIP hand-in](SUBMISSION_README.md).
+- [Short research report](report/final_report.md) and [contribution statement](report/contribution_statement.md) with team roles and names.
 - [Unified CPU Colab demo](https://colab.research.google.com/github/oscarwyx/LLM-QA-project/blob/main/project_demo.ipynb): displays and checks saved results across all four parts. It does not rerun training or the full GPU benchmarks.
 - [Short live generalization demo](https://colab.research.google.com/github/oscarwyx/LLM-QA-project/blob/main/generalization/notebooks/generalization_presentation_demo.ipynb): optional GPU generation of four answers from the current adapter. Run setup and model loading before speaking.
 - [Three generalization slides and speaker notes](generalization/presentation/overleaf/main.tex) and [notes](generalization/presentation/overleaf/speaker_notes.md).
