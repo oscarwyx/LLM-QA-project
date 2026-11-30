@@ -1,0 +1,65 @@
+{
+  "config": {
+    "additional_target_tokens": 80000000,
+    "batch_size": 32,
+    "lr": 0.0003,
+    "min_lr": 0.0001,
+    "warmup_steps": 200,
+    "weight_decay": 0.01,
+    "mixed_precision": "float16",
+    "seed": 6221,
+    "original_parameters": 4237568,
+    "parameters": 7385344,
+    "source_parent": "/content/tiny_qa_lora_runs/20261114_213300_story_language",
+    "source_parent_story_tokens": 60005283,
+    "initializer": "Copy old four layers; append four blocks with zero attention/MLP output projections.",
+    "reset_optimizer": true
+  },
+  "model": {
+    "block_size": 256,
+    "vocab_size": 4000,
+    "n_layer": 8,
+    "n_head": 4,
+    "n_embd": 256,
+    "dropout": 0.0,
+    "bias": false
+  },
+  "sources": [
+    {
+      "url": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/37346026e81060382814d5a773f3c34799e118e7/default/validation/0000.parquet",
+      "sha256": "33406a6206554cfc279c29c11f4df51528af487aa1a602b075566fc83c49dcab"
+    },
+    {
+      "url": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/37346026e81060382814d5a773f3c34799e118e7/default/train/0000.parquet",
+      "sha256": "77cf780cebe52b6e83e3a2ac84bc56d8059363113e41d17a023f1d8b2ed0fc0b"
+    }
+  ],
+  "revision": "37346026e81060382814d5a773f3c34799e118e7",
+  "unique_training_documents": 100000,
+  "unique_training_target_tokens": 21365341,
+  "tokenizer_sha256": "de48250e6fab80d4bbb97e50747ea3b1c2ecbc7eb12a368b78718579dd51915c",
+  "capacity_probe": {
+    "original_parameters": 4237568,
+    "expanded_parameters": 7385344,
+    "function_preserved": true,
+    "fp32_loss": 1.4768341779708862,
+    "fp16_loss": 1.4768342971801758,
+    "loss_error": 1.1920928955078125e-07,
+    "timing": [
+      {
+        "mixed_precision": false,
+        "seconds_per_forward_backward": 0.08101737953335639
+      },
+      {
+        "mixed_precision": true,
+        "seconds_per_forward_backward": 0.036600995799987386
+      }
+    ],
+    "no_optimizer_updates": true
+  },
+  "limitations": [
+    "Adds capacity, compute, new optimizer schedule and mixed precision together; not an isolated size ablation.",
+    "Same training stories; short-story fluency is not QA competence.",
+    "All final validation and generation use float32; manual coherence review required."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "config": {
+    "token_budget": 120000000,
+    "batch_size": 32,
+    "lr": 0.0002,
+    "min_lr": 5e-05,
+    "warmup_steps": 150,
+    "weight_decay": 0.01,
+    "seed": 7240,
+    "old_documents": 100000,
+    "training_documents": 300000,
+    "parent": "/content/tiny_qa_lora_runs/20261114_220014_story_capacity8",
+    "parent_stage_tokens": 80001605,
+    "parameters": 7385344,
+    "no_lora": true,
+    "attention_implementation": "sdpa",
+    "attention_probe": {
+      "max_logit_error": 5.173683166503906e-05,
+      "loss_error": 0.0,
+      "timings": [
+        {
+          "implementation": "course",
+          "seconds_per_forward_backward": 0.08593657337496552
+        },
+        {
+          "implementation": "sdpa",
+          "seconds_per_forward_backward": 0.05485058199997184
+        }
+      ],
+      "causal_prefix_invariant": true,
+      "no_optimizer_updates": true
+    }
+  },
+  "model": {
+    "block_size": 256,
+    "vocab_size": 4000,
+    "n_layer": 8,
+    "n_head": 4,
+    "n_embd": 256,
+    "dropout": 0.0,
+    "bias": false
+  },
+  "sources": [
+    {
+      "url": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/37346026e81060382814d5a773f3c34799e118e7/default/validation/0000.parquet",
+      "sha256": "33406a6206554cfc279c29c11f4df51528af487aa1a602b075566fc83c49dcab"
+    },
+    {
+      "url": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/37346026e81060382814d5a773f3c34799e118e7/default/train/0000.parquet",
+      "sha256": "77cf780cebe52b6e83e3a2ac84bc56d8059363113e41d17a023f1d8b2ed0fc0b"
+    },
+    {
+      "url": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/37346026e81060382814d5a773f3c34799e118e7/default/train/0000.parquet",
+      "sha256": "77cf780cebe52b6e83e3a2ac84bc56d8059363113e41d17a023f1d8b2ed0fc0b"
+    },
+    {
+      "url": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/37346026e81060382814d5a773f3c34799e118e7/default/train/0001.parquet",
+      "sha256": "e2f173a6dcc2b5895183e8ad376e115bd5c06764eb0cfc01ce1add156b2d017f"
+    }
+  ],
+  "revision": "37346026e81060382814d5a773f3c34799e118e7",
+  "unique_training_documents": 300000,
+  "unique_training_target_tokens": 64106532,
+  "limitations": [
+    "Adds distinct documents, compute and a new optimizer schedule; not an isolated data ablation.",
+    "Short-story continuation, not QA. Exact validation duplicates excluded; near duplicates not audited."
+  ]
+}

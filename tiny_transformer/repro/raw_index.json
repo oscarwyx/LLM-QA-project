@@ -233,5 +233,40 @@
     "original_workspace_path": "output/experiments/20261114_235827_story_depth16/history.json",
     "packaged_path": "repro/raw/20261114_235827_story_depth16/history.json",
     "sha256": "75bd11fbe685a90a93b954802368968cd4146826ec6419dda0d7aab6a21ada9a"
+  },
+  {
+    "original_workspace_path": "output/experiments/inspection_bundle_60m.json",
+    "packaged_path": "repro/raw/inspection_bundle_60m.json",
+    "sha256": "a935294da4742f90c8990e537b0a675c41d4ddc3504fc7a0e191423d71f688fa"
+  },
+  {
+    "original_workspace_path": "output/experiments/20261114_220014_story_capacity8/history.json",
+    "packaged_path": "repro/raw/20261114_220014_story_capacity8/history.json",
+    "sha256": "f84b6b4e057a11eba3a4c5a77d7df59fe949cb8db1f097916e7f3ba499387578"
+  },
+  {
+    "original_workspace_path": "output/experiments/20261114_220014_story_capacity8/manifest.json",
+    "packaged_path": "repro/raw/20261114_220014_story_capacity8/manifest.json",
+    "sha256": "d09d0a49330a3fa14d3a9362b7d1a8cf9333dee21047564f1c1855712aad384b"
+  },
+  {
+    "original_workspace_path": "output/experiments/20261114_222456_story_more_data/history.json",
+    "packaged_path": "repro/raw/20261114_222456_story_more_data/history.json",
+    "sha256": "e70c5278a8f3dccc83a82e05a50816f7c1a4c3a0d7dde4b6114f98b290f200aa"
+  },
+  {
+    "original_workspace_path": "output/experiments/20261114_222456_story_more_data/manifest.json",
+    "packaged_path": "repro/raw/20261114_222456_story_more_data/manifest.json",
+    "sha256": "9c216fde1d58fb0a3db2129be687554c638c83eb7b67c69022aa8ecfa3294e2e"
+  },
+  {
+    "original_workspace_path": "output/experiments/20261114_225616_story_consolidation/history.json",
+    "packaged_path": "repro/raw/20261114_225616_story_consolidation/history.json",
+    "sha256": "08b86c8c1d9aebd7f9b447ae45e75a2e397924f68f6c7070b0fdd7bc96cd13f5"
+  },
+  {
+    "original_workspace_path": "output/experiments/20261114_225616_story_consolidation/manifest.json",
+    "packaged_path": "repro/raw/20261114_225616_story_consolidation/manifest.json",
+    "sha256": "f9c20690ab235b6c8bd8f092e213bba3d5337d3b5b2dbfeb8723a9cf97318586"
   }
 ]

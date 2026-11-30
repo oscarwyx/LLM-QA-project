@@ -1,0 +1,50 @@
+{
+  "scope": "All recorded TinyStories stages leading to the 4.1 generation. Starts from an already WikiText-pretrained 4-layer model, not random initialization.",
+  "x_axis": "Cumulative target-token exposures on stories, including repeated corpus passes.",
+  "evaluation": "Token-weighted CE on fixed 128 training stories and 128 validation stories. Expansion appends training documents; no redefinition of story_dev or story_train[:128] in continuation scripts.",
+  "stages": [
+    {
+      "name": "Initial story training",
+      "layers": 4,
+      "documents": 100000,
+      "history": "repro/raw/inspection_bundle_60m.json",
+      "history_key": "history",
+      "manifest": "repro/raw/inspection_bundle_60m.json",
+      "manifest_key": "manifest"
+    },
+    {
+      "name": "Depth expansion",
+      "layers": 8,
+      "documents": 100000,
+      "history": "repro/raw/20261114_220014_story_capacity8/history.json",
+      "manifest": "repro/raw/20261114_220014_story_capacity8/manifest.json"
+    },
+    {
+      "name": "Expanded corpus",
+      "layers": 8,
+      "documents": 300000,
+      "history": "repro/raw/20261114_222456_story_more_data/history.json",
+      "manifest": "repro/raw/20261114_222456_story_more_data/manifest.json"
+    },
+    {
+      "name": "Further training",
+      "layers": 8,
+      "documents": 300000,
+      "history": "repro/raw/20261114_225616_story_consolidation/history.json",
+      "manifest": "repro/raw/20261114_225616_story_consolidation/manifest.json"
+    },
+    {
+      "name": "Final depth expansion",
+      "layers": 16,
+      "documents": 300000,
+      "history": "repro/raw/20261114_235827_story_depth16/history.json",
+      "manifest": "repro/raw/20261114_235827_story_depth16/manifest.json"
+    }
+  ],
+  "limitations": [
+    "Several settings changed sequentially; not a controlled single-factor experiment.",
+    "No earlier WikiText losses are spliced into the story loss series.",
+    "Within the first stage, the LR schedule restarted after approximately 20M tokens.",
+    "Adjacent stage boundaries are checked for CE agreement; shared boundary points are plotted once."
+  ]
+}
