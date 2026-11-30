@@ -1,0 +1,13 @@
+{
+  "device": "cuda",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "precision": "FP32 weights/moments + BF16 autocast",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.57.3",
+  "peft": "0.18.0",
+  "datasets": "4.8.5",
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "smoke": false,
+  "utc": "2026-11-30T02:45:08Z"
+}

@@ -1,0 +1,51 @@
+{
+  "spec": {
+    "id": "squadpre134M_lr5e-05",
+    "init": "squadpre134M",
+    "lr": 5e-05,
+    "loss_on": "answer"
+  },
+  "init_seed": null,
+  "init_parameter_sha256": "d7e7f08f969bb877fdf88c9b6deac87cebd86ccd5533c9c72e23050cde8849c3",
+  "sft": {
+    "epochs": 8,
+    "batch": 16,
+    "micro": 4,
+    "warmup_steps": 26,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "snapshots": [
+      0,
+      128,
+      256,
+      512,
+      1024
+    ]
+  },
+  "total_steps": 1024,
+  "data": {
+    "mode": "rebuild",
+    "qa_sha256": "fb857b1a5b97fb71a193203240fb876d7a9572a867d7a8d1d10aed4997848a1c",
+    "source": "rajpurkar/squad (Hugging Face)",
+    "dev": "128 recorded question IDs in recorded order; titles, answers and token counts verified",
+    "dev_source_splits": {
+      "train": 128
+    },
+    "train_selection_seed": 261126,
+    "train_length_cap": 199,
+    "train_articles": 384,
+    "train_counts": {
+      "questions": 2048,
+      "target_tokens": 11393,
+      "answer_tokens": 9345
+    },
+    "recorded_train_counts": {
+      "questions": 2048,
+      "target_tokens": 11407
+    },
+    "caveat": "Training questions are a new sample under the same rules, not the historical 2048. The sealed test articles of the original study are unknown, so this sample may include them; do not reuse it for a later sealed-test evaluation."
+  },
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "precision": "FP32 weights/moments + BF16 autocast",
+  "smoke": false
+}

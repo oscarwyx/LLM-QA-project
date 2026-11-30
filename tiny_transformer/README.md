@@ -2,12 +2,13 @@
 
 **Question:** How does pretraining affect post-training QA performance? Does the downstream gap reflect approximation, optimization, or generalization?
 
-This component contains completed experiments and a four-question presentation (~5 minutes):
+This component contains four main presentation sections and an additional zero-/self-pretraining experiment. The unified notebook includes the pretraining-method overview and detailed interpretation:
 
 1. A 13.68M TinyStories Transformer produces a recorded readable story continuation.
 2. Matched 135M bases receive the same rank-8 LoRA recipe: before → after validation F1 is **4.45 → 30.25** for our model and **7.32 → 64.49** for official SmolLM2 (three paired LoRA seeds after training).
 3. Pretraining-factor comparisons cover token budget, corpus reuse/coverage/domain, learning rate, architecture, capacity and formatting. The main six-checkpoint trajectory increases post-LoRA validation F1 **0.00 to 15.69** across **67.1M to 1,073.7M** processed tokens; earlier screens are shown with their separate protocols.
 4. **Approximation, optimization, or generalization?** Both models nearly fit the training set (**99.87/99.95** full-training F1), but validation differs (**34.97/67.03**): the remaining gap is in generalization.
+5. **Can the task's own text replace general pretraining?** Following Krishna et al. (ACL 2023), random init and a base pretrained only on SQuAD text (134M tokens) get the same full SFT and LoRA. Final validation F1 stays at **0.20–1.03** at every learning rate (official base **69.06**): self-pretraining closes **0%** of the gap, against about 78% in the paper. [Report](report/zero_and_self-pretraining_report.md).
 
 ## Presentation
 
@@ -15,7 +16,9 @@ This component contains completed experiments and a four-question presentation (
 - [Offline HTML presentation](presentation/pretraining_qa_4cells.html): open the downloaded file in a browser.
 - [Speaker notes](presentation/speaker_notes.txt): English narration with Chinese reminders.
 - [Short report section](report/pretraining_final_section.md).
-- [Unified team notebook](../project_demo.ipynb): this component replaces the former pending placeholder.
+- [Report: zero-pretraining and SQuAD self-pretraining](report/zero_and_self-pretraining_report.md).
+- [Unified team notebook](../project_demo.ipynb): current presentation, including the method overview and section 4.5.
+- [Unified HTML presentation](../project_demo.html): recorded plots and tables, ready to display.
 
 - [Original training code and configurations](training/README.md): code map for all four questions, runtime prerequisites, and source hashes.
 
