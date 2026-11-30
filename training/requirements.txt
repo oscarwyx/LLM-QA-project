@@ -1,4 +1,4 @@
-# Python 3.12；先按 README 安装 CUDA 版 PyTorch。
+# Python 3.12; install CUDA PyTorch as described in README.md.
 torch==2.7.1
 transformers==4.53.3
 tokenizers==0.21.4
