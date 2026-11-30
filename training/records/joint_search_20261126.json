@@ -1,7 +1,7 @@
 {
   "source_run": "20261126T223810_168521Z",
   "kind": "recorded_results_not_a_new_run",
-  "note_zh": "只保留 Baseline、Prompting、联合搜索赢家。原记录没有赢家的训练集生成 EM/F1；新 Notebook 另加该诊断。",
+  "note_zh": "Includes Baseline, Prompting, and the search winner. Winner train-set EM/F1 was not measured in this run; new runs add this diagnostic.",
   "published_adapter_sha256": "73096602099a143c4890e6e8ed2a3a483feb916974255c3726baaf4d98cf3e4b",
   "model": {
     "model_id": "Qwen/Qwen3-0.6B",
@@ -1902,7 +1902,7 @@
       "runtime.py": "f4adf3f907da82a5991f79b03f1cf011333975b50728e2ca7168b7436bf7c2f1"
     }
   },
-  "evidence_note_zh": "ZIP 保留原记录字节与来源路径；其中原机器的绝对路径仅是运行记录，不是本次 Notebook 的依赖。",
+  "evidence_note_zh": "The ZIP preserves original records. Source-machine paths document provenance and are not runtime dependencies.",
   "evidence_zip": {
     "path": "joint_search_20261126_evidence.zip",
     "sha256": "872cf09af273671e4326ed9f745d741b317b20372a7bee392403c30d16be3183",
