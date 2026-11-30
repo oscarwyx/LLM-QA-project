@@ -120,7 +120,47 @@ With caching and batch size 4, greedy decoding reached **78.44% EM / 87.19% F1**
 
 ## Tiny Transformer: what does pretraining contribute?
 
-As a separate learning exercise, the team trained a 13.68M-parameter TinyStories Transformer and recorded a readable continuation. The controlled QA comparison then used self-pretrained and official SmolLM2-135M bases with matched architecture/tokenizer and the same downstream QA protocol. Across three paired LoRA seeds, mean validation F1 after LoRA was **30.25** for the self-pretrained base versus **64.49** for the official base. On one fixed pretraining trajectory, lower held-out language cross-entropy (**7.09 → 4.27**) coincided with higher post-LoRA validation F1 (**0.00 → 15.69**) as processed tokens rose from 67.1M to 1,073.7M. Matched full fine-tuning brought both bases near perfect training F1 (**99.87 / 99.95**) but left a large validation gap (**34.97 / 67.03**). The 128-question validation set was repeatedly examined and is not a sealed test. This component uses a different model and evaluation protocol; its absolute F1 values should not be pooled with Qwen3 scores. [Tiny-Transformer report and reproduction](../tiny_transformer/README.md) give the full settings.
+### Pretraining setup and basic language generation
+
+We studied how the pretrained starting point affects later QA fine-tuning. Our initial 13.68M-parameter decoder-only Transformer has 16 layers, hidden width 256 and a 4,000-token BPE vocabulary. It was trained on TinyStories with causal next-token cross-entropy, updating all parameters. For the controlled QA study, we separately initialized a 135M Transformer with **the official SmolLM2 architecture and tokenizer, but random weights**. Filtered, deduplicated FineWeb-Edu text was tokenized, packed with document-end markers, and used for next-token training. The official SmolLM2-135M Base weights provide the reference; matching the architecture does not reproduce the official pretraining data or compute budget.
+
+In a recorded greedy continuation, the story model completes an unfinished sentence with “forest, she found a big, shiny box,” then connects finding a necklace, wearing it and showing it to friends. Jane and the necklace remain consistent referents. This demonstrates basic local continuity in a simple story. The excerpt stops at the generation-length cap and is an illustration, not evidence of broad language understanding or QA competence.
+
+### Different pretrained bases, identical QA adaptation
+
+Our more mature self-pretrained base (2.617B processed pretraining tokens) and the official base received the same 2,048 SQuAD 1.1 training questions, rank-8 LoRA, learning rate 2e-4, effective batch 16, and two epochs. Loss covered answer and EOS tokens. Three paired LoRA seeds were evaluated with the same prompts and greedy decoding on 128 article-disjoint validation questions.
+
+| Pretrained base | Before LoRA F1 | After LoRA F1, mean of three seeds |
+|---|---:|---:|
+| Self-pretrained 135M | 4.45 | 30.25 |
+| Official SmolLM2-135M Base | 7.32 | 64.49 |
+
+The same adaptation procedure produces substantially different improvements. Readable language and matched model capacity alone do not guarantee the same downstream QA performance.
+
+### Which pretraining factors matter?
+
+The main budget experiment fixed the 135M architecture, tokenizer, corpus pool and data order. Each AdamW update processed 512 sequences of 2,048 target tokens; learning rate warmed up for 32 steps and then stayed at 0.003, with weight decay 0.01. Six checkpoints from one pretraining seed each received the same three-seed LoRA protocol. As processed tokens increased from **67.1M to 1,073.7M**, held-out language cross-entropy fell **7.09 → 4.27**, and mean post-LoRA validation F1 rose **0.00 → 15.69**. The fixed 300M-token pool was reused, so this measures training exposure rather than newly acquired text. The 2.617B-token base above comes from a separate continuation branch.
+
+Other completed screens varied corpus reuse, domain, coverage, learning rate, architecture, model capacity and document formatting. They gave smaller, mixed or protocol-specific effects; for example, an early Wikipedia-versus-stories comparison improved mean QA F1 from 2.41 to 5.11. These short screens do not establish that other factors are unimportant. Token budget gave the clearest trend in the main 135M trajectory. Full factor plots and their separate protocols are in the [unified notebook](../project_demo.ipynb) and [component report](../tiny_transformer/report/pretraining_final_section.md).
+
+### Does the remaining gap reflect approximation, optimization, or generalization?
+
+LoRA alone cannot separate difficulty fitting training examples from difficulty generalizing. We therefore trained **all parameters** of both pretrained bases for eight epochs, matching the QA data, order, seed, learning rate 5e-5, effective batch 16 and 1,024 updates. These runs start from the bases, not from their LoRA adapters.
+
+![Matched full-SFT training and validation F1 and cross-entropy for the two pretrained bases](../tiny_transformer/results/full_sft_generalization.png)
+
+*Figure 11. Dashed lines show training and solid lines show validation. F1 curves use fixed 128-question subsets; training loss uses all 2,048 training questions. The final training F1 below also uses all 2,048 questions.*
+
+| Base after matched full SFT | Final training CE | Final training F1 | Final validation F1 |
+|---|---:|---:|---:|
+| Self-pretrained 135M | 0.002072 | 99.87 | 34.97 |
+| Official SmolLM2-135M | 0.000343 | 99.95 | 67.03 |
+
+The official base fits faster initially, showing an optimization-speed difference. By the end, however, both nearly fit the training set while a **32.06-point validation F1 gap** remains. For our base, training CE falls from **0.533 to 0.002** between steps 128 and 1,024, while validation CE rises from **0.976 to 1.359** and validation F1 stays around 33–35. Both models show overfitting, but the official model maintains much better validation performance. Cross-entropy and generated-answer F1 measure different properties and need not move together at every step.
+
+In the course's three-part framework, the models share the same full-SFT function class, so different model capacity does not explain their difference. Near-perfect final training fit also means incomplete empirical fitting is not enough to explain the remaining gap. **The observed residual difference is in generalization:** additional full SFT recovers training fit without recovering validation performance. We hypothesize that insufficient pretraining may bias later training toward solutions that fit the QA examples but generalize worse; these curves diagnose the gap rather than prove that internal mechanism.
+
+The budget trajectory has one completed pretraining seed, and the full-SFT comparison has one seed per setting. The 128-question validation set was repeatedly examined and is not a sealed test. This component uses a separate protocol from the Qwen3 experiments, so absolute F1 values should not be pooled. [Training code, configurations and reproduction](../tiny_transformer/README.md) document the runs.
 
 **Zero-pretraining and self-pretraining.** Krishna et al. (ACL 2023) recover about 78% of the benefit of standard pretraining on SQuAD by pretraining a randomly initialized encoder only on the downstream text. We tested whether this holds for generative QA, with the same full fine-tuning (one seed per arm). From random initialization, the model memorized the 2,048 training questions (training F1 up to **92.88**) but reached only **0.20–0.50** validation F1 at four learning rates (1e-5 to 1e-3), with no exact match; LoRA gave 0.00–0.54. Pretraining only on SQuAD training text (3.84M tokens, 134M processed tokens) lowered held-out language loss (**11.26 → 6.07**) but left validation F1 at **0.28 / 0.63** (LR 5e-5 / 3e-4) and **1.03** after LoRA. That closes **0%** of the gap to the official base, which reaches **69.06** on the same rebuilt training sample. In this setting, QA generalization came only from general-domain pretraining at scale. [Zero- and self-pretraining report](../tiny_transformer/report/zero_and_self-pretraining_report.md).
 
