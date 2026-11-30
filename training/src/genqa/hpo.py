@@ -1,7 +1,7 @@
-"""教学用 budget × learning-rate × effective-batch 搜索；定义函数不会启动 GPU。
+"""Budget, learning-rate, and effective-batch search.
 
-小预算是同一条训练轨迹的中间 checkpoint，不能称为彼此独立重训。
-搜索只读验证集；测试集留到配置冻结以后另行使用。禁止从残缺 adapter 续训。
+Budgets are checkpoints along each trajectory, not independent training runs.
+Use validation for selection and test only afterward. Do not resume partial adapters.
 """
 import bisect
 import math
@@ -21,29 +21,29 @@ HPO_HARD_CAP = 1_000_000
 
 def make_checkpoint_plan(tokenized_rows, seed=17, fractions=HPO_FRACTIONS,
                          epochs=2, formal=True):
-    """纯 CPU：相同 seed 的所有 LR/batch 共用数据流和 32 样本 checkpoint 边界。
+    """Plan shared data order and 32-sample checkpoint boundaries on CPU.
 
-    nominal budget 是完整两轮 token 数的比例；实际 checkpoint 取不超过目标的
-    最后一个共同边界，因此不会为了凑预算截断样本。调度终点始终是完整两轮。
-    smoke 建议 64 条、fractions=(0.5,1.0)，仍标为非正式，不更改共同边界。
+    For each nominal fraction of the two-epoch token total, use the last shared
+    boundary within budget. Keep complete samples and a two-epoch LR schedule.
+    Smoke tests may use 64 rows and fractions=(0.5, 1.0), marked non-formal.
     """
     if epochs != 2 or isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed < 2**32:
-        raise ValueError('固定两轮数据流，seed 必须是整数')
+        raise ValueError('The fixed two-epoch stream requires an integer seed')
     if not tokenized_rows or (formal and len(tokenized_rows) != 2048):
-        raise ValueError('正式计划必须使用固定 2048 条；小样本需 formal=False')
+        raise ValueError('Formal runs require 2048 rows; use formal=False for small samples')
     if len({r['id'] for r in tokenized_rows}) != len(tokenized_rows):
-        raise ValueError('训练 ID 重复')
+        raise ValueError('Duplicate training IDs')
     for row in tokenized_rows:
-        batch_token_counts([row])  # 核对 label 与 target 数，不读取模型评分。
+        batch_token_counts([row])  # Check labels and target counts without model scores.
         if len(row['input_ids']) > 768:
-            raise ValueError('训练完整序列超过 768；禁止静默截断')
+            raise ValueError('Training sequence exceeds 768 tokens; truncation is not allowed')
     if len(tokenized_rows) % 32:
-        raise ValueError('训练题数应为32的倍数，保证所有batch使用相同共同边界')
+        raise ValueError('Training row count must be divisible by 32 for shared batch boundaries')
     if any(isinstance(f, bool) for f in fractions):
-        raise ValueError('预算比例不能是bool')
+        raise ValueError('Budget fractions cannot be bool')
     values = sorted(float(f) for f in fractions)
     if not values or len(set(values)) != len(values) or any(not 0 < f <= 1 for f in values):
-        raise ValueError('fractions 必须是 (0,1] 内不重复的预算比例')
+        raise ValueError('fractions must be distinct budget fractions in (0, 1]')
     stream = []
     for epoch in range(epochs):
         order = list(range(len(tokenized_rows)))
@@ -54,7 +54,7 @@ def make_checkpoint_plan(tokenized_rows, seed=17, fractions=HPO_FRACTIONS,
         cumulative.append(cumulative[-1] + len(tokenized_rows[index]['input_ids']))
         cumulative_targets.append(cumulative_targets[-1] + sum(t != -100 for t in tokenized_rows[index]['labels'][1:]))
     horizon = cumulative[-1]
-    check_token_budget(horizon, HPO_HARD_CAP, stage='完整两轮调度计划')
+    check_token_budget(horizon, HPO_HARD_CAP, stage='full two-epoch schedule')
     ends = list(range(32, len(stream) + 1, 32))
     costs = [cumulative[end] for end in ends]
     checkpoints = []
@@ -62,10 +62,10 @@ def make_checkpoint_plan(tokenized_rows, seed=17, fractions=HPO_FRACTIONS,
         requested = math.floor(horizon * fraction)
         position = bisect.bisect_right(costs, requested) - 1
         if position < 0:
-            raise ValueError('该预算放不下32条共同边界；smoke请增加样本或使用fractions=(0.5,1)')
+            raise ValueError('Budget is below the first 32-row boundary; increase rows or use fractions=(0.5,1)')
         end = ends[position]
         if checkpoints and end == checkpoints[-1]['end_examples']:
-            raise ValueError('两个预算落在同一checkpoint；请增加样本或减少fractions')
+            raise ValueError('Two budgets map to one checkpoint; increase rows or reduce fractions')
         checkpoints.append({'budget_label': ('fraction_' + format(fraction, 'g')).replace('.', 'p'),
             'fraction': fraction, 'requested_tokens': requested, 'end_examples': end,
             'successful_input_tokens': cumulative[end], 'planned_target_tokens': cumulative_targets[end]})
@@ -78,14 +78,14 @@ def make_checkpoint_plan(tokenized_rows, seed=17, fractions=HPO_FRACTIONS,
 
 
 def token_learning_rate(tokens_before_step, peak_lr, full_horizon_tokens, warmup_fraction=0.1):
-    """以成功 input-token 进度而非 step 数调度；各 batch 使用同一条 LR 曲线。
+    """Schedule LR by successful input tokens, not optimizer steps.
 
-    每次更新取更新前的累计 token 位置；不同 batch 的采样位置不同属于 batch
-    实验本身。前10%线性 warmup，后90% cosine；第一步LR为0，沿用原实验约定。
+    Each update uses the preceding token count: 10% linear warmup, then cosine.
+    The first LR is zero, matching the original protocol.
     """
     if (not math.isfinite(peak_lr) or peak_lr <= 0 or full_horizon_tokens <= 0
             or not 0 < warmup_fraction < 1 or tokens_before_step < 0):
-        raise ValueError('非法 token 学习率计划')
+        raise ValueError('Invalid token-based learning-rate schedule')
     progress = min(tokens_before_step / full_horizon_tokens, 1.0)
     if progress < warmup_fraction:
         return peak_lr * progress / warmup_fraction
@@ -95,7 +95,7 @@ def token_learning_rate(tokens_before_step, peak_lr, full_horizon_tokens, warmup
 def _hpo_empty_dir(path):
     path = Path(path).expanduser().resolve()
     if path.exists() and any(path.iterdir()):
-        raise FileExistsError(f'请为新轨迹创建新目录，不从已有adapter续训：{path}')
+        raise FileExistsError(f'Use a fresh trajectory directory; adapter resume is unsupported: {path}')
     path.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -109,19 +109,19 @@ def _hpo_append(path, record):
 def train_trajectory(rows, tokenizer, prompt, output_dir, *, model_path, peak_lr,
                      effective_batch, seed=17, fractions=HPO_FRACTIONS, formal=True,
                      precision='auto', strict=True, fp16_init_scale=1024.0):
-    """每次从固定底座新建 LoRA，连续训练并保存各预算 checkpoint；不做评测。
+    """Train fresh LoRA weights and save budget checkpoints without evaluation.
 
-    answer-only CE 按整个 effective batch 的监督 token 总数归一化。micro=4。
-    FP16 使用 GradScaler；任何 overflow 都明确失败，不把被跳过的更新算成功。
-    consumed 记录已尝试前向，successful 仅记录完成更新；硬上限仍为100万。
+    Normalize answer-only CE over the effective batch; micro-batch size is 4.
+    FP16 overflow fails the run. Consumed tokens count attempted forwards;
+    successful tokens count completed updates. The hard cap is one million.
     """
     if effective_batch not in HPO_BATCHES or isinstance(effective_batch, bool):
-        raise ValueError('effective_batch 只能是8/16/32，micro_batch固定4')
+        raise ValueError('effective_batch must be 8/16/32; micro_batch is fixed at 4')
     if not math.isfinite(fp16_init_scale) or fp16_init_scale <= 0:
-        raise ValueError('fp16_init_scale必须为正数')
+        raise ValueError('fp16_init_scale must be positive')
     token_learning_rate(0, peak_lr, 1)
     if prompt.get('demonstrations'):
-        raise ValueError('LoRA使用固定零样例训练prompt')
+        raise ValueError('LoRA requires the fixed zero-shot training prompt')
     tokenized = engine.tokenize_training_rows(rows, tokenizer, prompt, 768)
     plan = make_checkpoint_plan(tokenized, seed, fractions, formal=formal)
     out = _hpo_empty_dir(output_dir)
@@ -161,7 +161,7 @@ def train_trajectory(rows, tokenizer, prompt, output_dir, *, model_path, peak_lr
         trainable = [(n, p) for n, p in model.named_parameters() if p.requires_grad]
         frozen = [(n, p) for n, p in model.named_parameters() if not p.requires_grad]
         if not trainable or any('lora_' not in n or p.dtype != torch.float32 for n, p in trainable):
-            raise RuntimeError('只允许float32 LoRA参数训练')
+            raise RuntimeError('Only float32 LoRA parameters may be trained')
         parameters = [p for _, p in trainable]
         base_hash, adapter_before = engine._tensor_digest(frozen), engine._tensor_digest(trainable)
         parameter_n = sum(p.numel() for p in parameters)
@@ -193,21 +193,21 @@ def train_trajectory(rows, tokenizer, prompt, output_dir, *, model_path, peak_lr
                 with torch.autocast(device_type='cuda', dtype=dtype):
                     loss, correct, targets = engine.answer_loss_sum(model, batch)
                 if not torch.isfinite(loss):
-                    raise FloatingPointError('非有限loss；轨迹失败，不能计为完成')
+                    raise FloatingPointError('Non-finite loss; trajectory failed')
                 scaler.scale(loss / expected['supervised_target_tokens']).backward()
                 step_nll += loss.detach().item()
                 step_correct += int(correct.item())
                 step_targets += int(targets.item())
                 del batch, loss, correct, targets
             if step_targets != expected['supervised_target_tokens'] or any(p.grad is not None for _, p in frozen):
-                raise RuntimeError('监督token计数或冻结底座梯度检查失败')
+                raise RuntimeError('Supervised-token count or frozen-base gradient check failed')
             scaler.unscale_(optimizer)
             grad_norm = torch.nn.utils.clip_grad_norm_(parameters, 1., error_if_nonfinite=not scaler.is_enabled()).item()
             old_scale = scaler.get_scale()
             scaler.step(optimizer)
             scaler.update()
             if scaler.is_enabled() and scaler.get_scale() < old_scale:
-                raise FloatingPointError('FP16 overflow：本次更新被GradScaler跳过；轨迹明确失败，请新目录重跑')
+                raise FloatingPointError('FP16 overflow skipped an update; trajectory failed, restart in a fresh directory')
             counts['successful_input_tokens'] += expected['nonpadding_input_tokens']
             counts['successful_target_tokens'] += step_targets
             counts['optimizer_steps'] += 1
@@ -225,7 +225,7 @@ def train_trajectory(rows, tokenizer, prompt, output_dir, *, model_path, peak_lr
             if seen_examples in wanted:
                 if (counts['successful_input_tokens'] != wanted[seen_examples]['successful_input_tokens']
                         or counts['successful_target_tokens'] != wanted[seen_examples]['planned_target_tokens']):
-                    raise RuntimeError('checkpoint实际input/target计数与CPU计划不一致')
+                    raise RuntimeError('Checkpoint input/target counts differ from the CPU plan')
                 checkpoint = {**wanted[seen_examples], **counts, 'seed': seed,
                     'config_sha256': config_sha256,
                     'peak_lr': peak_lr, 'effective_batch': effective_batch, 'formal': formal,
@@ -246,9 +246,9 @@ def train_trajectory(rows, tokenizer, prompt, output_dir, *, model_path, peak_lr
                 engine.save_json(cp / 'checkpoint.json', checkpoint)
                 checkpoints.append(checkpoint)
         if counts['successful_input_tokens'] != plan['checkpoints'][-1]['successful_input_tokens']:
-            raise RuntimeError('最终成功token数不等于预定checkpoint边界')
+            raise RuntimeError('Final successful-token count differs from the planned checkpoint boundary')
         if engine._tensor_digest(frozen) != base_hash:
-            raise RuntimeError('冻结底座参数意外改变')
+            raise RuntimeError('Frozen base parameters changed')
         summary = {'status': 'complete', 'config': config, 'config_sha256': config_sha256,
             **counts, 'checkpoints': checkpoints,
             'base_parameters_unchanged': True, 'adapter_parameters_changed': engine._tensor_digest(trainable) != adapter_before}
@@ -260,7 +260,7 @@ def train_trajectory(rows, tokenizer, prompt, output_dir, *, model_path, peak_lr
             engine.save_json(out / 'status.json', {'status': 'failed', 'config_sha256': config_sha256, **counts,
                 'error_type': type(error).__name__, 'error': str(error)})
         except Exception as logging_error:
-            error.add_note(f'失败状态写入也失败：{logging_error}')
+            error.add_note(f'Failed to write failure status: {logging_error}')
         raise
     finally:
         del model, base, optimizer, scaler, parameters, trainable, frozen
@@ -269,25 +269,25 @@ def train_trajectory(rows, tokenizer, prompt, output_dir, *, model_path, peak_lr
 
 def _hpo_validation_hash(rows):
     if not rows or any(r.get('split') != 'validation' for r in rows):
-        raise ValueError('搜索只接受明确标为validation的固定验证集；禁止test进入搜索')
+        raise ValueError('Search requires rows labeled validation; test is forbidden in search')
     if len({r['id'] for r in rows}) != len(rows):
-        raise ValueError('验证ID重复')
+        raise ValueError('Duplicate validation IDs')
     return engine.object_sha256(rows)
 
 
 def evaluate_trajectory(trajectory_dir, validation_rows, *, model_path, batch_size=4):
-    """训练全部结束后独立加载每个adapter；只接受validation，绝不回到训练模型。"""
-    val_hash = _hpo_validation_hash(validation_rows)  # 在任何GPU加载前拒绝test。
+    """Load each saved adapter independently after training; evaluate validation only."""
+    val_hash = _hpo_validation_hash(validation_rows)  # Reject test rows before loading a GPU model.
     folder = Path(trajectory_dir).resolve()
     if engine.load_json(folder / 'status.json')['status'] != 'complete':
-        raise ValueError('轨迹未完整结束，不评测残缺adapter')
+        raise ValueError('Trajectory incomplete; partial adapters cannot be evaluated')
     summary, config = engine.load_json(folder / 'summary.json'), engine.load_json(folder / 'config.json')
     if (summary['config'] != config or engine.object_sha256(config) != summary['config_sha256']
             or (config['formal'] and len(validation_rows) != 256)):
-        raise ValueError('配置记录不一致或正式验证集不是256条')
+        raise ValueError('Config mismatch or formal validation size is not 256')
     prompt = engine.load_json(folder / 'prompt.json')
     if engine.object_sha256(prompt) != config['prompt_sha256']:
-        raise ValueError('训练后prompt被改动')
+        raise ValueError('Prompt changed after training')
     from genqa.runtime import configure_reproducibility
     configure_reproducibility(42, strict=config['strict'])
     tokenizer = engine.load_tokenizer(model_path, local_files_only=True)
@@ -296,7 +296,7 @@ def evaluate_trajectory(trajectory_dir, validation_rows, *, model_path, batch_si
         adapter = Path(cp['adapter_dir'])
         if (engine.file_sha256(adapter / 'adapter_model.safetensors') != cp['adapter_sha256']
                 or engine.file_sha256(adapter / 'adapter_config.json') != cp['adapter_config_sha256']):
-            raise ValueError('checkpoint文件哈希不符')
+            raise ValueError('Checkpoint file hash mismatch')
         model = None
         try:
             model = engine.load_model(model_path, precision=config['precision'], adapter_dir=adapter, local_files_only=True)
@@ -320,30 +320,30 @@ def evaluate_trajectory(trajectory_dir, validation_rows, *, model_path, batch_si
 
 
 def select_best(records, expected_seeds=(17, 123, 2026)):
-    """只汇总完整的同一seed集合；先验证mean F1，再EM，再低实际token/低时间。
+    """Rank complete seed groups by mean validation F1, EM, then token/time cost.
 
-    expected_seeds=(17,) 是单seed探索，不能称多seed结论。不按test或最佳seed挑选。
-    返回winner与ranking；winner包含所有seed的checkpoint，不擅自选择某个seed。
+    expected_seeds=(17,) is a single-seed search, not multi-seed evidence.
+    Return every expected seed checkpoint for the winning configuration.
     """
     expected = set(expected_seeds)
     if not records or not expected or len(expected) != len(expected_seeds):
-        raise ValueError('records/expected_seeds为空或种子重复')
+        raise ValueError('records/expected_seeds are empty or seeds are duplicated')
     for key in ('validation_rows_sha256', 'training_rows_sha256', 'prompt_sha256', 'formal', 'validation_n', 'base_dtype', 'model_revision'):
         if len({r[key] for r in records}) != 1:
-            raise ValueError(f'搜索记录的 {key} 不一致')
+            raise ValueError(f'Search records disagree on {key}.')
     groups = {}
     for row in records:
         if not all(math.isfinite(row[k]) for k in ('f1', 'em', 'actual_input_tokens', 'train_wall_seconds')):
-            raise ValueError('评分/成本必须是有限数值')
+            raise ValueError('Scores and costs must be finite')
         if not (0 <= row['f1'] <= 100 and 0 <= row['em'] <= 100
                 and 0 < row['actual_input_tokens'] <= HPO_HARD_CAP and row['train_wall_seconds'] >= 0):
-            raise ValueError('评分或成本超出合法范围')
+            raise ValueError('Score or cost outside its valid range')
         key = (row['fraction'], row['budget_label'], row['peak_lr'], row['effective_batch'])
         groups.setdefault(key, []).append(row)
     ranking = []
     for key, values in groups.items():
         if len(values) != len(expected) or {v['seed'] for v in values} != expected:
-            raise ValueError(f'配置{key}缺少/重复seed，不能比较不完整结果')
+            raise ValueError(f'Config {key} has missing/duplicate seeds; incomplete results cannot be compared')
         ranking.append({'fraction': key[0], 'budget_label': key[1], 'peak_lr': key[2],
             'effective_batch': key[3], 'seeds': sorted(expected), 'seed_count': len(expected),
             'mean_f1': statistics.mean(v['f1'] for v in values),

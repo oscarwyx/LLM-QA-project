@@ -1,6 +1,6 @@
-"""公开原料 → 数据划分 → Baseline → Prompting → LoRA 联合搜索 → 对比报告。
+"""Data preparation, baseline, prompting, LoRA search, and result comparison.
 
-Notebook 与命令行共用这些函数。每次 run 建立独立目录，不读取旧实验成绩。
+Notebook and CLI share these functions. Each run writes to a fresh directory.
 """
 from __future__ import annotations
 from copy import deepcopy
@@ -20,13 +20,13 @@ def read_config(path='configs/experiment.json'):
     path = Path(path).expanduser().resolve()
     config = engine.load_json(path)
     if config['schema_version'] != 1:
-        raise ValueError('不支持的配置版本')
+        raise ValueError('Unsupported config version')
     if config['model']['model_id'] != engine.MODEL_ID or config['model']['revision'] != engine.MODEL_REVISION:
-        raise ValueError('本项目固定 Qwen3-0.6B 及提交版本')
+        raise ValueError('This experiment requires the pinned Qwen3-0.6B revision')
     root = path.parent.parent
     canonical_model = engine.load_json(root/'configs/experiment.json')['model']
     if config['model'] != canonical_model:
-        raise ValueError('备用配置必须保留固定模型及文件校验清单；只修改训练/数据/运行参数')
+        raise ValueError('Alternate configs must preserve the pinned model and file checksums')
     return root, config
 
 
@@ -44,7 +44,7 @@ def new_run(root, config, smoke=False):
 
 
 def choose_demonstrations(train, prompt, seed=42):
-    """从实际训练集固定选择三篇不同文章的示例，不看验证/测试答案或模型分数。"""
+    """Select three distinct training articles without validation/test answers or scores."""
     candidates = sorted(train, key=lambda r: hashlib.sha256(f'few-shot:{seed}:{r["id"]}'.encode()).hexdigest())
     demos, articles = [], set()
     for row in candidates:
@@ -56,14 +56,14 @@ def choose_demonstrations(train, prompt, seed=42):
         if len(demos) == 3:
             break
     if len(demos) != 3:
-        raise ValueError('至少需要三篇训练文章才能构建固定 three-shot 提示')
+        raise ValueError('The three-shot prompt requires at least three training articles')
     result = deepcopy(prompt)
     result['demonstrations'] = demos
     return result
 
 
 def prepare_experiment(root, config, *, raw_dir=None, model_dir=None, output_dir=None, smoke=False):
-    """真正重做清理/文章划分，再按固定排名选择训练样本并做训练预算预检。"""
+    """Rebuild splits, select training samples by fixed rank, and check the token budget."""
     root = Path(root).resolve()
     output = resolve_path(root, output_dir or config['paths']['prepared'])
     raw = resolve_path(root, raw_dir or config['paths']['raw'])
@@ -88,27 +88,27 @@ def prepare_experiment(root, config, *, raw_dir=None, model_dir=None, output_dir
     engine.save_json(output/'budget_plan.json', budget)
     engine.save_json(output/'prompting_selected.json', prompting)
     engine.save_json(output/'sample_ids.json', {s:[r['id'] for r in rows] for s,rows in splits.items()})
-    print(f"数据：train={len(train)} / validation={len(splits['validation'])} / test={len(splits['test'])}", flush=True)
-    print(f"计划训练 input tokens={budget['planned_nonpadding_input_tokens']:,} / 上限={training['max_train_tokens']:,}；"
-          f"监督子集={budget['planned_supervised_target_tokens']:,}", flush=True)
+    print(f"Data: train={len(train)} / validation={len(splits['validation'])} / test={len(splits['test'])}", flush=True)
+    print(f"Planned training input tokens={budget['planned_nonpadding_input_tokens']:,} / limit={training['max_train_tokens']:,}; "
+          f"supervised target tokens={budget['planned_supervised_target_tokens']:,}", flush=True)
     return {'root':root, 'config':deepcopy(config), 'directory':output, 'model_dir':model_path,
             'tokenizer':tokenizer, 'splits':splits, 'baseline':baseline, 'prompting':prompting,
             'budget':budget, 'data_manifest':manifest, 'smoke':smoke}
 
 
 def setup_reproducibility(config):
-    # CUBLAS 环境配置必须在第一次 CUDA 运算之前；命令行和 Notebook 都会提前设置。
+    # Set CUBLAS configuration before the first CUDA operation.
     return configure_reproducibility(config['training']['seed'], config['runtime']['strict_determinism'])
 
 
 def check_cuda(config):
-    """实际进行矩阵计算，而不只检查能否识别GPU。"""
+    """Verify CUDA with an actual matrix operation."""
     import torch
     dtype = engine.resolve_precision(config['runtime']['precision'])
     probe = torch.ones((8,8),device='cuda',dtype=dtype)
     try:
         if (probe @ probe)[0,0].item() != 8:
-            raise RuntimeError('CUDA矩阵运算自检失败')
+            raise RuntimeError('CUDA matrix-operation check failed')
     finally:
         del probe
         engine.free_memory()
@@ -116,7 +116,7 @@ def check_cuda(config):
 
 
 def record_run(run_dir, prepared, reproducibility, dtype):
-    """保存实际配置、输入/代码指纹、样本 ID 和环境；不依赖作者目录或历史结果。"""
+    """Record config, input/code hashes, sample IDs, and environment."""
     root, config = prepared['root'], prepared['config']
     code = {}
     for path in sorted([*root.joinpath('src').rglob('*.py'), *root.joinpath('notebooks').glob('*.ipynb'),
@@ -141,10 +141,10 @@ def record_run(run_dir, prepared, reproducibility, dtype):
 
 
 def evaluate_one(model, prepared, run_dir, method, phase):
-    """各集合真实生成答案；EM/F1覆盖全体，NLL等覆盖预先固定的最多64题。"""
+    """Generate fresh answers; score EM/F1 on all rows and NLL on up to 64 fixed rows."""
     config = prepared['config']
     if method not in ('Baseline', 'Prompting'):
-        raise ValueError('此入口只评 Baseline / Prompting；LoRA 使用联合搜索赢家')
+        raise ValueError('This entry evaluates Baseline/Prompting; LoRA uses the search winner')
     folder = method.lower()
     prompt = prepared['prompting'] if method == 'Prompting' else prepared['baseline']
     metrics = engine.evaluate(model, prepared['tokenizer'], prepared['splits'][phase], prompt,
@@ -166,22 +166,22 @@ def evaluate_method(model, prepared, run_dir, method):
 
 
 def check_search_inputs(prepared, search):
-    """正式实验固定同一份数据和提示词，防止把不同实验混在一起。"""
+    """Require the fixed data and prompts for formal experiments."""
     if search['seeds'] != [17]:
-        raise ValueError('当前交接流程固定单 seed 17，不自动挑选最好的 seed')
+        raise ValueError('This workflow uses seed 17; it does not select the best seed')
     if prepared['config']['training'] != search['training_data']:
-        raise ValueError('数据准备参数与联合搜索配置不同')
+        raise ValueError('Data-preparation parameters differ from the search config')
     if not prepared['smoke']:
         for split, expected in search['expected_data_sha256'].items():
             if engine.object_sha256(prepared['splits'][split]) != expected:
-                raise ValueError(f'{split} 与固定实验数据不同')
+                raise ValueError(f'{split} differs from the fixed experiment data')
         for name, expected in search['expected_prompt_sha256'].items():
             if engine.object_sha256(prepared[name]) != expected:
-                raise ValueError(f'{name} 提示词与固定实验不同')
+                raise ValueError(f'{name} prompt differs from the fixed experiment')
 
 
 def search_lora(prepared, run_dir, search):
-    """只给搜索函数训练集和验证集；先保存赢家，再进入测试阶段。"""
+    """Search uses train/validation only; save selection before testing."""
     from itertools import product
     from .hpo import make_checkpoint_plan, train_trajectory, evaluate_trajectory, select_best
     import pandas as pd
@@ -199,7 +199,7 @@ def search_lora(prepared, run_dir, search):
     records = []
     for seed, lr, batch in product(search['seeds'], search['learning_rates'], search['effective_batches']):
         trial = folder / f'seed{seed}_lr{lr:g}_batch{batch}'
-        print(f'联合搜索：seed={seed}, lr={lr:g}, effective batch={batch}', flush=True)
+        print(f'Joint search: seed={seed}, lr={lr:g}, effective batch={batch}', flush=True)
         train_trajectory(splits['train'], tokenizer, prompt, trial, model_path=str(prepared['model_dir']),
                          peak_lr=lr, effective_batch=batch, seed=seed, fractions=search['fractions'],
                          formal=not prepared['smoke'], precision=config['runtime']['precision'],
@@ -210,24 +210,24 @@ def search_lora(prepared, run_dir, search):
         pd.DataFrame(records).to_csv(folder/'search_records.csv', index=False)
     expected = len(search['seeds']) * len(search['learning_rates']) * len(search['effective_batches']) * len(search['fractions'])
     if len(records) != expected:
-        raise ValueError('候选未全部完成，不能选优')
+        raise ValueError('Cannot select a winner before all candidates finish')
     selection = select_best(records, expected_seeds=tuple(search['seeds']))
     engine.save_json(folder/'selection_frozen_before_test.json', selection)
     return records, selection, total
 
 
 def evaluate_winner(prepared, run_dir, selection):
-    """直接评已选中的检查点，不额外训练，不按测试分数重选。"""
+    """Evaluate the selected checkpoint without retraining or test-based reselection."""
     from .training_report import metric_rows
     locked = engine.load_json(Path(run_dir)/'search/selection_frozen_before_test.json')
     if locked != selection:
-        raise ValueError('冻结后的选择发生变化')
+        raise ValueError('Frozen selection changed')
     chosen = locked['winner']['checkpoints'][0]
     adapter = Path(chosen['adapter_dir']).resolve()
     if chosen['seed'] != 17 or not adapter.is_relative_to(Path(run_dir).resolve()):
-        raise ValueError('赢家必须是本次运行的 seed17 检查点')
+        raise ValueError('Winner must be a seed17 checkpoint from this run')
     if engine.file_sha256(adapter/'adapter_model.safetensors') != chosen['adapter_sha256']:
-        raise ValueError('赢家权重与选择记录不符')
+        raise ValueError('Winner weights differ from the selection record')
     rows = [{'method':'LoRA', 'phase':'validation', 'n':chosen['validation_n'],
              'EM (%)':chosen['em'], 'F1 (%)':chosen['f1']}]
     config = prepared['config']
@@ -246,22 +246,22 @@ def evaluate_winner(prepared, run_dir, selection):
 
 
 def export_winner(prepared, run_dir, selection, search):
-    """只导出到本次运行目录，不覆盖任何 published 权重。"""
+    """Export into this run directory; preserve all published weights."""
     import shutil
     directory = Path(run_dir).resolve()
     if engine.load_json(directory/'search/selection_frozen_before_test.json') != selection:
-        raise ValueError('导出前发现选择记录变化')
+        raise ValueError('Selection changed before export')
     winner = selection['winner']
     chosen = winner['checkpoints'][0]
     source = Path(chosen['adapter_dir']).resolve()
     if not source.is_relative_to(directory):
-        raise ValueError('不能把其他运行的 adapter 冒充本次赢家')
+        raise ValueError('Cannot export an adapter from another run as this winner')
     best = directory/'best_adapter'
     best.mkdir()
     for name in ('adapter_config.json', 'adapter_model.safetensors'):
         shutil.copy2(source/name, best/name)
     if engine.file_sha256(best/'adapter_model.safetensors') != chosen['adapter_sha256']:
-        raise ValueError('导出权重的 SHA256 不一致')
+        raise ValueError('Exported weight SHA256 mismatch')
     config = prepared['config']
     engine.save_json(best/'training_source.json', {
         'run_id':directory.name, 'winner':{k:v for k,v in winner.items() if k != 'checkpoints'},
@@ -274,20 +274,20 @@ def export_winner(prepared, run_dir, selection, search):
 
 
 def run_experiment(config_path='configs/experiment.json', *, raw_dir=None, model_dir=None, smoke=False):
-    """命令行与 Notebook 使用同一个搜索实现，旧固定两轮训练不再作为入口。"""
+    """Run the same joint-search workflow as the Notebook."""
     from .report import make_report
     import pandas as pd
     root, config = read_config(config_path)
     search = engine.load_json(root/'configs/joint_search.json')
     if smoke:
-        # 小检查只走一条轨迹、两个检查点，所有输出标为非正式。
+        # Smoke test: one trajectory and two checkpoints, marked non-formal.
         search.update(learning_rates=[4e-4], effective_batches=[8], fractions=[0.5, 1.0])
     config['training'] = deepcopy(search['training_data'])
     config['search'] = {k:search[k] for k in ('learning_rates','effective_batches','fractions','seeds')}
     repro = setup_reproducibility(config)
     print(check_cuda(config), flush=True)
     run_dir = new_run(root, config, smoke)
-    print('新运行目录：', run_dir, flush=True)
+    print('New run directory: ', run_dir, flush=True)
     try:
         prepared = prepare_experiment(root, config, raw_dir=raw_dir, model_dir=model_dir,
                                       output_dir=run_dir/'data', smoke=smoke)
@@ -313,6 +313,6 @@ def run_experiment(config_path='configs/experiment.json', *, raw_dir=None, model
         engine.save_json(run_dir/'status.json', {'status':'failed', 'smoke':smoke,
                          'error_type':type(error).__name__, 'error':str(error)})
         raise
-    print('全部阶段完成：', run_dir, flush=True)
+    print('All stages completed: ', run_dir, flush=True)
     return run_dir
 

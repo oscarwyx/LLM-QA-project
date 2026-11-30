@@ -1,8 +1,8 @@
-"""SQuAD 1.1 生成式 QA：新数据流程的训练与评测核心。
+"""Training and evaluation for generative QA on SQuAD 1.1.
 
-本文件只使用传入的路径，不依赖作者电脑、工作目录布局或 __file__。
-baseline/改进 prompting 不更新权重；LoRA 只训练适配器。所有指标来自本次
-实际运行。SQuAD 1.1 只有有答案题，不评测拒答能力。
+Paths are supplied by the caller. Baseline and Prompting keep weights fixed;
+LoRA trains only adapters. Metrics come from the current run. SQuAD 1.1 contains
+answerable questions only, so abstention is not evaluated.
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ from .budget import (DEFAULT_MAX_TRAIN_TOKENS, TrainingSequenceTooLong,
                      step_token_counts)
 
 
-# 固定底座的仓库提交；不能用会随时间改变的 main 代替这个 revision。
+# Pin the base-model revision rather than the moving main branch.
 MODEL_ID = 'Qwen/Qwen3-0.6B'
 MODEL_REVISION = 'c1899de289a04d12100db370d81485cdf75e47ca'
 DEFAULT_TRAINING = {
@@ -43,7 +43,7 @@ DEFAULT_SEEDS = (17, 123, 2026)
 
 
 def load_json(path):
-    """读取配置/指标；路径由 Notebook 明确传入。"""
+    """Read a configuration or metric file from the supplied path."""
     return json.loads(Path(path).read_text(encoding='utf-8'))
 
 
@@ -68,7 +68,7 @@ def save_jsonl(path, values):
 
 
 def file_sha256(path):
-    """大模型文件分块读，避免一次性占用主机内存。"""
+    """Hash large model files in chunks."""
     digest = hashlib.sha256()
     with Path(path).open('rb') as handle:
         for block in iter(lambda: handle.read(1024 * 1024), b''):
@@ -77,7 +77,7 @@ def file_sha256(path):
 
 
 def object_sha256(value):
-    """为内存中的配置/数据建立稳定指纹，记录顺序也属于实验配置。"""
+    """Fingerprint configuration or data, including record order."""
     text = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
     return hashlib.sha256(text.encode('utf-8')).hexdigest()
 
@@ -85,7 +85,7 @@ def object_sha256(value):
 def _new_output_directory(path):
     path = Path(path)
     if path.exists() and any(path.iterdir()):
-        raise FileExistsError(f'输出目录已有文件，请使用新的运行目录，避免混入旧结果：{path}')
+        raise FileExistsError(f'Output directory is not empty; use a new run directory: {path}')
     path.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -95,7 +95,7 @@ def _utc_now():
 
 
 def free_memory():
-    """先在调用处 del model，再调用此函数；它不会删除仍被变量引用的模型。"""
+    """Call after deleting model references; this does not remove live models."""
     gc.collect()
     import torch
     if torch.cuda.is_available():
@@ -103,27 +103,26 @@ def free_memory():
 
 
 def resolve_precision(precision='auto'):
-    """Ampere/更新 GPU 优先 bf16；Colab T4 使用 fp16，训练时必须配合 GradScaler。
+    """Prefer native bf16; use fp16 with GradScaler on T4.
 
-    不自动退到 CPU：0.6B 的训练/完整生成在 CPU 上会非常慢。跨 GPU、CUDA、
-    dtype 的结果可能略有不同，固定 seed 不能保证跨硬件逐位复现。
+    Require CUDA. A fixed seed does not ensure identical results across hardware,
+    CUDA versions or precision modes.
     """
     import torch
     if not torch.cuda.is_available():
-        raise RuntimeError('未检测到 CUDA GPU。请在 Colab/Kaggle 中启用 GPU 运行时后重试；不会静默使用 CPU 训练。')
+        raise RuntimeError('CUDA GPU required. Enable a GPU runtime in Colab/Kaggle; CPU training is disabled.')
     if precision not in ('auto', 'bf16', 'fp16'):
-        raise ValueError("precision 必须是 'auto'、'bf16' 或 'fp16'")
-    # 只认可硬件原生 BF16：默认 including_emulation=True 可能把 T4/P100 的
-    # “能分配 BF16 张量”误当作原生支持，进而跳过 FP16 所需的 GradScaler。
+        raise ValueError("precision must be 'auto', 'bf16' or 'fp16'")
+    # Exclude BF16 emulation so T4/P100 use FP16 with GradScaler.
     native_bf16 = torch.cuda.is_bf16_supported(including_emulation=False)
     chosen = ('bf16' if native_bf16 else 'fp16') if precision == 'auto' else precision
     if chosen == 'bf16' and not native_bf16:
-        raise RuntimeError("这块 GPU 不支持 bf16；T4 请使用 precision='fp16' 或 'auto'。")
+        raise RuntimeError("This GPU lacks native bf16; use precision='fp16' or 'auto' on T4.")
     return torch.bfloat16 if chosen == 'bf16' else torch.float16
 
 
 def _model_kwargs(model_name_or_path, local_files_only):
-    """远程下载固定提交；本地快照若带 manifest，也检查其 revision。"""
+    """Pin downloads and check local snapshot manifests when present."""
     source = str(model_name_or_path)
     path = Path(source)
     if path.is_dir():
@@ -131,10 +130,10 @@ def _model_kwargs(model_name_or_path, local_files_only):
         if manifest.exists():
             info = load_json(manifest)
             if info.get('model_id') != MODEL_ID or info.get('revision') != MODEL_REVISION:
-                raise ValueError('本地缓存的模型身份/revision 与本实验不一致')
+                raise ValueError('Cached model identity or revision differs from this experiment')
         return {'pretrained_model_name_or_path': source, 'local_files_only': True}
     if source != MODEL_ID:
-        raise ValueError('此复现模块只接受固定 Qwen3-0.6B 仓库或明确的本地快照目录')
+        raise ValueError('Use the pinned Qwen3-0.6B repository or an explicit local snapshot directory')
     return {'pretrained_model_name_or_path': source, 'revision': MODEL_REVISION,
             'local_files_only': local_files_only}
 
@@ -144,13 +143,13 @@ def load_tokenizer(model_name_or_path=MODEL_ID, *, local_files_only=False):
     tokenizer = AutoTokenizer.from_pretrained(**_model_kwargs(model_name_or_path, local_files_only),
                                                padding_side='left')
     if tokenizer.pad_token_id is None or tokenizer.eos_token_id is None:
-        raise ValueError('本实验要求 tokenizer 明确定义 padding 和 EOS token')
+        raise ValueError('The tokenizer must define padding and EOS tokens')
     return tokenizer
 
 
 def load_model(model_name_or_path=MODEL_ID, *, precision='auto', adapter_dir=None,
                local_files_only=False):
-    """加载用于评测的底座或底座＋LoRA；不 merge adapter，不允许评测更新权重。"""
+    """Load a frozen base model with an optional unmerged adapter for evaluation."""
     from transformers import AutoModelForCausalLM
     dtype = resolve_precision(precision)
     model = AutoModelForCausalLM.from_pretrained(
@@ -167,19 +166,19 @@ def load_model(model_name_or_path=MODEL_ID, *, precision='auto', adapter_dir=Non
 
 
 def normalize_answer(value):
-    """SQuAD 1.1 / MRQA 官方归一化：小写、删除ASCII标点/英文冠词、合并空格。"""
+    """SQuAD/MRQA normalization: lowercase, remove punctuation/articles, collapse spaces."""
     value = value.lower().translate(str.maketrans('', '', string.punctuation))
     return ' '.join(re.sub(r'\b(a|an|the)\b', ' ', value).split())
 
 
 def score_answer(prediction, answers):
-    """多参考 EM/F1，各自取最优匹配。返回 0–100，不是 0–1。
+    """Take the best EM and F1 over references; return scores on a 0–100 scale.
 
-    这是有答案任务。空参考列表直接报错，不把它误当成 SQuAD 2.0 拒答题。
-    precision/recall 是最高 F1 参考对应的诊断量，不是官方独立指标。
+    Empty references are invalid for this answerable-only task. Precision/recall
+    describe the best-F1 reference and are diagnostic, not separate official metrics.
     """
     if not isinstance(prediction, str) or isinstance(answers, str) or not answers:
-        raise ValueError('prediction 必须为字符串；SQuAD1.1 answers 必须为非空字符串列表')
+        raise ValueError('prediction must be a string; SQuAD 1.1 answers must be a nonempty string list')
     values = []
     for answer in answers:
         p, a = normalize_answer(prediction), normalize_answer(answer)
@@ -196,15 +195,15 @@ def score_answer(prediction, answers):
 
 
 def prepare_input(row, tokenizer, prompt_config, max_input_tokens=8192):
-    """逐 token 复用旧 run_prompt 的消息模板，包括示例、换行和非思考模式。
+    """Preserve the original message template and disable thinking.
 
-    构造输入只读取 context/question 及训练集 demonstration，不读取当前题的 gold。
-    评测沿用历史策略：超长时只从 context 尾部截断，保留完整问题和所有示例；
-    不按答案位置裁剪。覆盖 gold 的诊断是在输入固定以后计算，绝不反馈给输入。
-    本包固定验证/测试集正常均可完整输入，context_truncated 会如实记录。
+    Inputs use context, question and training demonstrations, never target answers.
+    If needed, truncate only the context tail while retaining questions and examples.
+    Compute answer-coverage diagnostics after fixing the input; never use them to crop.
+    Record truncation explicitly.
     """
     if prompt_config.get('enable_thinking', False) is not False:
-        raise ValueError('此实验固定 enable_thinking=False')
+        raise ValueError('This experiment requires enable_thinking=False')
     instruction = prompt_config['instruction']
     template = prompt_config['target_template']
     prefix = []
@@ -225,7 +224,7 @@ def prepare_input(row, tokenizer, prompt_config, max_input_tokens=8192):
     if len(ids) > max_input_tokens:
         context_ids = tokenizer.encode(context, add_special_tokens=False)
         if len(render('')) > max_input_tokens:
-            raise ValueError('示例＋问题本身超出输入预算，不能静默截断问题')
+            raise ValueError('Examples and question exceed the input budget; the question cannot be truncated')
         low, high = 0, min(max_input_tokens, len(context_ids))
         while low < high:
             mid = (low+high+1)//2
@@ -243,34 +242,34 @@ def prepare_input(row, tokenizer, prompt_config, max_input_tokens=8192):
 
 
 def tokenize_training_rows(rows, tokenizer, prompt_config, max_seq_length=768):
-    """固定选出的训练题重新 token 化；监督首参考＋EOS，prompt labels 全为-100。
+    """Tokenize fixed rows; supervise the first reference plus EOS, masking the prompt.
 
-    训练不做 silent drop 或截断：任何一题超出768就停止，让使用者检查配置。
-    选择与训练共用此函数，训练前重新核算完整输入，不按答案位置裁剪。
+    Selection and training share this function. Reject overlength rows without
+    truncation or silent dropping; never crop around the answer.
     """
     output, seen = [], set()
     for row in rows:
         if row['id'] in seen:
-            raise ValueError('训练 ID 重复')
+            raise ValueError('Duplicate training IDs')
         seen.add(row['id'])
         if not row['answers']:
-            raise ValueError('SQuAD 1.1 训练题必须有答案')
-        # 此处只在 CPU 上 tokenize，先完整构造后拒绝超长，绝不截断训练正文。
+            raise ValueError('SQuAD 1.1 training questions must have answers')
+        # Tokenize on CPU and reject overlength inputs without truncating context.
         prepared = prepare_input(row, tokenizer, prompt_config, 10**9)
         target = tokenizer.encode(row['answers'][0], add_special_tokens=False)+[tokenizer.eos_token_id]
         ids = prepared['input_ids']+target
         if prepared['context_truncated'] or len(ids)>max_seq_length:
-            raise TrainingSequenceTooLong(f"训练题 {row['id']} 长度 {len(ids)} 超出 {max_seq_length}；固定样本不允许静默丢弃")
+            raise TrainingSequenceTooLong(f"Training row {row['id']} has {len(ids)} tokens, exceeding {max_seq_length}; fixed samples cannot be silently dropped")
         output.append({'id':row['id'], 'input_ids':ids,
                        'labels':[-100]*prepared['input_tokens']+target,
                        'prompt_tokens':prepared['input_tokens'], 'target_tokens':len(target)})
     if not output:
-        raise ValueError('训练数据为空')
+        raise ValueError('Training data is empty')
     return output
 
 
 def collate_rows(rows, pad_token_id, device='cpu'):
-    """训练右侧padding；padding以及prompt均不参加答案loss。"""
+    """Right-pad training batches and mask padding and prompts from answer loss."""
     import torch
     width = max(len(r['input_ids']) for r in rows)
     inputs = torch.full((len(rows),width),pad_token_id,dtype=torch.long,device=device)
@@ -285,18 +284,18 @@ def collate_rows(rows, pad_token_id, device='cpu'):
 
 
 def answer_loss_sum(model, batch):
-    """答案 next-token CE 总和，以及 teacher-forced 正确 token 数。
+    """Return summed next-token answer loss and teacher-forced correct-token counts.
 
-    位置j的logits预测labels[j+1]。只计算各样本需要的logit位置并集，减少大词表
-    投影占用；-100仍忽略其他样本的prompt和padding。sum后再用整个effective batch
-    的答案token总数归一化，不能简单平均每个micro batch的mean loss。
+    Logits at j predict labels[j+1]. Project only required positions and mask
+    prompt/padding labels with -100. Normalize by target tokens across the entire
+    effective batch, rather than averaging micro-batch mean losses.
     """
     import torch
     import torch.nn.functional as F
     labels=batch['labels']
     positions=torch.where((labels[:,1:]!=-100).any(dim=0))[0]
     if positions.numel()==0:
-        raise ValueError('Batch没有监督答案token')
+        raise ValueError('Batch has no supervised answer tokens')
     chosen_labels=labels[:,positions+1]
     result=model(input_ids=batch['input_ids'],attention_mask=batch['attention_mask'],
                  use_cache=False,logits_to_keep=positions)
@@ -311,7 +310,7 @@ def answer_loss_sum(model, batch):
 
 
 def _tensor_digest(parameters):
-    """训练前后全量校验冻结底座；只读取参数，不导出底座副本。"""
+    """Hash all frozen base parameters before and after training without exporting them."""
     import torch
     digest=hashlib.sha256()
     for name,value in parameters:
@@ -323,19 +322,19 @@ def _tensor_digest(parameters):
 def train_lora(rows, prompt_config, output_dir, *, seed=17,
                model_name_or_path=MODEL_ID, precision='auto', training_config=None,
                local_files_only=False, max_train_tokens=DEFAULT_MAX_TRAIN_TOKENS):
-    """从原始底座新建LoRA，训练两轮并保存epoch_1/epoch_2。
+    """Train a fresh LoRA adapter, saving each epoch checkpoint.
 
-    默认2048题、micro4×accum4=effective16，共128步/轮、256次更新。支持显式
-    training_config覆盖做独立小实验。完整计划超出max_train_tokens会在加载模型前
-    报错；实际前向含FP16重试同样受上限约束，不以少训/减少轮数凑预算。
-    seed同时控制LoRA初始化、dropout及每轮shuffle，不根据测试选择seed。
+    Defaults: two epochs, micro-batch 4, accumulation 4. Configuration overrides
+    support separate experiments. Check the full budget before loading the model;
+    forward passes including FP16 retries must also stay within budget. The seed
+    controls initialization, dropout and shuffling; it is not selected on test scores.
     """
     hp={**DEFAULT_TRAINING, **(training_config or {})}
     for key in ('epochs','micro_batch_size','gradient_accumulation_steps','max_seq_length','lora_r'):
         if not isinstance(hp[key],int) or hp[key]<1:
-            raise ValueError(f'非法训练配置：{key}')
+            raise ValueError(f'Invalid training configuration: {key}')
     if prompt_config['demonstrations']:
-        raise ValueError('LoRA训练使用与原baseline完全相同的零样例提示，不能混入few-shot')
+        raise ValueError('LoRA training requires the baseline zero-shot prompt, without demonstrations')
     tokenizer=load_tokenizer(model_name_or_path,local_files_only=local_files_only)
     tokenized=tokenize_training_rows(rows,tokenizer,prompt_config,hp['max_seq_length'])
     budget=plan_training_budget(tokenized,epochs=hp['epochs'],max_train_tokens=max_train_tokens)
@@ -364,7 +363,7 @@ def train_lora(rows, prompt_config, output_dir, *, seed=17,
     trainable=[(name,p) for name,p in model.named_parameters() if p.requires_grad]
     frozen=[(name,p) for name,p in model.named_parameters() if not p.requires_grad]
     if not trainable or any('lora_' not in name or p.dtype!=torch.float32 for name,p in trainable):
-        raise RuntimeError('只应有float32 LoRA adapter参数参与训练')
+        raise RuntimeError('Only float32 LoRA adapter parameters should be trainable')
     parameters=[p for _,p in trainable]
     frozen_before,adapter_before=_tensor_digest(frozen),_tensor_digest(trainable)
     effective_batch=hp['micro_batch_size']*hp['gradient_accumulation_steps']
@@ -380,7 +379,7 @@ def train_lora(rows, prompt_config, output_dir, *, seed=17,
         return .5*(1.+math.cos(math.pi*min(1.,max(0.,progress))))
 
     scheduler=torch.optim.lr_scheduler.LambdaLR(optimizer,lr_multiplier)
-    # BF16指数范围大，不启用loss scaling。T4使用FP16，必须缩放梯度并在裁剪前unscale。
+    # BF16 needs no loss scaling; FP16 requires scaling and unscaling before clipping.
     scaler=torch.amp.GradScaler('cuda',enabled=dtype==torch.float16)
     config={'created_utc':_utc_now(),'model_id':MODEL_ID,'model_revision':MODEL_REVISION,
         'model_source':str(model_name_or_path),'seed':seed,'train_hparams':hp,
@@ -417,13 +416,13 @@ def train_lora(rows, prompt_config, output_dir, *, seed=17,
                 group_counts=step_token_counts(group,hp['micro_batch_size'])
                 total_targets=sum(r['target_tokens'] for r in group)
                 lr_used=optimizer.param_groups[0]['lr']
-                # FP16溢出时不跳过训练数据/调度步，而是降低scale后重试这一组。
-                # 恢复RNG保证dropout掩码不因重试而改变，避免悄悄改变实验预算。
+                # Retry FP16 overflows at a lower scale without skipping data or schedule steps.
+                # Restore RNG state to preserve dropout masks across retries.
                 cpu_rng=torch.get_rng_state()
                 cuda_rng=torch.cuda.get_rng_state_all()
                 for attempt in range(9):
                     check_token_budget(consumed['nonpadding_input_tokens']+group_counts['nonpadding_input_tokens'],
-                        max_train_tokens,stage='下一次训练前向（含重试）')
+                        max_train_tokens,stage='next training forward pass (including retries)')
                     if attempt:
                         torch.set_rng_state(cpu_rng)
                         torch.cuda.set_rng_state_all(cuda_rng)
@@ -437,16 +436,16 @@ def train_lora(rows, prompt_config, output_dir, *, seed=17,
                         with torch.autocast(device_type='cuda',dtype=dtype):
                             loss_sum,correct,count=answer_loss_sum(model,batch)
                         if not torch.isfinite(loss_sum):
-                            raise FloatingPointError('出现非有限loss；已停止，不能将此运行当作有效结果')
+                            raise FloatingPointError('Non-finite loss; stopped with an invalid run')
                         scaler.scale(loss_sum/total_targets).backward()
                         loss_sum_value+=loss_sum.detach().item()
                         correct_value+=int(correct.item())
                         counted_targets+=int(count.item())
                         del batch,loss_sum,correct,count
                     if counted_targets!=total_targets:
-                        raise RuntimeError('梯度累积的答案token计数不一致')
+                        raise RuntimeError('Answer-token count differs during gradient accumulation')
                     if any(p.grad is not None for _,p in frozen):
-                        raise RuntimeError('冻结底座意外产生梯度')
+                        raise RuntimeError('Frozen base parameters unexpectedly received gradients')
                     scaler.unscale_(optimizer)
                     grad_norm=torch.nn.utils.clip_grad_norm_(parameters,hp['max_grad_norm'],
                         error_if_nonfinite=not scaler.is_enabled()).item()
@@ -456,7 +455,7 @@ def train_lora(rows, prompt_config, output_dir, *, seed=17,
                     if scaler.is_enabled() and scaler.get_scale()<old_scale:
                         overflow_retries+=1
                         if attempt==8:
-                            raise FloatingPointError('FP16连续溢出超过重试上限；请保留失败日志并检查环境')
+                            raise FloatingPointError('FP16 overflow retry limit exceeded; retain failure logs and check the runtime')
                         continue
                     break
                 scheduler.step()
@@ -499,15 +498,15 @@ def train_lora(rows, prompt_config, output_dir, *, seed=17,
                 'training_rows_sha256':config['training_rows_sha256'],'epoch_metrics':record})
         frozen_after,adapter_after=_tensor_digest(frozen),_tensor_digest(trainable)
         if frozen_after!=frozen_before:
-            raise RuntimeError('冻结底座参数发生变化')
+            raise RuntimeError('Frozen base parameters changed')
         if global_step>1 and adapter_after==adapter_before:
-            raise RuntimeError('LoRA参数未发生变化')
+            raise RuntimeError('LoRA parameters did not change')
         targets=sum(e['supervised_tokens'] for e in logs)
         if (sum(e['input_tokens'] for e in logs)!=budget['planned_nonpadding_input_tokens']
                 or targets!=budget['planned_supervised_target_tokens']
                 or global_step!=total_steps or len(epoch_summaries)!=hp['epochs']):
-            raise RuntimeError('实际完成的训练数据/监督token/步数/轮数与完整预算计划不一致')
-        check_token_budget(consumed['nonpadding_input_tokens'],max_train_tokens,stage='已消耗训练前向')
+            raise RuntimeError('Completed samples, target tokens, steps or epochs differ from the full budget plan')
+        check_token_budget(consumed['nonpadding_input_tokens'],max_train_tokens,stage='Consumed training forward passes')
         summary={'complete':True,'formal_training_complete':len(rows)==2048 and hp['epochs']==2,
             'seed':seed,'completed_epochs':hp['epochs'],'requested_epochs':hp['epochs'],
             'global_step':global_step,'examples_presented':sum(e['examples'] for e in logs),
@@ -551,20 +550,20 @@ def train_lora(rows, prompt_config, output_dir, *, seed=17,
         except Exception as audit_error:
             if failure_in_flight is None:
                 raise
-            failure_in_flight.add_note(f'保存失败运行的预算审计也失败：{audit_error}')
+            failure_in_flight.add_note(f'Could not save the failed-run budget audit: {audit_error}')
         finally:
             del model,base,optimizer,scheduler,scaler,parameters,trainable,frozen
             free_memory()
 
 
 def aggregate_metrics(rows):
-    """生成答案评分与形式诊断；所有分数/比例为百分数，token长度是原始生成长度。
+    """Score generated answers and report format diagnostics on a 0–100 scale.
 
-    “长于最长参考”只是形式诊断，不等于人工语义错误。多个split不应混成一个
-    泛化结论，因此同时输出by_split；overall只是题目加权描述。
+    Length counts use raw generated tokens. Exceeding reference length does not
+    imply a semantic error. Report each split separately; overall is a weighted summary.
     """
     if not rows:
-        raise ValueError('没有预测可评分')
+        raise ValueError('No predictions to score')
     def summarize(values):
         scores=[score_answer(r['prediction'],r['answers']) for r in values]
         n=len(values)
@@ -597,23 +596,23 @@ def aggregate_metrics(rows):
 def evaluate(model, tokenizer, rows, prompt_config, output_dir, *, batch_size=4,
              max_input_tokens=8192, max_new_tokens=64, loss_examples_per_split=64,
              seed=42, run_label=''):
-    """自由生成＋固定hash子样本的答案NLL/PPL/TF-token-accuracy；不反向传播。
+    """Evaluate generation and answer NLL/PPL/teacher-forced accuracy without backpropagation.
 
-    为公平比较，同一split的所有方法使用同样题目、greedy预算和loss子样本。
-    prediction只strip两端空白，不借gold抽取短答案、不模糊修正输出。
-    要评训练子集的生成EM/F1，可传入该子集并用新的output_dir；这是真实重跑，
-    不应把训练teacher-forced accuracy冒充自由生成准确率。
+    Methods share questions, greedy generation limits and a fixed hash-selected
+    loss subset. Strip output whitespace only; do not edit predictions using gold.
+    To measure training-set generation EM/F1, evaluate that set in a new directory.
+    Teacher-forced accuracy is not free-generation accuracy.
     """
     import torch
     from transformers import GenerationConfig
     if batch_size<1 or max_input_tokens+max_new_tokens>32768 or loss_examples_per_split<0:
-        raise ValueError('无效评测预算')
+        raise ValueError('Invalid evaluation budget')
     if not torch.cuda.is_available() or next(model.parameters()).device.type!='cuda':
-        raise RuntimeError('本实验评测需要已加载到CUDA的模型；请启用GPU')
+        raise RuntimeError('Evaluation requires a model loaded on CUDA; enable a GPU')
     if not rows or len({(r.get('split','evaluation'),r['id']) for r in rows})!=len(rows):
-        raise ValueError('评测数据为空或split/ID重复')
+        raise ValueError('Evaluation data is empty or contains duplicate split/ID pairs')
     if any(not r['answers'] for r in rows):
-        raise ValueError('本模块是SQuAD1.1有答案任务')
+        raise ValueError('This module requires answerable SQuAD 1.1 questions')
     output=_new_output_directory(output_dir)
     torch.set_num_threads(4)
     torch.manual_seed(seed)
@@ -626,7 +625,7 @@ def evaluate(model, tokenizer, rows, prompt_config, output_dir, *, batch_size=4,
         use_cache=True,eos_token_id=model.generation_config.eos_token_id,
         pad_token_id=tokenizer.pad_token_id,repetition_penalty=1.0)
     prepared=[{**row,**prepare_input(row,tokenizer,prompt_config,max_input_tokens)} for row in rows]
-    # 排序只为减少padding。与旧引擎相同，确定batch组成才能比较数值路径。
+    # Sort only to reduce padding; fixed batch composition preserves numerical comparisons.
     prepared.sort(key=lambda r:(r['input_tokens'],r.get('dataset','SQuAD'),r['id']))
     config={'created_utc':_utc_now(),'run_label':run_label,'model_id':MODEL_ID,'model_revision':MODEL_REVISION,
         'seed':seed,'dtype':str(next(model.parameters()).dtype),'gpu':torch.cuda.get_device_name(0),
@@ -670,7 +669,7 @@ def evaluate(model, tokenizer, rows, prompt_config, output_dir, *, batch_size=4,
                     results.append(result)
                 stream.flush()
                 if offset==0 or (offset+len(batch))%64==0 or offset+len(batch)==len(prepared):
-                    print(f'{run_label} 生成 {offset+len(batch)}/{len(prepared)}',flush=True)
+                    print(f'{run_label} generated {offset+len(batch)}/{len(prepared)}',flush=True)
         generation_peak=torch.cuda.max_memory_allocated()
         by_split=defaultdict(list)
         for row in prepared:
@@ -680,14 +679,14 @@ def evaluate(model, tokenizer, rows, prompt_config, output_dir, *, batch_size=4,
             for row in candidates[:loss_examples_per_split]:
                 targets=tokenizer.encode(row['answers'][0],add_special_tokens=False)+[tokenizer.eos_token_id]
                 if len(row['input_ids'])+len(targets)>32768:
-                    raise ValueError('held-out参考答案超出模型上下文预算')
+                    raise ValueError('Held-out reference exceeds the model context budget')
                 ids=torch.tensor([row['input_ids']+targets],device='cuda')
                 result=model(ids,attention_mask=torch.ones_like(ids),use_cache=False,logits_to_keep=len(targets)+1)
                 logits=result.logits[:,:-1,:].float()
                 labels=torch.tensor([targets],device='cuda')
                 loss=torch.nn.functional.cross_entropy(logits.reshape(-1,logits.shape[-1]),labels.reshape(-1),reduction='sum')
                 if not torch.isfinite(loss):
-                    raise FloatingPointError('held-out loss非有限值')
+                    raise FloatingPointError('Non-finite held-out loss')
                 loss_rows.append({'id':row['id'],'split':split,'reference':row['answers'][0],
                     'target_tokens':len(targets),'nll_sum':loss.item(),
                     'teacher_forced_correct_tokens':int((logits.argmax(-1)==labels).sum().item())})

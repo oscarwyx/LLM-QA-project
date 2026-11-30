@@ -1,8 +1,8 @@
-"""校验、加载和重新评测公开的 LoRA 权重；不会重新训练或读取参考预测冒充输出。
+"""Verify, load, and re-evaluate published LoRA weights without retraining.
 
-发布清单中的路径都相对于发布目录。原运行记录可能包含作者缓存路径，
-这些字符串仅作为历史记录保存；模型始终由本机固定 revision 的缓存显式加载。
-本模块和 verify_published 的默认路径仅依赖标准库，不导入 torch、不联网。
+Manifest paths are relative to the publication directory. Historical cache
+paths are provenance only; load the pinned model from the local cache.
+Default verification uses the standard library without torch or network access.
 """
 from __future__ import annotations
 
@@ -23,15 +23,15 @@ EXPECTED_COUNTS = {'train': 2048, 'validation': 256, 'test': 900}
 
 
 def _inside(folder, value):
-    """禁止清单中的绝对路径、Windows 盘符、目录穿越和逃出目录的符号链接。"""
+    """Reject absolute paths, drive letters, traversal, and escaping symlinks."""
     if not isinstance(value, str) or not value or '\\' in value or ':' in value:
-        raise ValueError(f'发布清单必须使用普通相对 POSIX 路径：{value!r}')
+        raise ValueError(f'Publication paths must be relative POSIX paths: {value!r}')
     relative = PurePosixPath(value)
     if relative.is_absolute() or '..' in relative.parts or relative.as_posix() != value:
-        raise ValueError(f'发布清单路径不合法：{value!r}')
+        raise ValueError(f'Invalid publication path: {value!r}')
     target = (folder / value).resolve()
     if not target.is_relative_to(folder) or target == folder:
-        raise ValueError(f'发布清单路径超出发布目录：{value!r}')
+        raise ValueError(f'Path escapes the publication directory: {value!r}')
     return target
 
 
@@ -52,124 +52,124 @@ def _verified_v1_bundle(root, published_dir, model_dir=None):
     manifest_path = folder / 'manifest.json'
     spec = engine.load_json(manifest_path)
     _require(spec.get('schema_version') == 1 and spec.get('kind') == 'genqa_lora_publication',
-             '不支持的发布清单格式')
+             'Unsupported publication manifest format')
     _, canonical_model = runtime._model_spec(root)
-    _require(spec['model'] == canonical_model, '发布权重的底座模型/revision/文件清单不匹配')
+    _require(spec['model'] == canonical_model, 'Published base model, revision, or file list mismatch')
     files = spec['files']
-    _require(isinstance(files, dict) and bool(files), '发布清单 files 不能为空')
+    _require(isinstance(files, dict) and bool(files), 'Publication files cannot be empty')
     checked = {}
     for name, record in files.items():
-        _require(name != 'manifest.json', 'manifest 本身不列入 files，避免循环哈希')
+        _require(name != 'manifest.json', 'Exclude manifest.json from files to avoid circular hashes')
         path = _inside(folder, name)
-        _require(isinstance(record, dict), f'文件记录格式错误：{name}')
+        _require(isinstance(record, dict), f'Invalid file record: {name}')
         digest, size = record.get('sha256'), record.get('bytes')
         _require(isinstance(digest, str) and re.fullmatch('[0-9a-f]{64}', digest) is not None,
-                 f'文件 SHA256 格式错误：{name}')
-        _require(type(size) is int and size > 0, f'文件字节数错误：{name}')
-        _require(path.is_file(), f'发布文件不存在：{name}')
+                 f'Invalid file SHA256: {name}')
+        _require(type(size) is int and size > 0, f'Invalid file byte count: {name}')
+        _require(path.is_file(), f'Missing published file: {name}')
         _require(path.stat().st_size == size and engine.file_sha256(path) == digest,
-                 f'发布文件 SHA256/大小不符：{name}')
+                 f'Published file SHA256/size mismatch: {name}')
         checked[name] = path
 
     def listed(name):
         _inside(folder, name)
-        _require(name in checked, f'必需文件没有列入 SHA256 清单：{name}')
+        _require(name in checked, f'Required file not listed in the SHA256 manifest: {name}')
         return checked[name]
 
     source = spec['source_run']
-    _require(isinstance(source.get('name'), str) and bool(source['name']), '缺少原始运行名称')
+    _require(isinstance(source.get('name'), str) and bool(source['name']), 'Missing source run name')
     _require(re.fullmatch('[0-9a-f]{40}', source.get('source_commit', '')) is not None,
-             'source_commit 必须是完整 Git 提交 SHA')
+             'source_commit must be a full Git commit SHA')
     original = engine.load_json(listed(source['run_manifest']))
     training_config = engine.load_json(listed(source['training_run_config']))
     summary = engine.load_json(listed(source['training_summary']))
     _require(original.get('formal_run') is True and original.get('smoke') is False,
-             '只允许发布完成正式训练的结果，不能将 smoke 当作正式模型')
+             'Only completed formal runs may be published; smoke models are not formal results')
     config = original['config']
-    _require(config['model'] == spec['model'], '原始运行模型与发布清单不一致')
+    _require(config['model'] == spec['model'], 'Source model differs from the publication manifest')
     _require(spec['evaluation'] == config['evaluation'] and spec['runtime'] == config['runtime'],
-             '发布评测/运行配置与原始运行不一致')
+             'Published evaluation/runtime config differs from the source run')
     _require(set(spec['evaluation']) == {'seed', 'batch_size', 'max_input_tokens',
                                        'max_new_tokens', 'loss_examples_per_split'},
-             '发布评测参数与当前评测接口不兼容')
+             'Published evaluation parameters are incompatible with this interface')
     _require(config['runtime'].get('precision') in ('auto', 'bf16', 'fp16')
              and type(config['runtime'].get('strict_determinism')) is bool,
-             '运行精度或严格确定性配置无效')
+             'Invalid precision or strict-determinism setting')
     declared_training = {'seed': config['training']['seed'], 'epoch': config['training']['epochs'],
                          'train_examples': config['training']['train_examples']}
     _require(spec['training'] == declared_training == {'seed': 17, 'epoch': 2, 'train_examples': 2048},
-             '此发布接口要求 seed17、2048 条训练数据、固定 epoch2')
+             'This publication format requires seed 17, 2048 training rows, and epoch 2')
     hp = {key: config['training'][key] for key in engine.DEFAULT_TRAINING}
     _require(training_config.get('complete') is True and summary.get('complete') is True
              and summary.get('formal_training_complete') is True,
-             '原始训练尚未完整完成')
+             'Source training is incomplete')
     _require(training_config['train_hparams'] == hp and training_config['seed'] == 17
              and training_config['model_id'] == engine.MODEL_ID
              and training_config['model_revision'] == engine.MODEL_REVISION,
-             '原始训练的模型或超参数不一致')
+             'Source training model or hyperparameter mismatch')
     _require(training_config.get('fresh_adapter') is True and training_config.get('resume_from') is None,
-             '发布记录必须是从底座新建 adapter 的正式训练')
+             'Publication requires formal training with a fresh adapter')
     _require(summary['seed'] == 17 and summary['completed_epochs'] == 2
              and summary['examples_presented'] == 4096 and summary['global_step'] == 256,
-             '原始训练轮次、样本呈现数或优化步数不完整')
+             'Source training epochs, sample presentations, or optimizer steps are incomplete')
     _require(summary.get('base_parameters_unchanged') is True
              and summary.get('adapter_parameters_changed') is True,
-             '缺少底座冻结且 adapter 实际更新的证据')
+             'Missing evidence that the base stayed frozen and the adapter changed')
     _require(summary.get('budget_satisfied') is True
              and 0 < summary['consumed_nonpadding_input_tokens'] <= config['training']['max_train_tokens'],
-             '原始训练未满足实际 token 预算')
+             'Source training violated the actual token budget')
 
     adapter_dir = _inside(folder, spec['adapter_dir'])
     adapter_config_path = listed(spec['adapter_dir'] + '/adapter_config.json')
     listed(spec['adapter_dir'] + '/adapter_model.safetensors')
-    _require(adapter_dir.is_dir(), 'adapter 目录不存在')
+    _require(adapter_dir.is_dir(), 'Adapter directory does not exist')
     adapter = engine.load_json(adapter_config_path)
     _require(adapter.get('base_model_name_or_path') == engine.MODEL_ID
              and adapter.get('revision') == engine.MODEL_REVISION,
-             '发布版 adapter 必须绑定固定的模型 ID 和 revision，不能保留作者缓存路径')
+             'Published adapters require the pinned model ID and revision, not a local cache path')
     _require(adapter.get('peft_type') == 'LORA' and adapter.get('task_type') == 'CAUSAL_LM'
              and adapter.get('bias') == 'none' and adapter.get('r') == hp['lora_r']
              and adapter.get('lora_alpha') == hp['lora_alpha']
              and adapter.get('lora_dropout') == hp['lora_dropout']
              and set(adapter.get('target_modules', [])) == set(hp['target_modules'])
              and not adapter.get('use_dora', False) and not adapter.get('use_rslora', False)
-             and not adapter.get('modules_to_save'), 'adapter 身份或 LoRA 配置与训练记录不符')
-    # 即使 adapter 已固定远程标识，本接口也使用校验过的本机底座，避免隐式另下版本。
+             and not adapter.get('modules_to_save'), 'Adapter identity or LoRA config differs from the training record')
+    # Always load the verified local base, even when the adapter pins a remote ID.
     prompt = engine.load_json(listed(spec['prompt']))
     _require(not prompt.get('demonstrations') and prompt.get('enable_thinking') is False,
-             'LoRA 评测必须使用训练时固定的 non-thinking 零样例提示')
+             'LoRA evaluation requires the fixed non-thinking zero-shot training prompt')
     _require(engine.object_sha256(prompt) == original['prompt_sha256']['baseline']
-             == training_config['prompt_sha256'], '发布提示词与正式训练/评测提示不一致')
+             == training_config['prompt_sha256'], 'Published prompt differs from the formal training/evaluation prompt')
     if 'configs/prompting.json' in checked:
         prompting = engine.load_json(checked['configs/prompting.json'])
         _require(engine.object_sha256(prompting) == original['prompt_sha256']['prompting'],
-                 '附带的 few-shot 提示与原运行不一致')
+                 'Included few-shot prompt differs from the source run')
 
-    _require(set(spec['data']) == set(EXPECTED_COUNTS), '必须提供 train/validation/test 三份固定数据')
+    _require(set(spec['data']) == set(EXPECTED_COUNTS), 'Fixed train/validation/test splits are required')
     rows = {}
     for split, expected_n in EXPECTED_COUNTS.items():
         record = spec['data'][split]
         rows[split] = engine.load_jsonl(listed(record['path']))
         selected = rows[split]
         _require(len(selected) == record['n'] == original['active_counts'][split] == expected_n,
-                 f'{split} 样本数不符合正式发布配置')
-        _require(len({r['id'] for r in selected}) == expected_n, f'{split} 有重复 ID')
+                 f'{split} sample count differs from the publication config')
+        _require(len({r['id'] for r in selected}) == expected_n, f'{split} contains duplicate IDs')
         _require(all(isinstance(r.get('context'), str) and isinstance(r.get('question'), str)
                      and isinstance(r.get('article_title'), str) and isinstance(r.get('answers'), list)
                      and bool(r['answers']) and all(isinstance(a, str) for a in r['answers'])
-                     for r in selected), f'{split} 不是完整的 SQuAD 1.1 有答案数据')
+                     for r in selected), f'{split} is not complete answerable SQuAD 1.1 data')
         _require(engine.object_sha256(selected) == record['rows_sha256']
-                 == original['active_rows_sha256'][split], f'{split} 数据内容/顺序与原运行不一致')
+                 == original['active_rows_sha256'][split], f'{split} data content/order differs from the source run')
     _require(engine.object_sha256(rows['train']) == training_config['training_rows_sha256'],
-             '发布训练数据与实际训练样本不一致')
+             'Published training data differs from the actual training samples')
     for first, second in [('train', 'validation'), ('train', 'test'), ('validation', 'test')]:
         for key in ('id', 'article_title'):
             _require(not ({r[key] for r in rows[first]} & {r[key] for r in rows[second]}),
-                     f'{first}/{second} 存在跨集合重复 {key}')
+                     f'{first}/{second} has cross-split overlap in {key}')
 
     verified_model = None
     if model_dir is not None:
-        # 离线验证：不调用 resolve_model，因为后者可能下载缺失文件。
+        # Verify offline without resolve_model, which may download missing files.
         local = Path(model_dir).expanduser()
         local = (local if local.is_absolute() else root / local).resolve()
         runtime._checked_model_files(local, spec['model'])
@@ -187,36 +187,36 @@ def _verified_v1_bundle(root, published_dir, model_dir=None):
 
 
 def _verified_search_bundle(root, published_dir, model_dir=None):
-    """最小增量包：旧发布包只提供已核验的公共依赖，不冒充新训练证据。"""
+    """Use verified shared dependencies from the original publication, not its training evidence."""
     root, folder = _publication(root, published_dir)
     manifest_path = folder / 'manifest.json'
     _require(engine.file_sha256(manifest_path) == WINNER_MANIFEST_SHA256,
-             '搜索赢家 manifest SHA256 不符；请使用同一版本的 loader 和发布清单')
+             'Search-winner manifest checksum mismatch; use matching loader and manifest versions')
     spec = engine.load_json(manifest_path)
     _require(spec.get('schema_version') == 2 and spec.get('kind') == 'genqa_search_winner_overlay'
-             and spec.get('artifact_version') == 'search_winner', '不支持的搜索赢家发布格式')
+             and spec.get('artifact_version') == 'search_winner', 'Unsupported search-winner publication format')
     shared = spec['shared_publication']
-    _require(shared['path'] == ORIGINAL_PUBLICATION, '共享数据必须来自保留的原 v1 发布包')
+    _require(shared['path'] == ORIGINAL_PUBLICATION, 'Shared data must come from the retained v1 publication')
     original = _verified_v1_bundle(root, ORIGINAL_PUBLICATION, model_dir)
     _require(original['verification']['manifest_sha256'] == shared['manifest_sha256'],
-             '原 v1 发布清单与搜索训练使用的固定数据来源不一致')
+             'Original v1 manifest differs from the fixed search data source')
     _require(spec['model'] == original['spec']['model']
              and spec['runtime'] == original['spec']['runtime']
-             and spec['evaluation'] == original['spec']['evaluation'], '模型、精度或评测协议不一致')
+             and spec['evaluation'] == original['spec']['evaluation'], 'Model, precision, or evaluation protocol mismatch')
     _require(spec['data'] == original['spec']['data'] and spec['prompt'] == original['spec']['prompt']
              and spec['data_path_base'] == spec['prompt_path_base'] == 'shared_publication',
-             '共享数据或提示词引用不一致')
-    _require(spec['prompt_sha256'] == engine.object_sha256(original['prompt']), '搜索提示词 SHA256 不符')
+             'Shared data or prompt reference mismatch')
+    _require(spec['prompt_sha256'] == engine.object_sha256(original['prompt']), 'Search prompt SHA256 mismatch')
     expected_files = {'adapter/adapter_config.json', 'adapter/adapter_model.safetensors'}
     _require(spec['adapter_dir'] == 'adapter' and set(spec['files']) == expected_files,
-             '最小发布包必须恰好列出两个 adapter 文件')
+             'Minimal publication must list exactly two adapter files')
     for name, record in spec['files'].items():
         path = _inside(folder, name)
         _require(path.is_file() and path.stat().st_size == record['bytes']
-                 and engine.file_sha256(path) == record['sha256'], f'搜索发布文件 SHA256/大小不符：{name}')
+                 and engine.file_sha256(path) == record['sha256'], f'Search publication file SHA256/size mismatch: {name}')
     weights = folder / 'adapter/adapter_model.safetensors'
     _require(engine.file_sha256(weights) == spec['adapter_sha256'] == WINNER_ADAPTER_SHA256,
-             'adapter 不是验证集选中的搜索赢家权重')
+             'Adapter weights are not the validation-selected search winner')
     hp = spec['training_config']
     expected_hp = deepcopy(original['config']['training'])
     expected_hp.update(learning_rate=4e-4, gradient_accumulation_steps=2,
@@ -224,7 +224,7 @@ def _verified_search_bundle(root, published_dir, model_dir=None):
         scheduler_unit='nonpadding_input_tokens', scheduler_horizon_tokens=939880,
         fp16_init_scale=1024.0,
         overflow_policy='Fail explicitly; no silent skipped update, no optimizer resume')
-    _require(hp == expected_hp, '搜索训练配置不符；不得把原模型超参数标为搜索赢家')
+    _require(hp == expected_hp, 'Search config mismatch; original hyperparameters cannot be labeled as the search winner')
     training = spec['training']
     expected_training = {'seed': 17, 'epoch': 2, 'train_examples': 2048, 'examples_presented': 4096,
         'learning_rate': 4e-4, 'micro_batch_size': 4, 'effective_batch_size': 8,
@@ -232,14 +232,14 @@ def _verified_search_bundle(root, published_dir, model_dir=None):
         'input_tokens': 939880, 'supervised_tokens': 25392, 'scheduler': hp['scheduler'],
         'from_base_fresh_adapter': True, 'base_parameters_unchanged': True,
         'adapter_parameters_changed': True}
-    _require(training == expected_training, '搜索训练身份或预算不一致')
+    _require(training == expected_training, 'Search training identity or budget mismatch')
     selection = spec['selection']
     _require(selection['split'] == 'validation' and selection['candidate_count'] == 48
              and selection['trajectory_count'] == 12 and selection['seeds'] == [17]
              and selection['fraction'] == 1.0 and selection['peak_lr'] == 4e-4
              and selection['effective_batch'] == 8 and selection['validation_n'] == 256
              and selection['selection_frozen_before_test'] is True,
-             '发布权重不符合已冻结的验证集选择')
+             'Published weights differ from the frozen validation selection')
     adapter = engine.load_json(folder / 'adapter/adapter_config.json')
     _require(adapter.get('base_model_name_or_path') == engine.MODEL_ID
              and adapter.get('revision') == engine.MODEL_REVISION
@@ -248,8 +248,8 @@ def _verified_search_bundle(root, published_dir, model_dir=None):
              and adapter.get('lora_dropout') == hp['lora_dropout'] and adapter.get('bias') == 'none'
              and set(adapter.get('target_modules', [])) == set(hp['target_modules'])
              and not adapter.get('use_dora', False) and not adapter.get('use_rslora', False)
-             and not adapter.get('modules_to_save'), '搜索 adapter 配置或固定底座不一致')
-    # 不继承旧训练身份。配置保留真实 token 调度，而非旧 optimizer-step 调度。
+             and not adapter.get('modules_to_save'), 'Search adapter config or pinned base mismatch')
+    # Preserve search provenance and its token-based schedule.
     config = deepcopy(original['config'])
     config['training'] = deepcopy(hp)
     config['runtime'] = deepcopy(spec['runtime'])
@@ -273,7 +273,7 @@ def _verified_search_bundle(root, published_dir, model_dir=None):
 
 
 def _verified_bundle(root, published_dir, model_dir=None):
-    """旧格式仍执行原 v1 校验；缺失或损坏的新目录不会自动回退到旧目录。"""
+    """Verify legacy v1 packages; never fall back from a missing/corrupt new publication."""
     root, folder = _publication(root, published_dir)
     header = engine.load_json(folder / 'manifest.json')
     if header.get('schema_version') == 1 and header.get('kind') == 'genqa_lora_publication':
@@ -294,26 +294,26 @@ def _verified_bundle(root, published_dir, model_dir=None):
 
 
 def read_published_bundle(root='.', published_dir=DEFAULT_PUBLICATION, *, model_dir=None):
-    """CPU 只读入口：返回已校验的数据、提示词、配置和权重路径，不加载模型。"""
+    """Return verified data, prompts, config, and weight paths without loading a model."""
     return _verified_bundle(root, published_dir, model_dir)
 
 
 def verify_original_results(root='.', published_dir=ORIGINAL_PUBLICATION):
-    """核验保留的原 v1 发布及历史结果，供旧结果展示的 SHA 断言使用。"""
+    """Verify retained v1 artifacts and historical results for legacy display checks."""
     return _verified_v1_bundle(root, published_dir)['verification']
 
 
 def verify_published(root='.', published_dir=DEFAULT_PUBLICATION, *, model_dir=None):
-    """仅用 CPU 校验发布包；显式传 model_dir 才额外离线校验底座的 8 个文件。"""
+    """Verify on CPU; an explicit model_dir also verifies the eight base files offline."""
     return _verified_bundle(root, published_dir, model_dir)['verification']
 
 
 def load_published_model(root='.', published_dir=DEFAULT_PUBLICATION, *, model_dir=None):
-    """校验后加载底座+LoRA，返回含 model/tokenizer/spec/runtime_info 的字典。
+    """Verify and load base+LoRA; return model, tokenizer, spec, and runtime_info.
 
-    默认底座位置为 root/cache/model。仅模型缺失文件会从固定 revision 下载。
-    此接口需要可实际运行的 NVIDIA CUDA GPU；不会调用训练函数。
-    调用者用完后应删除返回字典中的 model，并调用 engine.free_memory()。
+    Cache defaults to root/cache/model; missing files use the pinned revision.
+    Requires a working CUDA GPU. After use, release model references and call
+    engine.free_memory(). No training occurs.
     """
     from .workflow import check_cuda, setup_reproducibility
     loaded = _verified_bundle(root, published_dir)
@@ -326,9 +326,9 @@ def load_published_model(root='.', published_dir=DEFAULT_PUBLICATION, *, model_d
         model = engine.load_model(str(model_path), precision=config['runtime']['precision'],
                                   adapter_dir=loaded['adapter_dir'], local_files_only=True)
     except BaseException as error:
-        # PEFT 可能在底座已上 CUDA 后失败；Notebook 会保留 traceback。
-        # 清除已经退出的加载帧局部引用，才能让 free_memory 真正回收底座。
-        # 当前执行帧不会被 clear_frames 清除，原异常及栈位置仍原样抛出。
+        # PEFT may fail after the base reaches CUDA; Notebooks retain tracebacks.
+        # Clear exited-frame references so free_memory can release the base.
+        # Keep the active frame and re-raise the original exception.
         traceback.clear_frames(error.__traceback__)
         engine.free_memory()
         raise
@@ -346,15 +346,15 @@ def load_published_model(root='.', published_dir=DEFAULT_PUBLICATION, *, model_d
 
 def evaluate_published(root='.', published_dir=DEFAULT_PUBLICATION, *, split='test', model_dir=None,
                        output_dir=None):
-    """固定原实验配置，重新生成所选集合的答案并评分，输出到全新目录。
+    """Generate and score fresh answers with the published config in a new directory.
 
-    split 仅允许 train/validation/test。train 的生成指标不是训练 token accuracy。
-    参考预测不作为模型输入，也不作为此次推理结果；每次必须实际调用 evaluate。
+    Allowed splits: train/validation/test. Train generation scores are not
+    training token accuracy. Reference predictions are never reused as outputs.
     """
     if split not in EXPECTED_COUNTS:
-        raise ValueError('split 只能是 train、validation 或 test')
+        raise ValueError('split must be train, validation, or test')
     root, _ = _publication(root, published_dir)
-    # 在创建运行目录及任何 GPU 调用前，拒绝损坏或不兼容的发布包。
+    # Reject invalid publications before creating output directories or using the GPU.
     verification = verify_published(root, published_dir)
     if output_dir is None:
         stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S_%fZ')

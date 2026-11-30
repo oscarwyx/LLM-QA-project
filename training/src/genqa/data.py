@@ -1,8 +1,7 @@
-"""从四份公开原料真正清理和划分 SQuAD 1.1，不依赖任何旧实验。
+"""Rebuild SQuAD 1.1 splits from four public source files.
 
-这里只处理数据，不抽取 2048 条微调样本，不读取预测、分数或旧数据快照。
-相对路径以本仓库根目录为基准；也可传入已有缓存的绝对路径。
-所有输出使用 UTF-8 和 LF；清单不含时间戳或机器路径，便于两次再生比对。
+Training-sample selection occurs later. Paths are relative to the package root.
+Outputs use UTF-8/LF; manifests omit timestamps and machine-specific paths.
 """
 from __future__ import annotations
 
@@ -24,7 +23,7 @@ SPLIT_PRIORITY = {'squad_test': 0, 'validation': 1, 'train': 2}
 
 
 def sha256_file(path):
-    """大文件分块求哈希，避免为了校验另占一份内存。"""
+    """Hash large files in chunks."""
     result = hashlib.sha256()
     with Path(path).open('rb') as stream:
         for block in iter(lambda: stream.read(1024 * 1024), b''):
@@ -46,7 +45,7 @@ def _words(text):
 
 
 def normalize_text(text):
-    """只用于查重，模型输入保留原文。"""
+    """Normalize for deduplication; preserve original model inputs."""
     return ' '.join(_words(text))
 
 
@@ -75,11 +74,11 @@ def _near(a_len, b_len, common):
 
 
 def near_duplicate_components(contexts):
-    """精确倒排索引查找所有词面近重复，再用并查集求连通组件。
+    """Find lexical near-duplicates with an exact inverted index and union-find.
 
-    判据：5-gram Jaccard >= 0.5；或较小集合包含率 >= 0.5 且共享至少
-    20 个 5-gram。短文本规范化完全相同也合并。不是近似检索或语义去重。
-    返回索引组件与达到阈值的边数量，不依据任何参考答案选择代表。
+    Merge if 5-gram Jaccard >= 0.5, or containment >= 0.5 with >= 20 shared
+    5-grams. Also merge identical normalized short texts. Return components
+    and qualifying edge counts; reference answers do not determine representatives.
     """
     contexts = list(contexts)
     grams = [_fivegrams(text) for text in contexts]
@@ -123,23 +122,23 @@ def _download_sources(raw_dir, download):
     sources = config['sources']
     required = {'squad_train','squad_test','original_train','original_dev'}
     if set(sources) != required:
-        raise ValueError('原料配置必须且只能包含四份 MRQA/SQuAD 公开数据')
+        raise ValueError('Source config must contain exactly four public MRQA/SQuAD files')
     raw_dir.mkdir(parents=True, exist_ok=True)
     paths = {}
     for name, info in sources.items():
         path = raw_dir/info['filename']
         if not path.exists():
             if not download:
-                raise FileNotFoundError(f'离线模式缺少原料：{path}')
+                raise FileNotFoundError(f'Missing source file in offline mode: {path}')
             temporary = path.with_name(path.name+'.part')
             request = urllib.request.Request(info['url'],headers={'User-Agent':'LLM-project-data/1.0'})
             with urllib.request.urlopen(request,timeout=180) as response, temporary.open('wb') as stream:
                 shutil.copyfileobj(response,stream)
             if temporary.stat().st_size != info['bytes'] or sha256_file(temporary) != info['sha256']:
-                raise ValueError(f'下载文件校验失败，保留 .part 供检查：{name}')
+                raise ValueError(f'Download checksum failed; .part retained: {name}')
             temporary.replace(path)
         if path.stat().st_size != info['bytes'] or sha256_file(path) != info['sha256']:
-            raise ValueError(f'原料版本不符，未覆盖缓存：{path}')
+            raise ValueError(f'Source version mismatch; cache unchanged: {path}')
         paths[name] = path
     return paths, sources, sha256_file(config_path)
 
@@ -151,13 +150,13 @@ def _article_map(path):
         for paragraph in article['paragraphs']:
             for qa in paragraph['qas']:
                 if qa['id'] in result:
-                    raise ValueError(f'官方 SQuAD 原始 ID 重复：{qa["id"]}')
+                    raise ValueError(f'Duplicate original SQuAD ID: {qa["id"]}')
                 result[qa['id']] = {'article_title':article['title'],'question':qa['question']}
     return result
 
 
 def load_mrqa(path, source_split, articles, expected_examples=None):
-    """MRQA qid 是运行 ID；原始 SQuAD id 单独用于文章对齐，不能混用。"""
+    """Use MRQA qid as the run ID; original SQuAD IDs align articles only."""
     rows, seen = [], set()
     with gzip.open(path,'rt',encoding='utf-8') as stream:
         for line in stream:
@@ -168,22 +167,22 @@ def load_mrqa(path, source_split, articles, expected_examples=None):
                 continue
             context = record.get('context')
             if not isinstance(context,str) or not context.strip():
-                raise ValueError('MRQA 正文为空或类型不合法')
+                raise ValueError('MRQA context is empty or invalid')
             context_hash = _sha(' '.join(context.split()))
             normalized_context = _answer_norm(context)
             for qa in record['qas']:
                 qid, original_id = qa['qid'], qa['id']
                 if not isinstance(qid,str) or not qid or qid in seen:
-                    raise ValueError(f'MRQA qid 无效或重复：{qid}')
+                    raise ValueError(f'Invalid or duplicate MRQA qid: {qid}')
                 seen.add(qid)
                 question, answers = qa['question'], qa['answers']
                 if not isinstance(question,str) or not question.strip():
-                    raise ValueError(f'问题为空：{qid}')
+                    raise ValueError(f'Empty question: {qid}')
                 if not isinstance(answers,list) or not answers or any(not isinstance(a,str) or not a.strip() for a in answers):
-                    raise ValueError(f'SQuAD 1.1 必须有有效参考答案：{qid}')
+                    raise ValueError(f'SQuAD 1.1 requires valid reference answers: {qid}')
                 original = articles.get(original_id)
                 if original is None or normalize_text(question) != normalize_text(original['question']):
-                    raise ValueError(f'MRQA 与官方 SQuAD 原始问题 ID 对不齐：{qid}')
+                    raise ValueError(f'MRQA/original SQuAD question ID mismatch: {qid}')
                 rows.append({'id':qid,'qid':qid,'dataset':'SQuAD','source_split':source_split,
                              'context':context,'question':question,'answers':list(answers),
                              'context_hash':context_hash,
@@ -191,12 +190,12 @@ def load_mrqa(path, source_split, articles, expected_examples=None):
                              'gold_present_in_raw_context_normalized':any(_answer_norm(a) and _answer_norm(a) in normalized_context for a in answers),
                              'article_title':original['article_title'],'source_original_id':original_id})
     if expected_examples is not None and len(rows) != expected_examples:
-        raise ValueError(f'MRQA 行数不符：{len(rows)}，预期 {expected_examples}')
+        raise ValueError(f'MRQA row count {len(rows)} != expected {expected_examples}')
     return rows
 
 
 def _merge_question_context(rows):
-    """仅同一问题-正文的重复记录合并参考答案，保留最先出现的 qid。"""
+    """Merge references for duplicate question/context pairs; keep the first qid."""
     unique, removed = {}, 0
     for row in rows:
         key = row['question_context_hash']
@@ -217,17 +216,16 @@ def _summary(rows):
 
 
 def build_splits(train_rows, dev_rows, seed=42, validation_size=256, test_articles=45, test_per_article=20):
-    """纯数据算法，供 prepare_data 调用，也方便小型单元测试。
+    """Split articles, then remove cross-split context/question overlap.
 
-    先按官方来源和文章确定归属，再处理全量正文组件。组件或规范化问题
-    跨集合冲突时优先保留 dev，再验证，再训练，保证完整候选池隔离。
-    测试文章和题目在清理完成后预先按哈希选择，不看答案内容或模型分数。
+    Resolve conflicts in order: public dev, validation, training. Select test
+    articles and questions by hash after cleaning, without answers or model scores.
     """
     if type(seed) is not int or any(type(value) is not int or value < 1 for value in (validation_size,test_articles,test_per_article)):
-        raise ValueError('seed 必须为整数，抽样数量必须为正整数')
+        raise ValueError('seed must be an integer and sample counts positive integers')
     source_ids = [row['id'] for row in train_rows+dev_rows]
     if len(source_ids) != len(set(source_ids)):
-        raise ValueError('公开 train/dev 中出现重复运行 ID')
+        raise ValueError('Duplicate run IDs across public train/dev')
     train, merged_train = _merge_question_context(train_rows)
     dev, merged_dev = _merge_question_context(dev_rows)
     dev_titles = {row['article_title'] for row in dev}
@@ -237,7 +235,7 @@ def build_splits(train_rows, dev_rows, seed=42, validation_size=256, test_articl
     train = [row for row in train if row['article_title'] not in shared_titles]
     titles = sorted({row['article_title'] for row in train}, key=lambda title:(_rank(seed,'article-fold',title),title))
     if len(titles) < 2:
-        raise ValueError('至少需要两个不同训练来源文章才能划分 train/validation')
+        raise ValueError('At least two training-source articles are required for train/validation splitting')
     validation_titles = set(titles[:max(1,round(.1*len(titles)))])
     assigned = [{**row,'split':'validation' if row['article_title'] in validation_titles else 'train'} for row in train]
     assigned += [{**row,'split':'squad_test'} for row in dev]
@@ -277,21 +275,21 @@ def build_splits(train_rows, dev_rows, seed=42, validation_size=256, test_articl
         cleaned[split] = result
         removed_questions[split] = len(after_context[split])-len(result)
     if not cleaned['train'] or len(cleaned['validation']) < validation_size:
-        raise ValueError('清理后训练为空或验证题数不足；请检查数量配置')
+        raise ValueError('Cleaning left no training data or too few validation questions')
     validation = sorted(cleaned['validation'],key=lambda row:(_rank(seed,'validation-sample',row['id']),row['id']))[:validation_size]
     test_by_article = defaultdict(list)
     for row in cleaned['squad_test']:
         test_by_article[row['article_title']].append(row)
     eligible_titles = [title for title, group in test_by_article.items() if len(group) >= test_per_article]
     if len(eligible_titles) < test_articles:
-        raise ValueError(f'至少 {test_per_article} 题的测试文章只有 {len(eligible_titles)} 篇，少于请求的 {test_articles} 篇')
+        raise ValueError(f'Test articles with >= {test_per_article} questions: {len(eligible_titles)} available; {test_articles} requested')
     chosen_titles = sorted(eligible_titles,key=lambda title:(_test_rank(seed,'article',title),title))[:test_articles]
     test = []
     for title in chosen_titles:
         test.extend(sorted(test_by_article[title],key=lambda row:(_test_rank(seed,'question:'+title,row['id']),row['id']))[:test_per_article])
     splits = {'train':cleaned['train'],'validation_full':cleaned['validation'],'validation':validation,
               'test_full':cleaned['squad_test'],'squad_test':test}
-    # 比较完整候选池，而非只核对最终抽中的少量评测题。
+    # Check isolation across full candidate pools, not only sampled questions.
     fields = {'id':lambda row:row['id'],'article':lambda row:row['article_title'],
               'context':lambda row:normalize_text(row['context']),'question':lambda row:normalize_text(row['question']),
               'near_component':lambda row:row['near_component_id']}
@@ -299,7 +297,7 @@ def build_splits(train_rows, dev_rows, seed=42, validation_size=256, test_articl
     for a,b in [('train','validation_full'),('train','test_full'),('validation_full','test_full')]:
         counts = {name:len({get(row) for row in splits[a]} & {get(row) for row in splits[b]}) for name,get in fields.items()}
         if any(counts.values()):
-            raise AssertionError(f'数据隔离失败：{a}/{b}: {counts}')
+            raise AssertionError(f'Split isolation failed: {a}/{b}: {counts}')
         checks[a+'__'+b] = counts
     stats = {'source_train_n':len(train_rows),'source_dev_n':len(dev_rows),
              'merged_duplicate_question_context_rows':{'train':merged_train,'dev':merged_dev},
@@ -315,7 +313,7 @@ def build_splits(train_rows, dev_rows, seed=42, validation_size=256, test_articl
 
 
 def _write_bytes(path, content):
-    """仅原子更新本函数生成的同名文件，不删除目录或其它文件。"""
+    """Atomically replace this function's outputs only; preserve other files."""
     with tempfile.NamedTemporaryFile(dir=path.parent,prefix=path.name+'.',suffix='.tmp',delete=False) as stream:
         temporary = Path(stream.name)
         stream.write(content)
@@ -327,11 +325,11 @@ def _write_bytes(path, content):
 
 
 def prepare_data(raw_dir, output_dir, seed=42, validation_size=256, test_articles=45, test_per_article=20, download=True):
-    """下载/校验公开原料，清理、按文章划分并输出确定性的 JSONL 与清单。
+    """Download/verify sources and write deterministic article-separated splits.
 
-    download=False 可使用已有缓存做完全离线重建。训练池在本函数中保持
-    全量；2048 条微调样本及 token 长度预算应在模型/tokenizer 步骤再选。
-    新测试集不执行历史预测排除，和旧实验的题目不同，必须重新运行评分。
+    download=False uses cached sources offline. Keep the full training pool;
+    select 2,048 fine-tuning samples after tokenization. Re-evaluate new test
+    splits rather than reusing scores from different questions.
     """
     raw_dir, output_dir = _path(raw_dir), _path(output_dir)
     paths, sources, config_hash = _download_sources(raw_dir,download)
@@ -360,10 +358,10 @@ def prepare_data(raw_dir, output_dir, seed=42, validation_size=256, test_article
                           'article_split':'SHA256(article-study:seed:article-fold:title), first rounded 10% validation',
                           'test_selection':'Eligible public dev articles ranked by SHA256(public-squad:seed:article:title); questions by SHA256(public-squad:seed:question:title:id)',
                           'history_files_accessed':False,'model_scores_used':False,'output_encoding':'UTF-8 LF'},
-                'notes_zh':['这是从公开原料重新生成的划分，不使用旧快照、旧预测、旧分数或旧历史排除清单。',
-                            '新测试题目与以往实验不同，旧成绩不可当成本次结果，必须重新运行模型评测。',
-                            '项目测试来源是官方公开 dev，不是官方隐藏测试；底座预训练接触情况未知。',
-                            '词面近重复清理不能排除所有语义改写；test.full 是清理后的公开候选池，不是未使用的新保留集。']}
+                'notes_zh':['Splits are rebuilt from public sources without previous snapshots, predictions, scores, or exclusion lists.',
+                            'New test questions require fresh model evaluation; previous scores are not current results.',
+                            'Project test questions come from public dev, not the hidden official test; pretraining exposure is unknown.',
+                            'Lexical deduplication cannot remove all paraphrases; test.full is the cleaned public pool, not a new unused holdout.']}
     encoded = (json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode('utf-8')
     _write_bytes(output_dir/'manifest.json',encoded)
     return manifest

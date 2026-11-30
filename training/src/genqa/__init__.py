@@ -1,2 +1,2 @@
-"""SQuAD 1.1 的可重复生成式问答实验。"""
+"""Reproducible generative QA experiments on SQuAD 1.1."""
 __version__ = '0.1.0'
