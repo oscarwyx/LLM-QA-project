@@ -34,5 +34,5 @@
   },
   "full_experiments_rerun": false,
   "historical_results_source": "20261126T223810_168521Z",
-  "note_zh": "本次只整理代码、检查兼容性并提交已有结果；没有重新训练或推理。"
+  "note_zh": "Packaging and compatibility checks only; no training or inference was rerun."
 }
