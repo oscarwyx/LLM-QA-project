@@ -55,7 +55,7 @@
     "repro/raw/smol135_overnight_20261127/branches/repeat_data/qa/scratch_1342177280/seed123/result.json": "dba016b5b350cc89eae481bf6641e9135e89ed2bf16ab1c27b99c47e02ccf8a8",
     "repro/raw/smol135_overnight_20261127/branches/repeat_data/qa/scratch_1342177280/seed17/result.json": "089700cda8ba7ae6def722d618270d3a4a7dde2911c904b5449e1de9283245d3",
     "repro/raw/smol135_overnight_20261127/branches/repeat_data/qa/scratch_1342177280/seed2026/result.json": "a33b17479524007ec5a51c61840b3bf1b395bb28f3233db0eea0b3320859c127",
-    "repro/raw_index.json": "d2de200c3e86106fe4fa603cc2571e981fdd9d6f001d8ead3009c6e0688dc465",
+    "repro/raw_index.json": "7f8cecee8d7ad0b6b2ee6ebd876817db84e8704f871f73c5da86a570e628e3fa",
     "repro/reproduce.py": "17b3d2c1fe14e247c5f82f96c761fadd60adc84a81ac266dde382409d184af3a",
     "repro/requirements-analysis.txt": "0c66c69ab2a623423217a908d767d377ba18a82b39a54deb99db0aeb405d706e",
     "repro/standalone_execution_check.json": "4cd61f840bf8d39e1eacb9e12185d909fb7b59cfd572101816a4ef71224073f0",
@@ -182,6 +182,10 @@
     "repro/raw/20261114_222456_story_more_data/history.json": "e70c5278a8f3dccc83a82e05a50816f7c1a4c3a0d7dde4b6114f98b290f200aa",
     "repro/raw/20261114_222456_story_more_data/manifest.json": "9c216fde1d58fb0a3db2129be687554c638c83eb7b67c69022aa8ecfa3294e2e",
     "repro/raw/20261114_225616_story_consolidation/history.json": "08b86c8c1d9aebd7f9b447ae45e75a2e397924f68f6c7070b0fdd7bc96cd13f5",
-    "repro/raw/20261114_225616_story_consolidation/manifest.json": "f9c20690ab235b6c8bd8f092e213bba3d5337d3b5b2dbfeb8723a9cf97318586"
+    "repro/raw/20261114_225616_story_consolidation/manifest.json": "f9c20690ab235b6c8bd8f092e213bba3d5337d3b5b2dbfeb8723a9cf97318586",
+    "repro/plot_fixed_pretraining_curve.py": "378994ab95b62ab6a72250512cb2bfb8dd6ff061ca50556b78c53e8fc857a267",
+    "results/fixed_pretraining_learning_curve.png": "7ec1cc064b2887db17520d4c5da90602fbd32685aa2b5b0beffaf43d138d4e85",
+    "repro/raw/smol135_budget_coherence_20261127/init101/history.json": "75d5304c4ab6429f4f4acf7401e98169374891d367a73aa11b86d1bd33a77769",
+    "repro/raw/smol135_budget_coherence_20261127/init101/initialization.json": "77a7b8bda6c87b6d57fcf8db546216cbedeb2b489cba7ea8524933c0c9c6d941"
   }
 }

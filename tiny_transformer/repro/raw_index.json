@@ -268,5 +268,15 @@
     "original_workspace_path": "output/experiments/20261114_225616_story_consolidation/manifest.json",
     "packaged_path": "repro/raw/20261114_225616_story_consolidation/manifest.json",
     "sha256": "f9c20690ab235b6c8bd8f092e213bba3d5337d3b5b2dbfeb8723a9cf97318586"
+  },
+  {
+    "original_workspace_path": "output/experiments/smol135_budget_coherence_20261127/init101/history.json",
+    "packaged_path": "repro/raw/smol135_budget_coherence_20261127/init101/history.json",
+    "sha256": "75d5304c4ab6429f4f4acf7401e98169374891d367a73aa11b86d1bd33a77769"
+  },
+  {
+    "original_workspace_path": "output/experiments/smol135_budget_coherence_20261127/init101/initialization.json",
+    "packaged_path": "repro/raw/smol135_budget_coherence_20261127/init101/initialization.json",
+    "sha256": "77a7b8bda6c87b6d57fcf8db546216cbedeb2b489cba7ea8524933c0c9c6d941"
   }
 ]
