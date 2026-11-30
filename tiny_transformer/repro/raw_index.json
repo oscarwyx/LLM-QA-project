@@ -228,5 +228,10 @@
     "original_workspace_path": "output/experiments/smol135_fullsft_diagnostic_20261128/runs/official_lr5e-05/result.json",
     "packaged_path": "repro/raw/smol135_fullsft_diagnostic_20261128/runs/official_lr5e-05/result.json",
     "sha256": "1b07c210f194c4e099bb794dea15f7541a9450019299581af94e0ad989efa27a"
+  },
+  {
+    "original_workspace_path": "output/experiments/20261114_235827_story_depth16/history.json",
+    "packaged_path": "repro/raw/20261114_235827_story_depth16/history.json",
+    "sha256": "75bd11fbe685a90a93b954802368968cd4146826ec6419dda0d7aab6a21ada9a"
   }
 ]

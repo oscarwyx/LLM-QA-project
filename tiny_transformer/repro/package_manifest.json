@@ -55,7 +55,7 @@
     "repro/raw/smol135_overnight_20261127/branches/repeat_data/qa/scratch_1342177280/seed123/result.json": "dba016b5b350cc89eae481bf6641e9135e89ed2bf16ab1c27b99c47e02ccf8a8",
     "repro/raw/smol135_overnight_20261127/branches/repeat_data/qa/scratch_1342177280/seed17/result.json": "089700cda8ba7ae6def722d618270d3a4a7dde2911c904b5449e1de9283245d3",
     "repro/raw/smol135_overnight_20261127/branches/repeat_data/qa/scratch_1342177280/seed2026/result.json": "a33b17479524007ec5a51c61840b3bf1b395bb28f3233db0eea0b3320859c127",
-    "repro/raw_index.json": "3c98549bd037655fe60ff05bce55aed70b9152bf19afdba2892e9ff8dbcc96a0",
+    "repro/raw_index.json": "d03d4bc9b85555b36abc04552baee0ea6771a8cebc3844682d137a17b89c68eb",
     "repro/reproduce.py": "17b3d2c1fe14e247c5f82f96c761fadd60adc84a81ac266dde382409d184af3a",
     "repro/requirements-analysis.txt": "0c66c69ab2a623423217a908d767d377ba18a82b39a54deb99db0aeb405d706e",
     "repro/standalone_execution_check.json": "4cd61f840bf8d39e1eacb9e12185d909fb7b59cfd572101816a4ef71224073f0",
@@ -171,6 +171,9 @@
     "self_pretraining/results/v1_squadpre134M/full_sft/squadpre134M_lr5e-05/train128_step256.json": "08744800de92320d1dbd9174b599e828e8f4be4a4917e8831d47f69e36019900",
     "self_pretraining/results/v1_squadpre134M/lora_squadpre134M/seed17/result.json": "4b8e136e07719cfcd9a4e598bd68812a81cc988168fdeaa3fdcca6b13ca4719c",
     "self_pretraining/results/v1_squadpre134M/lora_squadpre134M/seed17/dev.json": "88b405f5086212ac30cbe1d5416bafc456669a2c3259e46bea5580e06d718871",
-    "self_pretraining/results/v1_squadpre134M/lora_squadpre134M/seed17/train128.json": "deb5928f14ab3f45632e36eda50940ffd79bc129833dd5b91f3dffa958b97d51"
+    "self_pretraining/results/v1_squadpre134M/lora_squadpre134M/seed17/train128.json": "deb5928f14ab3f45632e36eda50940ffd79bc129833dd5b91f3dffa958b97d51",
+    "repro/plot_story_learning_curve.py": "23b2ed1876b21f0ca60510e411e1bc3b21590587c34d2786c163c0de1d164056",
+    "repro/raw/20261114_235827_story_depth16/history.json": "75bd11fbe685a90a93b954802368968cd4146826ec6419dda0d7aab6a21ada9a",
+    "results/story_learning_curve.png": "648c41c783a965128fbb152dcfd1be88ffd9131b57026951664c9d7ef241e563"
   }
 }

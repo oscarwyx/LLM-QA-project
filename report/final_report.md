@@ -124,6 +124,12 @@ With caching and batch size 4, greedy decoding reached **78.44% EM / 87.19% F1**
 
 We studied how the pretrained starting point affects later QA fine-tuning. Our initial 13.68M-parameter decoder-only Transformer has 16 layers, hidden width 256 and a 4,000-token BPE vocabulary. It was trained on TinyStories with causal next-token cross-entropy, updating all parameters. For the controlled QA study, we separately initialized a 135M Transformer with **the official SmolLM2 architecture and tokenizer, but random weights**. Filtered, deduplicated FineWeb-Edu text was tokenized, packed with document-end markers, and used for next-token training. The official SmolLM2-135M Base weights provide the reference; matching the architecture does not reproduce the official pretraining data or compute budget.
 
+The final story-model stage adds **240M processed tokens** after expanding an already-trained 8-layer parent to 16 layers with identity residual blocks and resetting the optimizer. Figure 11 shows fixed-subset evaluation snapshots on 128 training stories and 128 validation stories. Training CE changes **1.115 → 1.062**, and validation CE **1.198 → 1.155**, with an initial rise before both decline. This is continued pretraining with corpus reuse, not a from-random learning curve or an isolated test of increased depth.
+
+![Training and validation next-token cross-entropy during continued story pretraining](../tiny_transformer/results/story_learning_curve.png)
+
+*Figure 11. All five recorded snapshots from the final 13.68M story-model stage. The x-axis counts additional target-token exposures in this stage; the starting model already has language ability. Story validation measures next-token CE; the QA F1 experiments below use separate models and data.*
+
 In a recorded greedy continuation, the story model completes an unfinished sentence with “forest, she found a big, shiny box,” then connects finding a necklace, wearing it and showing it to friends. Jane and the necklace remain consistent referents. This demonstrates basic local continuity in a simple story. The excerpt stops at the generation-length cap and is an illustration, not evidence of broad language understanding or QA competence.
 
 ### Different pretrained bases, identical QA adaptation
@@ -149,7 +155,7 @@ LoRA alone cannot separate difficulty fitting training examples from difficulty 
 
 ![Matched full-SFT training and validation F1 and cross-entropy for the two pretrained bases](../tiny_transformer/results/full_sft_generalization.png)
 
-*Figure 11. Dashed lines show training and solid lines show validation. F1 curves use fixed 128-question subsets; training loss uses all 2,048 training questions. The final training F1 below also uses all 2,048 questions.*
+*Figure 12. Dashed lines show training and solid lines show validation. F1 curves use fixed 128-question subsets; training loss uses all 2,048 training questions. The final training F1 below also uses all 2,048 questions.*
 
 | Base after matched full SFT | Final training CE | Final training F1 | Final validation F1 |
 |---|---:|---:|---:|
